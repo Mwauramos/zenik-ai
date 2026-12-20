@@ -188,13 +188,16 @@
     <button class="filter-btn" data-filter="ai">ML &amp; AI</button>
     <button class="filter-btn" data-filter="mlops">MLOps &amp; Infrastructure</button>
     <button class="filter-btn" data-filter="epi">Epidemiology</button>
+    <button class="filter-btn" data-filter="data-engineering">Data Engineering</button>
+    <button class="filter-btn" data-filter="statistics">Statistical Analysis</button>
+    <button class="filter-btn" data-filter="geospatial">Geospatial</button>
   </div>
 
   <!-- FEATURED -->
   <div class="domain-label">Featured</div>
   <div class="projects-grid">
 
-    <div class="project-card featured" data-category="analytics">
+    <div class="project-card featured" data-category="data-engineering analytics">
       <div class="card-top"><div class="card-icon">🏥</div><span class="live-badge">LIVE</span></div>
       <span class="data-badge">Simulated data</span>
       <h3>Kenya Health Data Lake</h3>
@@ -286,6 +289,29 @@
     </div>
 
     <div class="project-card" data-category="analytics">
+      <div class="card-top"><div class="card-icon">📈</div></div>
+      <span class="data-badge real">Public dataset</span>
+      <h3>Finance Business Intelligence Dashboard</h3>
+      <div class="subtitle">Business Intelligence · Financial Analysis</div>
+      <p>Three page Power BI report comparing Amazon, Apple, Coca-Cola, Microsoft, PepsiCo and Walmart on size, profitability and leverage, built from SEC annual filings (10-K). Covers Power Query cleaning and a CIK based merge, a data model, and DAX measures including a SUMX fix for combined totals. Finds Microsoft pairs the highest net margin (40.31%) with the lowest leverage (41.67%).</p>
+      <div class="tags">
+        <span class="tag">Power BI</span>
+        <span class="tag">Power Query</span>
+        <span class="tag">DAX</span>
+        <span class="tag">SEC Filings</span>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/Mwauramos/finance-bi-dashboard" target="_blank" rel="noopener noreferrer" class="card-link">GitHub</a>
+        <a href="https://github.com/Mwauramos/finance-bi-dashboard/releases/latest" target="_blank" rel="noopener noreferrer" class="card-link">Download .pbix</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DATA ENGINEERING -->
+  <div class="domain-label">Data Engineering</div>
+  <div class="projects-grid">
+    <div class="project-card" data-category="data-engineering analytics">
       <div class="card-top"><div class="card-icon">⚙️</div></div>
       <span class="data-badge real">Public dataset</span>
       <h3>Olist E-commerce Data Engineering Pipeline</h3>
@@ -305,6 +331,23 @@
       </div>
     </div>
 
+    <div class="project-card" data-category="data-engineering mlops">
+      <div class="card-top"><div class="card-icon">📡</div><span class="live-badge">LIVE</span></div>
+      <span class="data-badge">Simulated data</span>
+      <h3>Real-Time Health Metrics Dashboard</h3>
+      <div class="subtitle">Streaming · Event-Driven Systems</div>
+      <p>Live-streaming patient vitals dashboard simulating real-time data from 10 Kenya county hospitals. Auto-detects critical conditions including tachycardia, hypertensive crisis, and low SpO2 with a county-level alert feed.</p>
+      <div class="tags"><span class="tag">Plotly Dash</span><span class="tag">Threading</span><span class="tag">pandas</span><span class="tag">NumPy</span></div>
+      <div class="card-links">
+        <a href="https://zenik-realtime-dashboard.onrender.com" target="_blank" class="card-link">Live Demo</a>
+        <a href="https://github.com/Mwauramos/realtime-health-dashboard" target="_blank" class="card-link">GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREDICTIVE ANALYTICS AND RISK -->
+  <div class="domain-label">Predictive Analytics &amp; Risk</div>
+  <div class="projects-grid">
     <div class="project-card" data-category="analytics ai">
       <div class="card-top"><div class="card-icon">📡</div></div>
       <span class="data-badge real">Public dataset</span>
@@ -321,24 +364,6 @@
       <div class="card-links">
         <a href="https://mwauramos-customer-churn.streamlit.app" target="_blank" rel="noopener noreferrer" class="card-link">Live demo</a>
         <a href="https://github.com/Mwauramos/customer-churn-prediction" target="_blank" rel="noopener noreferrer" class="card-link">GitHub</a>
-      </div>
-    </div>
-
-    <div class="project-card" data-category="analytics">
-      <div class="card-top"><div class="card-icon">📈</div></div>
-      <span class="data-badge real">Public dataset</span>
-      <h3>Finance Business Intelligence Dashboard</h3>
-      <div class="subtitle">Business Intelligence · Financial Analysis</div>
-      <p>Three page Power BI report comparing Amazon, Apple, Coca-Cola, Microsoft, PepsiCo and Walmart on size, profitability and leverage, built from SEC annual filings (10-K). Covers Power Query cleaning and a CIK based merge, a data model, and DAX measures including a SUMX fix for combined totals. Finds Microsoft pairs the highest net margin (40.31%) with the lowest leverage (41.67%).</p>
-      <div class="tags">
-        <span class="tag">Power BI</span>
-        <span class="tag">Power Query</span>
-        <span class="tag">DAX</span>
-        <span class="tag">SEC Filings</span>
-      </div>
-      <div class="card-links">
-        <a href="https://github.com/Mwauramos/finance-bi-dashboard" target="_blank" rel="noopener noreferrer" class="card-link">GitHub</a>
-        <a href="https://github.com/Mwauramos/finance-bi-dashboard/releases/latest" target="_blank" rel="noopener noreferrer" class="card-link">Download .pbix</a>
       </div>
     </div>
 
@@ -359,8 +384,12 @@
         <a href="https://github.com/Mwauramos/credit-default-risk-prediction" target="_blank" rel="noopener noreferrer" class="card-link">GitHub</a>
       </div>
     </div>
+  </div>
 
-    <div class="project-card" data-category="analytics">
+  <!-- STATISTICAL ANALYSIS -->
+  <div class="domain-label">Statistical Analysis</div>
+  <div class="projects-grid">
+    <div class="project-card" data-category="statistics">
       <div class="card-top"><div class="card-icon">✈️</div></div>
       <span class="data-badge real">Public dataset</span>
       <h3>NYC Flight Delay Statistical Analysis</h3>
@@ -493,25 +522,6 @@
 
   </div>
 
-  <!-- STREAMING AND INFRASTRUCTURE -->
-  <div class="domain-label">Streaming &amp; Infrastructure</div>
-  <div class="projects-grid">
-
-    <div class="project-card" data-category="mlops">
-      <div class="card-top"><div class="card-icon">📡</div><span class="live-badge">LIVE</span></div>
-      <span class="data-badge">Simulated data</span>
-      <h3>Real-Time Health Metrics Dashboard</h3>
-      <div class="subtitle">Streaming · Event-Driven Systems</div>
-      <p>Live-streaming patient vitals dashboard simulating real-time data from 10 Kenya county hospitals. Auto-detects critical conditions including tachycardia, hypertensive crisis, and low SpO2 with a county-level alert feed.</p>
-      <div class="tags"><span class="tag">Plotly Dash</span><span class="tag">Threading</span><span class="tag">pandas</span><span class="tag">NumPy</span></div>
-      <div class="card-links">
-        <a href="https://zenik-realtime-dashboard.onrender.com" target="_blank" class="card-link">Live Demo</a>
-        <a href="https://github.com/Mwauramos/realtime-health-dashboard" target="_blank" class="card-link">GitHub</a>
-      </div>
-    </div>
-
-  </div>
-
   <!-- HEALTH ANALYTICS -->
   <div class="domain-label">Health Analytics</div>
   <div class="projects-grid">
@@ -612,7 +622,7 @@
   <div class="domain-label">Geospatial</div>
   <div class="projects-grid">
 
-    <div class="project-card" data-category="epi">
+    <div class="project-card" data-category="epi geospatial">
       <div class="card-top"><div class="card-icon">🗺️</div><span class="live-badge">LIVE</span></div>
       <span class="data-badge">Synthetic data</span>
       <h3>Geospatial Disease Burden</h3>

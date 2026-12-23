@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Retail Sales Performance &amp; Customer Analytics | ZENIK.AI</title>
+  <meta name="description" content="Six Power BI dashboards and a reproducible retail analysis using the public UCI Online Retail dataset."/>
+  <link rel="icon" type="image/png" href="../../assets/logo-icon.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="portfolio.css"/>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Portfolio">
+    <a href="../../" aria-label="ZENIK.AI home"><img src="../../assets/logo-icon.png" width="40" height="40" alt="ZENIK.AI"/></a>
+    <a href="../../#projects">All projects</a>
+  </nav>
+  <main>
+    <header>
+      <span class="data-badge">Public dataset</span>
+      <h1>Retail Sales Performance &amp; Customer Analytics</h1>
+      <p class="intro">An end-to-end analysis of transactions from a UK-based online retailer. The pipeline removes exact duplicates, reconciles sales and signed transaction values in SQLite, and feeds six Power BI pages covering sales, products, markets, customers and adjustments.</p>
+      <div class="actions">
+        <a class="btn primary" href="#gallery">Dashboard gallery</a>
+        <a class="btn" href="companion.html">Interactive HTML report</a>
+        <a class="btn" href="https://github.com/Mwauramos/retail-sales-performance-real-data">Public repository</a>
+      </div>
+    </header>
+
+    <section aria-labelledby="findings-title">
+      <h2 id="findings-title">Verified findings</h2>
+      <dl class="metrics">
+        <div><dt>Positive sales</dt><dd>£10,642,110.80</dd></div>
+        <div><dt>Positive invoices</dt><dd>19,960</dd></div>
+        <div><dt>Identified customers</dt><dd>4,338</dd></div>
+        <div><dt>Repeat customer rate</dt><dd>65.58%</dd></div>
+        <div><dt>UK share of positive sales</dt><dd>84.59%</dd></div>
+        <div><dt>A-class share of positive sales</dt><dd>79.98%</dd></div>
+        <div><dt>Weighted month-one retention</dt><dd>23.65%</dd></div>
+        <div><dt>Signed transaction value</dt><dd>£9,726,006.95</dd></div>
+      </dl>
+      <p>Retention uses 940 returning customers across 3,974 eligible customers in completed observations. December 2011 is partial. Signed value includes cancellations and other signed entries.</p>
+      <h3>Technology</h3>
+      <ul class="tags" aria-label="Technology stack"><li>Power BI</li><li>DAX</li><li>Python</li><li>pandas</li><li>SQL</li><li>SQLite</li><li>Plotly</li><li>pytest</li></ul>
+      <p>Data from Daqing Chen’s <a href="https://archive.ics.uci.edu/dataset/352/online+retail">UCI Online Retail</a> dataset, covering 1 December 2010 to 9 December 2011. The published analysis cleans and aggregates the source under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://doi.org/10.24432/C5BW33">Dataset DOI</a></p>
+    </section>
+
+    <section id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Dashboard gallery</h2>
+      <p>Select a dashboard to open the full-size screenshot.</p>
+      <div class="gallery">
+      <figure class="gallery-card">
+        <a href="../../assets/retail-sales/01-Executive-Overview.png" aria-label="Open Executive Overview full-size image">
+          <img src="../../assets/retail-sales/01-Executive-Overview.png" width="2490" height="1440" loading="lazy" decoding="async" alt="The monthly sales trend marks December 2011 as partial. Cards show sales, invoices, identified customers and average invoice value."/>
+        </a>
+        <figcaption><h3>Executive Overview</h3><p>The monthly sales trend marks December 2011 as partial. Cards show sales, invoices, identified customers and average invoice value.</p></figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <a href="../../assets/retail-sales/02-Sales-Patterns.png" aria-label="Open Sales Patterns full-size image">
+          <img src="../../assets/retail-sales/02-Sales-Patterns.png" width="2490" height="1440" loading="lazy" decoding="async" alt="Weekday and hourly sales, average sales per observed weekday, and the effect of excluding the ten largest invoices."/>
+        </a>
+        <figcaption><h3>Sales Patterns</h3><p>Weekday and hourly sales, average sales per observed weekday, and the effect of excluding the ten largest invoices.</p></figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <a href="../../assets/retail-sales/03-Product-Performance.png" aria-label="Open Product Performance full-size image">
+          <img src="../../assets/retail-sales/03-Product-Performance.png" width="2490" height="1440" loading="lazy" decoding="async" alt="Top eligible merchandise and ABC revenue concentration across all positive-sales stock codes."/>
+        </a>
+        <figcaption><h3>Product Performance</h3><p>Top eligible merchandise and ABC revenue concentration across all positive-sales stock codes.</p></figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <a href="../../assets/retail-sales/04-Geographic-Performance.png" aria-label="Open Geographic Performance full-size image">
+          <img src="../../assets/retail-sales/04-Geographic-Performance.png" width="2490" height="1440" loading="lazy" decoding="async" alt="International market rankings, UK sales share, and sales and invoice comparisons across countries."/>
+        </a>
+        <figcaption><h3>Geographic Performance</h3><p>International market rankings, UK sales share, and sales and invoice comparisons across countries.</p></figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <a href="../../assets/retail-sales/05-Customer-Analytics.png" aria-label="Open Customer Analytics full-size image">
+          <img src="../../assets/retail-sales/05-Customer-Analytics.png" width="2490" height="1440" loading="lazy" decoding="async" alt="Five RF customer segments and the completed-period cohort retention matrix."/>
+        </a>
+        <figcaption><h3>Customer Analytics</h3><p>Five RF customer segments and the completed-period cohort retention matrix.</p></figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <a href="../../assets/retail-sales/06-Cancellations-and-Adjustments.png" aria-label="Open Cancellations &amp; Adjustments full-size image">
+          <img src="../../assets/retail-sales/06-Cancellations-and-Adjustments.png" width="2490" height="1440" loading="lazy" decoding="async" alt="A signed-value waterfall and matched November–December comparisons with and without the exceptional order."/>
+        </a>
+        <figcaption><h3>Cancellations &amp; Adjustments</h3><p>A signed-value waterfall and matched November–December comparisons with and without the exceptional order.</p></figcaption>
+      </figure>
+      </div>
+    </section>
+  </main>
+  <footer><a href="../../#projects">Back to ZENIK.AI projects</a></footer>
+</body>
+</html>

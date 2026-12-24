@@ -6,7 +6,7 @@
   <title>ZENIK.AI | Amos Mwaura</title>
   <meta name="description" content="Amos Mwaura builds data science, analytics and applied AI projects across healthcare, business and research, with live demos and open source code."/>
   <meta property="og:title" content="ZENIK.AI | Amos Mwaura"/>
-  <meta property="og:description" content="Data science, analytics and applied AI portfolio: 28 projects, live demos, and a fine-tuned LLM."/>
+  <meta property="og:description" content="Data science, analytics and applied AI portfolio: 29 projects, live demos, and a fine-tuned LLM."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://mwauramos.github.io/zenik-ai/"/>
   <meta property="og:image" content="https://mwauramos.github.io/zenik-ai/assets/logo.png"/>
@@ -100,8 +100,8 @@
     .card-links { display: flex; gap: 12px; margin-top: auto; }
     .card-link { font-size: 12px; font-weight: 600; color: var(--blue-light); text-decoration: none; transition: color 0.2s; }
     .card-link:hover { color: var(--cyan); }
-    .retail-card .retail-thumbnail { display: block; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-    .retail-card .retail-thumbnail img { display: block; width: 100%; height: auto; }
+    .retail-card .retail-thumbnail, .rag-card .rag-thumbnail { display: block; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .retail-card .retail-thumbnail img, .rag-card .rag-thumbnail img { display: block; width: 100%; height: auto; }
     .retail-card .card-links { flex-wrap: wrap; }
     .retail-card a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
     .sleep-note { font-size: 11px; color: var(--muted); margin-top: 8px; font-style: italic; }
@@ -175,7 +175,7 @@
     <a href="https://github.com/Mwauramos" target="_blank" class="btn btn-outline">GitHub</a>
   </div>
   <div class="stats">
-    <div class="stat"><div class="stat-num">28</div><div class="stat-label">Projects Built</div></div>
+    <div class="stat"><div class="stat-num">29</div><div class="stat-label">Projects Built</div></div>
     <div class="stat"><div class="stat-num">17</div><div class="stat-label">Deployed Demos</div></div>
     <div class="stat"><div class="stat-num">1</div><div class="stat-label">Fine-Tuned LLM</div></div>
     <div class="stat"><div class="stat-num">10+</div><div class="stat-label">ML Frameworks</div></div>
@@ -211,6 +211,20 @@
       <div class="card-links">
         <a href="https://kenya-health-datalake-hk3ymlytfnf9nmsypsasww.streamlit.app" target="_blank" class="card-link">Live Demo</a>
         <a href="https://github.com/Mwauramos/kenya-health-datalake" target="_blank" class="card-link">GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card featured rag-card" data-category="ai data-engineering">
+      <a class="rag-thumbnail" href="projects/enterprise-document-intelligence-rag/" aria-label="View Enterprise Document Intelligence and RAG">
+        <img src="assets/enterprise-document-intelligence-rag/research_workspace.png" width="2880" height="1960" loading="lazy" decoding="async" alt="Research workspace showing a cited Mombasa water-access statistic"/>
+      </a>
+      <h3>Enterprise Document Intelligence &amp; RAG</h3>
+      <div class="subtitle">Document retrieval · Evaluation</div>
+      <p>Local document search with page citations and abstention. The frozen configuration reached 92.2% Recall@5 on a new benchmark drawn from 13 unseen Kenya DHS publications.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">FastAPI</span><span class="tag">Streamlit</span></div>
+      <div class="card-links">
+        <a href="projects/enterprise-document-intelligence-rag/" class="card-link">Case Study</a>
+        <a href="https://github.com/Mwauramos/enterprise-document-intelligence-rag" class="card-link">GitHub</a>
       </div>
     </div>
 

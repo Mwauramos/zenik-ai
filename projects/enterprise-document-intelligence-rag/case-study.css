@@ -1,0 +1,16 @@
+.metrics p { margin: 4px 0 0; font-size: .78rem; }
+.flow { margin: 1rem 0; }
+.flow ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; gap: 24px; }
+.flow li { position: relative; padding: 14px; border: 1px solid var(--border); background: var(--card); border-radius: 12px; }
+.flow li:not(:last-child)::after { position: absolute; left: calc(100% + 5px); top: calc(50% - 13px); color: var(--link); content: "→"; }
+.flow strong, .flow span { display: block; }
+.flow span, .flow figcaption, .limits { color: var(--muted); }
+.flow span { font-size: .85rem; }
+.flow figcaption { padding: .6rem 0 0; }
+.limits { padding-inline-start: 1.3rem; }
+.limits li { margin-bottom: .4rem; }
+.gallery-card img { object-fit: contain; aspect-ratio: 72 / 49; background: var(--surface); }
+@media (max-width: 680px) {
+  .flow ol { grid-template-columns: 1fr; gap: 20px; }
+  .flow li:not(:last-child)::after { top: calc(100% - 1px); left: 50%; content: "↓"; }
+}

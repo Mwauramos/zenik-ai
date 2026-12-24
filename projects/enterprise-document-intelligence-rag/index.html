@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise Document Intelligence &amp; RAG | ZENIK.AI</title>
+  <meta name="description" content="A document research workspace with page citations, offline retrieval and a frozen evaluation on 13 unseen Kenya DHS reports and fact sheets.">
+  <link rel="icon" href="../../assets/logo-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../retail-sales/portfolio.css">
+  <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Portfolio">
+    <a href="../../" aria-label="ZENIK.AI home"><img src="../../assets/logo-icon.png" width="40" height="40" alt="ZENIK.AI"></a>
+    <a href="../../#projects">All projects</a>
+  </nav>
+  <main>
+    <header>
+      <h1>Enterprise Document Intelligence &amp; RAG</h1>
+      <p class="intro">A research workspace that retrieves passages from policy and statistical documents, links them to the original PDF page, and abstains when it lacks matching evidence.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/Mwauramos/enterprise-document-intelligence-rag">GitHub repository</a>
+        <a class="btn" href="https://zenik-document-intelligence.streamlit.app/">Live archive demo</a>
+        <a class="btn" href="#gallery">Application screenshots</a>
+        <a class="btn" href="https://github.com/Mwauramos/enterprise-document-intelligence-rag/blob/main/reports/final-validation.md">Full evaluation report</a>
+      </div>
+    </header>
+    <section aria-labelledby="results-title">
+      <h2 id="results-title">Results on unseen reports</h2>
+      <p>The final evaluation used 63 questions from 13 previously unseen Kenya Demographic and Health Survey reports and fact sheets. The configuration was frozen after using a separate 100-question benchmark for selection and development.</p>
+      <dl class="metrics">
+        <div><dt>Source-page Recall@5</dt><dd>92.2%</dd><p>51 answerable questions · both environments</p></div>
+        <div><dt>Correct emitted citations</dt><dd>46/46 · 48/48</dd><p>Windows · Docker</p></div>
+        <div><dt>Fully correct answers</dt><dd>41/51 · 43/51</dd><p>Windows · Docker</p></div>
+        <div><dt>Correct abstentions</dt><dd>12/12</dd><p>Unsupported questions · both environments</p></div>
+      </dl>
+      <p>pypdf independently checked the positive labels against publisher pages. No labels were human-reviewed. Citation correctness is measured only when the system emits evidence. The application uses PDFium for extraction. The archives in the demonstration are separate from the evaluation corpus.</p>
+    </section>
+    <section aria-labelledby="architecture-title">
+      <h2 id="architecture-title">Architecture</h2>
+      <figure class="flow">
+        <ol aria-label="Processing from publisher documents through cited answers">
+          <li><strong>Pinned documents</strong><span>Publisher manifests and SHA-256 checks</span></li>
+          <li><strong>Extract and index</strong><span>PDFium, Tesseract, table-aware chunks and local SQLite</span></li>
+          <li><strong>Retrieve and rerank</strong><span>Dense TF-IDF/SVD vectors with IDF-weighted term coverage</span></li>
+          <li><strong>Cite or abstain</strong><span>Source passages in FastAPI and Streamlit</span></li>
+        </ol>
+        <figcaption>Evaluation compares returned passages against locked page and fact labels from the unseen publishers’ documents.</figcaption>
+      </figure>
+      <ul class="tags" aria-label="Technology stack"><li>Python</li><li>SQLite</li><li>PDFium</li><li>Tesseract</li><li>scikit-learn</li><li>FastAPI</li><li>Streamlit</li><li>Docker</li></ul>
+    </section>
+    <section aria-labelledby="limits-title">
+      <h2 id="limits-title">Limitations</h2>
+      <ul class="limits">
+        <li>Cross-edition publication-year comparisons failed on all three final questions. Correct citations did not guarantee complete answers.</li>
+        <li>The OCR fallback recovered both tested printed archive pages after removal of their transcription layer. Three handwritten pages produced no usable text.</li>
+        <li>Windows and Docker differed on two final table questions. The same three acceptance gates passed.</li>
+        <li>The measured reranker uses weighted term coverage. The optional cross-encoder and external generation provider were outside the evaluation.</li>
+      </ul>
+      <p>Kenya DHS reports are credited to KNBS, ICF and their collaborators. The repository provides source links and aggregate labels. The standalone demonstration uses a separate public-domain allowlist from the National Archives and Library of Congress. <a href="https://github.com/Mwauramos/enterprise-document-intelligence-rag/blob/main/docs/sources.md">Sources and reuse</a></p>
+    </section>
+    <section id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Application screenshots</h2>
+      <div class="gallery">
+      <figure class="gallery-card"><a href="../../assets/enterprise-document-intelligence-rag/research_workspace.png"><img src="../../assets/enterprise-document-intelligence-rag/research_workspace.png" width="2880" height="1960" loading="lazy" decoding="async" alt="An aggregate drinking water result for Mombasa with the publisher’s page citation."></a><figcaption><h3>Research Workspace</h3><p>An aggregate drinking water result for Mombasa with the publisher’s page citation.</p></figcaption></figure>
+<figure class="gallery-card"><a href="../../assets/enterprise-document-intelligence-rag/source_inspector.png"><img src="../../assets/enterprise-document-intelligence-rag/source_inspector.png" width="2880" height="1960" loading="lazy" decoding="async" alt="Ranked passages with page numbers and retrieval scores."></a><figcaption><h3>Source Inspector</h3><p>Ranked passages with page numbers and retrieval scores.</p></figcaption></figure>
+<figure class="gallery-card"><a href="../../assets/enterprise-document-intelligence-rag/library.png"><img src="../../assets/enterprise-document-intelligence-rag/library.png" width="2880" height="1960" loading="lazy" decoding="async" alt="Publication metadata, original sources and page warnings."></a><figcaption><h3>Document Library</h3><p>Publication metadata, original sources and page warnings.</p></figcaption></figure>
+<figure class="gallery-card"><a href="../../assets/enterprise-document-intelligence-rag/intelligence.png"><img src="../../assets/enterprise-document-intelligence-rag/intelligence.png" width="2880" height="1960" loading="lazy" decoding="async" alt="Source structure and publication comparison controls."></a><figcaption><h3>Document Intelligence</h3><p>Source structure and publication comparison controls.</p></figcaption></figure>
+<figure class="gallery-card"><a href="../../assets/enterprise-document-intelligence-rag/evaluation.png"><img src="../../assets/enterprise-document-intelligence-rag/evaluation.png" width="2880" height="1960" loading="lazy" decoding="async" alt="The frozen configuration’s final recall, citation and abstention results."></a><figcaption><h3>Evaluation Dashboard</h3><p>The frozen configuration’s final recall, citation and abstention results.</p></figcaption></figure>
+<figure class="gallery-card"><a href="../../assets/enterprise-document-intelligence-rag/monitor.png"><img src="../../assets/enterprise-document-intelligence-rag/monitor.png" width="2880" height="1960" loading="lazy" decoding="async" alt="Registered documents, indexed chunks and processing warnings."></a><figcaption><h3>System Monitoring</h3><p>Registered documents, indexed chunks and processing warnings.</p></figcaption></figure>
+<figure class="gallery-card"><a href="../../assets/enterprise-document-intelligence-rag/demo_preview.png"><img src="../../assets/enterprise-document-intelligence-rag/demo_preview.png" width="2880" height="1960" loading="lazy" decoding="async" alt="The archive demonstration cites a 1920 printing of the U.S. Constitution."></a><figcaption><h3>Public Archive Preview</h3><p>The archive demonstration cites a 1920 printing of the U.S. Constitution.</p></figcaption></figure>
+<figure class="gallery-card"><a href="../../assets/enterprise-document-intelligence-rag/mobile_monitor.png"><img src="../../assets/enterprise-document-intelligence-rag/mobile_monitor.png" width="780" height="1688" loading="lazy" decoding="async" alt="Index counts and warnings at a narrow viewport."></a><figcaption><h3>Mobile Monitoring</h3><p>Index counts and warnings at a narrow viewport.</p></figcaption></figure>
+      </div>
+    </section>
+  </main>
+  <footer><a href="../../#projects">Back to ZENIK.AI projects</a></footer>
+</body>
+</html>

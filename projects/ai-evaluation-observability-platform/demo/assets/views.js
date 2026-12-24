@@ -1,7 +1,10 @@
 "use strict";
 function quality(run){
   let preferred=run.task==="rag"?["recall","citation_correctness","answer_correctness","abstention_accuracy"]:["schema_validity","field_accuracy","numeric_tolerance","source_attribution"];
-  return header("Quality evaluation","Different denominators measure retrieval coverage, citation relevance and answer completion.")+
+  const summary=run.task==="rag"
+    ?"Different denominators measure retrieval coverage, citation relevance and answer completion."
+    :"Review event schema validity and field agreement against the pinned USGS CSV references.";
+  return header("Quality evaluation",summary)+
     `<div class="controls">${runSelect()}</div><div class="tiles">${preferred.map(k=>tile(label(k),p(run.metrics[k]?.value),run.metrics[k]?`${n(run.metrics[k].numerator)} / ${n(run.metrics[k].denominator)}`:"No observations")).join("")}</div>`+
     panel("Metric definitions and observations",table(["Metric","Result","Numerator","Denominator","Definition"],Object.entries(run.metrics).map(([k,v])=>
       [esc(label(k)),p(v.value),n(v.numerator),n(v.denominator),esc(definitions[k]?.description || "")])));

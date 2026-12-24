@@ -1,0 +1,116 @@
+{
+  "id": "hist-linux",
+  "application": "document-rag",
+  "application_version": "published-rag",
+  "kind": "historical",
+  "scenario": "none",
+  "status": "complete",
+  "benchmark": "rag-final",
+  "benchmark_version": "independent-v1",
+  "benchmark_sha256": "1f9d992221cfb25d0b754c1960c88f07732ad0709215874a8cd4ed73e922fe96",
+  "task": "rag",
+  "expected": 63,
+  "evaluated": 63,
+  "metrics": {
+    "citation_correctness": {
+      "value": 1.0,
+      "numerator": 48,
+      "denominator": 48
+    },
+    "citation_validity": {
+      "value": 1.0,
+      "numerator": 48,
+      "denominator": 48
+    },
+    "citation_completeness": {
+      "value": 0.8405797101449275,
+      "numerator": 58,
+      "denominator": 69
+    },
+    "fact_coverage": {
+      "value": 0.8405797101449275,
+      "numerator": 58,
+      "denominator": 69
+    },
+    "answer_correctness": {
+      "value": 0.8431372549019608,
+      "numerator": 43,
+      "denominator": 51
+    },
+    "numerical_accuracy": {
+      "value": 0.9333333333333333,
+      "numerator": 56,
+      "denominator": 60
+    },
+    "recall": {
+      "value": 0.9215686274509803,
+      "numerator": 47.0,
+      "denominator": 51
+    },
+    "precision": {
+      "value": 0.20392156862745106,
+      "numerator": 10.400000000000004,
+      "denominator": 51
+    },
+    "mrr": {
+      "value": 0.8588235294117647,
+      "numerator": 43.8,
+      "denominator": 51
+    },
+    "ndcg": {
+      "value": 0.8734786515478072,
+      "numerator": 44.54741122893817,
+      "denominator": 51
+    },
+    "evidence_coverage": {
+      "value": 0.9215686274509803,
+      "numerator": 47.0,
+      "denominator": 51
+    },
+    "abstention_accuracy": {
+      "value": 1.0,
+      "numerator": 12,
+      "denominator": 12
+    }
+  },
+  "execution": {
+    "requests": 63,
+    "p95_ms": 10.6932,
+    "p99_ms": null,
+    "median_ms": null,
+    "tokens": 0,
+    "cost_usd": 0
+  },
+  "model": "extractive-selector-v3",
+  "config": {
+    "key": "dense-table-term-coverage-v1",
+    "platform": "Linux Docker",
+    "dataset_role": "final"
+  },
+  "started": "2026-12-24T06:44:34.306680+00:00",
+  "completed": "2026-12-24T06:44:34.306680+00:00",
+  "artifact_sha256": "88d6fde286b1722aecf7634643245c4852eb41eac65005af23b8ea4e49a76b59",
+  "gates": [
+    {
+      "metric": "recall",
+      "passed": true,
+      "kind": "published",
+      "value": null,
+      "limit": null
+    },
+    {
+      "metric": "citation_correctness",
+      "passed": true,
+      "kind": "published",
+      "value": null,
+      "limit": null
+    },
+    {
+      "metric": "abstention_accuracy",
+      "passed": true,
+      "kind": "published",
+      "value": null,
+      "limit": null
+    }
+  ]
+}

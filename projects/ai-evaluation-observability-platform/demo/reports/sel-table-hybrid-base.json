@@ -1,0 +1,116 @@
+{
+  "id": "sel-table-hybrid-base",
+  "application": "document-rag",
+  "application_version": "published-rag",
+  "kind": "historical",
+  "scenario": "none",
+  "status": "complete",
+  "benchmark": "rag-selection",
+  "benchmark_version": "corrected-lock-v2",
+  "benchmark_sha256": "57f0a8f4d36a602e667bfea807a2cd51251b2141aad551945a453927ab8fc451",
+  "task": "rag",
+  "expected": 80,
+  "evaluated": 80,
+  "metrics": {
+    "citation_correctness": {
+      "value": 0.8873239436619719,
+      "numerator": 63,
+      "denominator": 71
+    },
+    "citation_validity": {
+      "value": 1.0,
+      "numerator": 71,
+      "denominator": 71
+    },
+    "citation_completeness": {
+      "value": 0.8536585365853658,
+      "numerator": 70,
+      "denominator": 82
+    },
+    "fact_coverage": {
+      "value": 0.8536585365853658,
+      "numerator": 70,
+      "denominator": 82
+    },
+    "answer_correctness": {
+      "value": 0.8382352941176471,
+      "numerator": 57,
+      "denominator": 68
+    },
+    "numerical_accuracy": {
+      "value": 0.9210526315789473,
+      "numerator": 70,
+      "denominator": 76
+    },
+    "recall": {
+      "value": 0.8676470588235294,
+      "numerator": 59.0,
+      "denominator": 68
+    },
+    "precision": {
+      "value": 0.19117647058823525,
+      "numerator": 12.999999999999996,
+      "denominator": 68
+    },
+    "mrr": {
+      "value": 0.7779411764705884,
+      "numerator": 52.900000000000006,
+      "denominator": 68
+    },
+    "ndcg": {
+      "value": 0.7991229123704824,
+      "numerator": 54.3403580411928,
+      "denominator": 68
+    },
+    "evidence_coverage": {
+      "value": 0.8676470588235294,
+      "numerator": 59.0,
+      "denominator": 68
+    },
+    "abstention_accuracy": {
+      "value": 1.0,
+      "numerator": 12,
+      "denominator": 12
+    }
+  },
+  "execution": {
+    "requests": 80,
+    "p95_ms": 21.8834,
+    "p99_ms": null,
+    "median_ms": null,
+    "tokens": 0,
+    "cost_usd": 0
+  },
+  "model": "extractive-selector-v2",
+  "config": {
+    "key": "table/hybrid/base",
+    "platform": "Historical selection",
+    "dataset_role": "heldout"
+  },
+  "started": "2026-12-23T16:48:34.098508+00:00",
+  "completed": "2026-12-23T16:48:34.098508+00:00",
+  "artifact_sha256": "5b40b6a9bfdef3f064cb0becb8ddd4a548ebd6ed3050daabce9c8f4e3df965b4",
+  "gates": [
+    {
+      "metric": "recall",
+      "passed": true,
+      "kind": "published",
+      "value": null,
+      "limit": null
+    },
+    {
+      "metric": "citation_correctness",
+      "passed": false,
+      "kind": "published",
+      "value": null,
+      "limit": null
+    },
+    {
+      "metric": "abstention_accuracy",
+      "passed": true,
+      "kind": "published",
+      "value": null,
+      "limit": null
+    }
+  ]
+}

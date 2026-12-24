@@ -1,0 +1,13 @@
+metric,value,numerator,denominator
+citation_correctness,1.0,46,46
+citation_validity,1.0,46,46
+citation_completeness,0.8115942028985508,56,69
+fact_coverage,0.8115942028985508,56,69
+answer_correctness,0.803921568627451,41,51
+numerical_accuracy,0.9,54,60
+recall,0.9215686274509803,47.0,51
+precision,0.20392156862745106,10.400000000000004,51
+mrr,0.8274509803921569,42.2,51
+ndcg,0.8494336635962205,43.321116843407246,51
+evidence_coverage,0.9215686274509803,47.0,51
+abstention_accuracy,1.0,12,12

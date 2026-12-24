@@ -1,0 +1,1272 @@
+{
+  "/runs": [
+    {
+      "id": "7c1b8a160e794d",
+      "application": "usgs-quakeml",
+      "application_version": "1.0.0",
+      "kind": "new",
+      "scenario": "none",
+      "baseline": null,
+      "status": "complete",
+      "started": "2026-12-24T07:10:03.055026+00:00",
+      "completed": "2026-12-24T07:10:03.478238+00:00",
+      "benchmark": "usgs-seismic",
+      "benchmark_version": "fdsn-2024-v1",
+      "benchmark_sha256": "0d13568f5f68fda5dd9ff8cccdac9693f4ed69a274bb7d3e5d30a2abe49e7d03",
+      "expected": 44,
+      "evaluated": 44,
+      "task": "structured",
+      "model": "deterministic QuakeML preferred-origin parser",
+      "config": {
+        "format": "QuakeML 1.2",
+        "provider": null
+      },
+      "metrics": {
+        "schema_validity": {
+          "value": 1.0,
+          "numerator": 44,
+          "denominator": 44
+        },
+        "field_accuracy": {
+          "value": 1.0,
+          "numerator": 440,
+          "denominator": 440
+        },
+        "required_completeness": {
+          "value": 1.0,
+          "numerator": 440,
+          "denominator": 440
+        },
+        "numeric_tolerance": {
+          "value": 1.0,
+          "numerator": 176,
+          "denominator": 176
+        },
+        "unit_consistency": {
+          "value": 1.0,
+          "numerator": 88,
+          "denominator": 88
+        },
+        "date_accuracy": {
+          "value": 1.0,
+          "numerator": 44,
+          "denominator": 44
+        },
+        "source_attribution": {
+          "value": 1.0,
+          "numerator": 44,
+          "denominator": 44
+        },
+        "execution_success": {
+          "value": 1.0,
+          "numerator": 44,
+          "denominator": 44
+        },
+        "error_rate": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 44
+        },
+        "timeout_rate": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 44
+        }
+      },
+      "gates": [
+        {
+          "metric": "coverage",
+          "value": 1.0,
+          "limit": 1,
+          "passed": true,
+          "kind": "minimum"
+        },
+        {
+          "metric": "completed",
+          "value": "complete",
+          "limit": "complete",
+          "passed": true,
+          "kind": "status"
+        },
+        {
+          "metric": "p95_ms",
+          "value": 0.3982999987783842,
+          "limit": 1000,
+          "passed": true,
+          "kind": "maximum"
+        },
+        {
+          "metric": "schema_validity",
+          "value": 1.0,
+          "limit": 0.95,
+          "passed": true,
+          "kind": "minimum"
+        },
+        {
+          "metric": "field_accuracy",
+          "value": 1.0,
+          "limit": 0.95,
+          "passed": true,
+          "kind": "minimum"
+        },
+        {
+          "metric": "source_attribution",
+          "value": 1.0,
+          "limit": 0.98,
+          "passed": true,
+          "kind": "minimum"
+        },
+        {
+          "metric": "error_rate",
+          "value": 0.0,
+          "limit": 0.02,
+          "passed": true,
+          "kind": "maximum"
+        },
+        {
+          "metric": "timeout_rate",
+          "value": 0.0,
+          "limit": 0.02,
+          "passed": true,
+          "kind": "maximum"
+        }
+      ],
+      "execution": {
+        "requests": 44,
+        "samples": 44,
+        "median_ms": 0.31540000054519624,
+        "p95_ms": 0.3982999987783842,
+        "p99_ms": null,
+        "tokens": 0,
+        "token_samples": 44,
+        "cost_usd": 0.0,
+        "cost_samples": 44
+      }
+    },
+    {
+      "id": "143a95d8760640",
+      "application": "document-rag",
+      "application_version": "c87b82c485f95bb026801ea75ce2f6a678b2bdfe",
+      "kind": "new",
+      "scenario": "none",
+      "baseline": "hist-win",
+      "status": "complete",
+      "started": "2026-12-24T07:09:55.517501+00:00",
+      "completed": "2026-12-24T07:10:01.834162+00:00",
+      "benchmark": "rag-final",
+      "benchmark_version": "independent-v1",
+      "benchmark_sha256": "1f9d992221cfb25d0b754c1960c88f07732ad0709215874a8cd4ed73e922fe96",
+      "expected": 63,
+      "evaluated": 63,
+      "task": "rag",
+      "model": "offline extractive-selector-v3",
+      "config": {
+        "embedding": "TF-IDF SVD 96",
+        "seed": 42,
+        "mode": "dense",
+        "k": 5,
+        "rerank": "idf term coverage",
+        "chunk_words": 180,
+        "overlap": 30
+      },
+      "metrics": {
+        "recall": {
+          "value": 0.9215686274509803,
+          "numerator": 47.0,
+          "denominator": 51
+        },
+        "precision": {
+          "value": 0.20392156862745106,
+          "numerator": 10.400000000000004,
+          "denominator": 51
+        },
+        "mrr": {
+          "value": 0.8274509803921569,
+          "numerator": 42.2,
+          "denominator": 51
+        },
+        "ndcg": {
+          "value": 0.8494336635962205,
+          "numerator": 43.321116843407246,
+          "denominator": 51
+        },
+        "source_relevance": {
+          "value": 0.20392156862745098,
+          "numerator": 52,
+          "denominator": 255
+        },
+        "evidence_coverage": {
+          "value": 0.9215686274509803,
+          "numerator": 47,
+          "denominator": 51
+        },
+        "fact_coverage": {
+          "value": 0.8115942028985508,
+          "numerator": 56,
+          "denominator": 69
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "numerator": 46,
+          "denominator": 46
+        },
+        "citation_correctness": {
+          "value": 1.0,
+          "numerator": 46,
+          "denominator": 46
+        },
+        "citation_completeness": {
+          "value": 0.8115942028985508,
+          "numerator": 56,
+          "denominator": 69
+        },
+        "numerical_accuracy": {
+          "value": 0.9,
+          "numerator": 54,
+          "denominator": 60
+        },
+        "unsupported_claims": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 46
+        },
+        "answer_correctness": {
+          "value": 0.803921568627451,
+          "numerator": 41,
+          "denominator": 51
+        },
+        "execution_success": {
+          "value": 1.0,
+          "numerator": 63,
+          "denominator": 63
+        },
+        "error_rate": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 63
+        },
+        "timeout_rate": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 63
+        },
+        "abstention_accuracy": {
+          "value": 1.0,
+          "numerator": 12,
+          "denominator": 12
+        }
+      },
+      "gates": [
+        {
+          "metric": "coverage",
+          "value": 1.0,
+          "limit": 1,
+          "passed": true,
+          "kind": "minimum"
+        },
+        {
+          "metric": "completed",
+          "value": "complete",
+          "limit": "complete",
+          "passed": true,
+          "kind": "status"
+        },
+        {
+          "metric": "p95_ms",
+          "value": 12.792599998647347,
+          "limit": 1000,
+          "passed": true,
+          "kind": "maximum"
+        },
+        {
+          "metric": "recall",
+          "value": 0.9215686274509803,
+          "limit": 0.85,
+          "passed": true,
+          "kind": "minimum"
+        },
+        {
+          "metric": "recall",
+          "value": 0.0,
+          "limit": -0.05,
+          "passed": true,
+          "kind": "baseline_delta"
+        },
+        {
+          "metric": "citation_correctness",
+          "value": 1.0,
+          "limit": 0.9,
+          "passed": true,
+          "kind": "minimum"
+        },
+        {
+          "metric": "citation_correctness",
+          "value": 0.0,
+          "limit": -0.05,
+          "passed": true,
+          "kind": "baseline_delta"
+        },
+        {
+          "metric": "abstention_accuracy",
+          "value": 1.0,
+          "limit": 0.9,
+          "passed": true,
+          "kind": "minimum"
+        },
+        {
+          "metric": "error_rate",
+          "value": 0.0,
+          "limit": 0.02,
+          "passed": true,
+          "kind": "maximum"
+        },
+        {
+          "metric": "timeout_rate",
+          "value": 0.0,
+          "limit": 0.02,
+          "passed": true,
+          "kind": "maximum"
+        }
+      ],
+      "execution": {
+        "requests": 63,
+        "samples": 63,
+        "median_ms": 10.005500000261236,
+        "p95_ms": 12.792599998647347,
+        "p99_ms": null,
+        "tokens": 0,
+        "token_samples": 63,
+        "cost_usd": 0.0,
+        "cost_samples": 63
+      }
+    },
+    {
+      "id": "sel-table-hybrid-base",
+      "application": "document-rag",
+      "application_version": "published-rag",
+      "kind": "historical",
+      "scenario": "none",
+      "status": "complete",
+      "benchmark": "rag-selection",
+      "benchmark_version": "corrected-lock-v2",
+      "benchmark_sha256": "57f0a8f4d36a602e667bfea807a2cd51251b2141aad551945a453927ab8fc451",
+      "task": "rag",
+      "expected": 80,
+      "evaluated": 80,
+      "metrics": {
+        "citation_correctness": {
+          "value": 0.8873239436619719,
+          "numerator": 63,
+          "denominator": 71
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "numerator": 71,
+          "denominator": 71
+        },
+        "citation_completeness": {
+          "value": 0.8536585365853658,
+          "numerator": 70,
+          "denominator": 82
+        },
+        "fact_coverage": {
+          "value": 0.8536585365853658,
+          "numerator": 70,
+          "denominator": 82
+        },
+        "answer_correctness": {
+          "value": 0.8382352941176471,
+          "numerator": 57,
+          "denominator": 68
+        },
+        "numerical_accuracy": {
+          "value": 0.9210526315789473,
+          "numerator": 70,
+          "denominator": 76
+        },
+        "recall": {
+          "value": 0.8676470588235294,
+          "numerator": 59.0,
+          "denominator": 68
+        },
+        "precision": {
+          "value": 0.19117647058823525,
+          "numerator": 12.999999999999996,
+          "denominator": 68
+        },
+        "mrr": {
+          "value": 0.7779411764705884,
+          "numerator": 52.900000000000006,
+          "denominator": 68
+        },
+        "ndcg": {
+          "value": 0.7991229123704824,
+          "numerator": 54.3403580411928,
+          "denominator": 68
+        },
+        "evidence_coverage": {
+          "value": 0.8676470588235294,
+          "numerator": 59.0,
+          "denominator": 68
+        },
+        "abstention_accuracy": {
+          "value": 1.0,
+          "numerator": 12,
+          "denominator": 12
+        }
+      },
+      "execution": {
+        "requests": 80,
+        "p95_ms": 21.8834,
+        "p99_ms": null,
+        "median_ms": null,
+        "tokens": 0,
+        "cost_usd": 0
+      },
+      "model": "extractive-selector-v2",
+      "config": {
+        "key": "table/hybrid/base",
+        "platform": "Historical selection",
+        "dataset_role": "heldout"
+      },
+      "started": "2026-12-23T16:48:34.098508+00:00",
+      "completed": "2026-12-23T16:48:34.098508+00:00",
+      "artifact_sha256": "5b40b6a9bfdef3f064cb0becb8ddd4a548ebd6ed3050daabce9c8f4e3df965b4",
+      "gates": [
+        {
+          "metric": "recall",
+          "passed": true,
+          "kind": "published",
+          "value": null,
+          "limit": null
+        },
+        {
+          "metric": "citation_correctness",
+          "passed": false,
+          "kind": "published",
+          "value": null,
+          "limit": null
+        },
+        {
+          "metric": "abstention_accuracy",
+          "passed": true,
+          "kind": "published",
+          "value": null,
+          "limit": null
+        }
+      ]
+    },
+    {
+      "id": "sel-table-dense-rerank",
+      "application": "document-rag",
+      "application_version": "published-rag",
+      "kind": "historical",
+      "scenario": "none",
+      "status": "complete",
+      "benchmark": "rag-selection",
+      "benchmark_version": "corrected-lock-v2",
+      "benchmark_sha256": "57f0a8f4d36a602e667bfea807a2cd51251b2141aad551945a453927ab8fc451",
+      "task": "rag",
+      "expected": 80,
+      "evaluated": 80,
+      "metrics": {
+        "citation_correctness": {
+          "value": 0.9436619718309859,
+          "numerator": 67,
+          "denominator": 71
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "numerator": 71,
+          "denominator": 71
+        },
+        "citation_completeness": {
+          "value": 0.9024390243902439,
+          "numerator": 74,
+          "denominator": 82
+        },
+        "fact_coverage": {
+          "value": 0.9024390243902439,
+          "numerator": 74,
+          "denominator": 82
+        },
+        "answer_correctness": {
+          "value": 0.8970588235294118,
+          "numerator": 61,
+          "denominator": 68
+        },
+        "numerical_accuracy": {
+          "value": 0.9736842105263158,
+          "numerator": 74,
+          "denominator": 76
+        },
+        "recall": {
+          "value": 0.9264705882352942,
+          "numerator": 63.0,
+          "denominator": 68
+        },
+        "precision": {
+          "value": 0.20294117647058815,
+          "numerator": 13.799999999999994,
+          "denominator": 68
+        },
+        "mrr": {
+          "value": 0.8921568627450981,
+          "numerator": 60.66666666666667,
+          "denominator": 68
+        },
+        "ndcg": {
+          "value": 0.9028676158256479,
+          "numerator": 61.39499787614405,
+          "denominator": 68
+        },
+        "evidence_coverage": {
+          "value": 0.9264705882352942,
+          "numerator": 63.0,
+          "denominator": 68
+        },
+        "abstention_accuracy": {
+          "value": 1.0,
+          "numerator": 12,
+          "denominator": 12
+        }
+      },
+      "execution": {
+        "requests": 80,
+        "p95_ms": 20.121,
+        "p99_ms": null,
+        "median_ms": null,
+        "tokens": 0,
+        "cost_usd": 0
+      },
+      "model": "extractive-selector-v2",
+      "config": {
+        "key": "table/dense/rerank",
+        "platform": "Historical selection",
+        "dataset_role": "heldout"
+      },
+      "started": "2026-12-23T16:48:34.098508+00:00",
+      "completed": "2026-12-23T16:48:34.098508+00:00",
+      "artifact_sha256": "5b40b6a9bfdef3f064cb0becb8ddd4a548ebd6ed3050daabce9c8f4e3df965b4",
+      "gates": [
+        {
+          "metric": "recall",
+          "passed": true,
+          "kind": "published",
+          "value": null,
+          "limit": null
+        },
+        {
+          "metric": "citation_correctness",
+          "passed": true,
+          "kind": "published",
+          "value": null,
+          "limit": null
+        },
+        {
+          "metric": "abstention_accuracy",
+          "passed": true,
+          "kind": "published",
+          "value": null,
+          "limit": null
+        }
+      ]
+    },
+    {
+      "id": "sel-table-lexical-base",
+      "application": "document-rag",
+      "application_version": "published-rag",
+      "kind": "historical",
+      "scenario": "none",
+      "status": "complete",
+      "benchmark": "rag-selection",
+      "benchmark_version": "corrected-lock-v2",
+      "benchmark_sha256": "57f0a8f4d36a602e667bfea807a2cd51251b2141aad551945a453927ab8fc451",
+      "task": "rag",
+      "expected": 80,
+      "evaluated": 80,
+      "metrics": {
+        "citation_correctness": {
+          "value": 0.788235294117647,
+          "numerator": 67,
+          "denominator": 85
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "numerator": 85,
+          "denominator": 85
+        },
+        "citation_completeness": {
+          "value": 0.9024390243902439,
+          "numerator": 74,
+          "denominator": 82
+        },
+        "fact_coverage": {
+          "value": 0.9024390243902439,
+          "numerator": 74,
+          "denominator": 82
+        },
+        "answer_correctness": {
+          "value": 0.8970588235294118,
+          "numerator": 61,
+          "denominator": 68
+        },
+        "numerical_accuracy": {
+          "value": 0.9736842105263158,
+          "numerator": 74,
+          "denominator": 76
+        },
+        "recall": {
+          "value": 0.9411764705882353,
+          "numerator": 64.0,
+          "denominator": 68
+        },
+        "precision": {
+          "value": 0.20588235294117638,
+          "numerator": 13.999999999999993,
+          "denominator": 68
+        },
+        "mrr": {
+          "value": 0.8901960784313726,
+          "numerator": 60.53333333333334,
+          "denominator": 68
+        },
+        "ndcg": {
+          "value": 0.9050545616253163,
+          "numerator": 61.54371019052151,
+          "denominator": 68
+        },
+        "evidence_coverage": {
+          "value": 0.9411764705882353,
+          "numerator": 64.0,
+          "denominator": 68
+        },
+        "abstention_accuracy": {
+          "value": 0.9166666666666666,
+          "numerator": 11,
+          "denominator": 12
+        }
+      },
+      "execution": {
+        "requests": 80,
+        "p95_ms": 10.2604,
+        "p99_ms": null,
+        "median_ms": null,
+        "tokens": 0,
+        "cost_usd": 0
+      },
+      "model": "extractive-selector-v2",
+      "config": {
+        "key": "table/lexical/base",
+        "platform": "Historical selection",
+        "dataset_role": "heldout"
+      },
+      "started": "2026-12-23T16:48:34.098508+00:00",
+      "completed": "2026-12-23T16:48:34.098508+00:00",
+      "artifact_sha256": "5b40b6a9bfdef3f064cb0becb8ddd4a548ebd6ed3050daabce9c8f4e3df965b4",
+      "gates": [
+        {
+          "metric": "recall",
+          "passed": true,
+          "kind": "published",
+          "value": null,
+          "limit": null
+        },
+        {
+          "metric": "citation_correctness",
+          "passed": false,
+          "kind": "published",
+          "value": null,
+          "limit": null
+        },
+        {
+          "metric": "abstention_accuracy",
+          "passed": true,
+          "kind": "published",
+          "value": null,
+          "limit": null
+        }
+      ]
+    },
+    {
+      "id": "hist-linux",
+      "application": "document-rag",
+      "application_version": "published-rag",
+      "kind": "historical",
+      "scenario": "none",
+      "status": "complete",
+      "benchmark": "rag-final",
+      "benchmark_version": "independent-v1",
+      "benchmark_sha256": "1f9d992221cfb25d0b754c1960c88f07732ad0709215874a8cd4ed73e922fe96",
+      "task": "rag",
+      "expected": 63,
+      "evaluated": 63,
+      "metrics": {
+        "citation_correctness": {
+          "value": 1.0,
+          "numerator": 48,
+          "denominator": 48
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "numerator": 48,
+          "denominator": 48
+        },
+        "citation_completeness": {
+          "value": 0.8405797101449275,
+          "numerator": 58,
+          "denominator": 69
+        },
+        "fact_coverage": {
+          "value": 0.8405797101449275,
+          "numerator": 58,
+          "denominator": 69
+        },
+        "answer_correctness": {
+          "value": 0.8431372549019608,
+          "numerator": 43,
+          "denominator": 51
+        },
+        "numerical_accuracy": {
+          "value": 0.9333333333333333,
+          "numerator": 56,
+          "denominator": 60
+        },
+        "recall": {
+          "value": 0.9215686274509803,
+          "numerator": 47.0,
+          "denominator": 51
+        },
+        "precision": {
+          "value": 0.20392156862745106,
+          "numerator": 10.400000000000004,
+          "denominator": 51
+        },
+        "mrr": {
+          "value": 0.8588235294117647,
+          "numerator": 43.8,
+          "denominator": 51
+        },
+        "ndcg": {
+          "value": 0.8734786515478072,
+          "numerator": 44.54741122893817,
+          "denominator": 51
+        },
+        "evidence_coverage": {
+          "value": 0.9215686274509803,
+          "numerator": 47.0,
+          "denominator": 51
+        },
+        "abstention_accuracy": {
+          "value": 1.0,
+          "numerator": 12,
+          "denominator": 12
+        }
+      },
+      "execution": {
+        "requests": 63,
+        "p95_ms": 10.6932,
+        "p99_ms": null,
+        "median_ms": null,
+        "tokens": 0,
+        "cost_usd": 0
+      },
+      "model": "extractive-selector-v3",
+      "config": {
+        "key": "dense-table-term-coverage-v1",
+        "platform": "Linux Docker",
+        "dataset_role": "final"
+      },
+      "started": "2026-12-24T06:44:34.306680+00:00",
+      "completed": "2026-12-24T06:44:34.306680+00:00",
+      "artifact_sha256": "88d6fde286b1722aecf7634643245c4852eb41eac65005af23b8ea4e49a76b59",
+      "gates": [
+        {
+          "metric": "recall",
+          "passed": true,
+          "kind": "published",
+          "value": null,
+          "limit": null
+        },
+        {
+          "metric": "citation_correctness",
+          "passed": true,
+          "kind": "published",
+          "value": null,
+          "limit": null
+        },
+        {
+          "metric": "abstention_accuracy",
+          "passed": true,
+          "kind": "published",
+          "value": null,
+          "limit": null
+        }
+      ]
+    },
+    {
+      "id": "hist-win",
+      "application": "document-rag",
+      "application_version": "published-rag",
+      "kind": "historical",
+      "scenario": "none",
+      "status": "complete",
+      "benchmark": "rag-final",
+      "benchmark_version": "independent-v1",
+      "benchmark_sha256": "1f9d992221cfb25d0b754c1960c88f07732ad0709215874a8cd4ed73e922fe96",
+      "task": "rag",
+      "expected": 63,
+      "evaluated": 63,
+      "metrics": {
+        "citation_correctness": {
+          "value": 1.0,
+          "numerator": 46,
+          "denominator": 46
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "numerator": 46,
+          "denominator": 46
+        },
+        "citation_completeness": {
+          "value": 0.8115942028985508,
+          "numerator": 56,
+          "denominator": 69
+        },
+        "fact_coverage": {
+          "value": 0.8115942028985508,
+          "numerator": 56,
+          "denominator": 69
+        },
+        "answer_correctness": {
+          "value": 0.803921568627451,
+          "numerator": 41,
+          "denominator": 51
+        },
+        "numerical_accuracy": {
+          "value": 0.9,
+          "numerator": 54,
+          "denominator": 60
+        },
+        "recall": {
+          "value": 0.9215686274509803,
+          "numerator": 47.0,
+          "denominator": 51
+        },
+        "precision": {
+          "value": 0.20392156862745106,
+          "numerator": 10.400000000000004,
+          "denominator": 51
+        },
+        "mrr": {
+          "value": 0.8274509803921569,
+          "numerator": 42.2,
+          "denominator": 51
+        },
+        "ndcg": {
+          "value": 0.8494336635962205,
+          "numerator": 43.321116843407246,
+          "denominator": 51
+        },
+        "evidence_coverage": {
+          "value": 0.9215686274509803,
+          "numerator": 47.0,
+          "denominator": 51
+        },
+        "abstention_accuracy": {
+          "value": 1.0,
+          "numerator": 12,
+          "denominator": 12
+        }
+      },
+      "execution": {
+        "requests": 63,
+        "p95_ms": 8.9507,
+        "p99_ms": null,
+        "median_ms": null,
+        "tokens": 0,
+        "cost_usd": 0
+      },
+      "model": "extractive-selector-v3",
+      "config": {
+        "key": "dense-table-term-coverage-v1",
+        "platform": "Windows",
+        "dataset_role": "final"
+      },
+      "started": "2026-12-24T06:43:48.759860+00:00",
+      "completed": "2026-12-24T06:43:48.759860+00:00",
+      "artifact_sha256": "858febc853e09018ff9f0eeaefb29b02e568a034db7c6d8ea5920cffcd5d17a8",
+      "gates": [
+        {
+          "metric": "recall",
+          "passed": true,
+          "kind": "published",
+          "value": null,
+          "limit": null
+        },
+        {
+          "metric": "citation_correctness",
+          "passed": true,
+          "kind": "published",
+          "value": null,
+          "limit": null
+        },
+        {
+          "metric": "abstention_accuracy",
+          "passed": true,
+          "kind": "published",
+          "value": null,
+          "limit": null
+        }
+      ]
+    }
+  ],
+  "/benchmarks": [
+    {
+      "id": "rag-selection",
+      "version": "corrected-lock-v2",
+      "task": "rag",
+      "count": 100,
+      "partitions": {
+        "heldout": 80,
+        "development": 20
+      },
+      "source": "Kenya DHS 2014 and 2022 official documents",
+      "license": "Published aggregate annotations and source links only. No redistribution of publisher PDFs assumed.",
+      "provenance": "Existing 100-question release. Positive labels programmatically source-checked; no human review.",
+      "created": "2026-12-23",
+      "modified": "2026-12-23",
+      "sha256": "57f0a8f4d36a602e667bfea807a2cd51251b2141aad551945a453927ab8fc451",
+      "answerable": 84,
+      "categories": {
+        "table_numeric": 56,
+        "within_table": 8,
+        "cross_document": 8,
+        "national_reference": 6,
+        "publication_date": 5,
+        "cross_edition": 1,
+        "ambiguous": 4,
+        "out_of_corpus": 6,
+        "adversarial": 6
+      },
+      "validated": true
+    },
+    {
+      "id": "rag-final",
+      "version": "independent-v1",
+      "task": "rag",
+      "count": 63,
+      "partitions": {
+        "final": 63
+      },
+      "source": "13 unseen Kenya DHS reports and county sheets",
+      "license": "Published aggregate annotations and source links only. No redistribution of publisher PDFs assumed.",
+      "provenance": "51 source-verified answerable cases and 12 authored negative cases; no human review.",
+      "created": "2026-12-24",
+      "modified": "2026-12-24",
+      "sha256": "1f9d992221cfb25d0b754c1960c88f07732ad0709215874a8cd4ed73e922fe96",
+      "answerable": 51,
+      "categories": {
+        "table_numeric": 30,
+        "within_table": 10,
+        "cross_document": 5,
+        "publication_date": 3,
+        "cross_edition": 3,
+        "unsupported": 12
+      },
+      "validated": true
+    },
+    {
+      "id": "usgs-seismic",
+      "version": "fdsn-2024-v1",
+      "task": "structured",
+      "count": 44,
+      "partitions": {
+        "verification": 44
+      },
+      "source": "USGS Earthquake Catalog, US network results only, 2024",
+      "license": "USGS-origin scientific measurements and factual labels with attribution. Raw downloads excluded from release.",
+      "provenance": "Independent USGS CSV labels vs QuakeML extraction. No human review.",
+      "created": "2026-12-24",
+      "modified": "2026-12-24",
+      "sha256": "0d13568f5f68fda5dd9ff8cccdac9693f4ed69a274bb7d3e5d30a2abe49e7d03",
+      "answerable": 44,
+      "categories": {
+        "preferred-hypocenter-and-magnitude": 44
+      },
+      "validated": true
+    }
+  ],
+  "/health": {
+    "mode": "replay",
+    "runs": 7
+  },
+  "/applications": [
+    {
+      "id": "document-rag",
+      "version": "c87b82c485f95bb026801ea75ce2f6a678b2bdfe",
+      "task": "rag",
+      "dataset": "rag-final",
+      "model": "offline extractive-selector-v3",
+      "config": {
+        "embedding": "TF-IDF SVD 96",
+        "seed": 42,
+        "mode": "dense",
+        "k": 5,
+        "rerank": "idf term coverage",
+        "chunk_words": 180,
+        "overlap": 30
+      }
+    },
+    {
+      "id": "usgs-quakeml",
+      "version": "1.0.0",
+      "task": "structured",
+      "dataset": "usgs-seismic",
+      "model": "deterministic QuakeML preferred-origin parser",
+      "config": {
+        "format": "QuakeML 1.2",
+        "provider": null
+      }
+    }
+  ],
+  "/metrics": {
+    "recall": {
+      "denominator": "answerable cases with labelled pages",
+      "tasks": "rag",
+      "description": "Mean fraction of distinct relevant pages in the returned ranks",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "precision": {
+      "denominator": "answerable cases",
+      "tasks": "rag",
+      "description": "Mean relevant distinct page count divided by k",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "mrr": {
+      "denominator": "answerable cases",
+      "tasks": "rag",
+      "description": "Mean reciprocal rank of the first labelled page",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "ndcg": {
+      "denominator": "answerable cases",
+      "tasks": "rag",
+      "description": "Binary nDCG with duplicate pages receiving no extra credit",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "source_relevance": {
+      "denominator": "returned ranks on answerable cases",
+      "tasks": "rag",
+      "description": "Share of returned positions containing a distinct labelled page",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "evidence_coverage": {
+      "denominator": "answerable cases",
+      "tasks": "rag",
+      "description": "Share with every labelled page in the returned ranks",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "fact_coverage": {
+      "denominator": "labelled facts",
+      "tasks": "rag",
+      "description": "Labelled facts backed by a valid excerpt",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "numerical_accuracy": {
+      "denominator": "labelled non-imprint numeric facts",
+      "tasks": "rag",
+      "description": "Matches on source, value, comparator and unit",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "citation_validity": {
+      "denominator": "emitted citations",
+      "tasks": "rag",
+      "description": "Quote and provenance resolve to the retrieved chunk",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "citation_correctness": {
+      "denominator": "emitted citations",
+      "tasks": "rag",
+      "description": "Valid citations supporting at least one reference fact",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "citation_completeness": {
+      "denominator": "labelled facts",
+      "tasks": "rag",
+      "description": "Share of reference facts supported by at least one citation",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "unsupported_claims": {
+      "denominator": "emitted citations",
+      "tasks": "rag",
+      "description": "Share failing source/quote validity, excluding irrelevant but authentic quotes",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "abstention_accuracy": {
+      "denominator": "unanswerable cases",
+      "tasks": "rag",
+      "description": "Share that abstained without an error",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "answer_correctness": {
+      "denominator": "answerable cases",
+      "tasks": "rag",
+      "description": "Every reference fact supported",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "exact_match": {
+      "denominator": "cases with a text reference",
+      "tasks": "qa",
+      "description": "Exact string equality",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "normalized_match": {
+      "denominator": "cases with a text reference",
+      "tasks": "qa",
+      "description": "Case-, whitespace- and punctuation-normalized equality",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "schema_validity": {
+      "denominator": "attempted structured cases",
+      "tasks": "structured",
+      "description": "Exactly the required fields, valid typed output and ranges",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "field_accuracy": {
+      "denominator": "reference fields",
+      "tasks": "structured",
+      "description": "Share of reference fields matching within stated tolerances",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "required_completeness": {
+      "denominator": "required fields",
+      "tasks": "structured",
+      "description": "Share present and non-null",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "numeric_tolerance": {
+      "denominator": "reference numeric fields",
+      "tasks": "structured",
+      "description": "Absolute tolerance for coordinates, depth and magnitude",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "unit_consistency": {
+      "denominator": "required unit fields",
+      "tasks": "structured",
+      "description": "Exact declared unit matches",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "date_accuracy": {
+      "denominator": "expected event timestamps",
+      "tasks": "structured",
+      "description": "Same timezone-aware UTC instant within 1 ms",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "source_attribution": {
+      "denominator": "structured cases",
+      "tasks": "structured",
+      "description": "Exact approved event link",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "task_completion": {
+      "denominator": "agent cases",
+      "tasks": "agent",
+      "description": "Execution completed and reference outcome satisfies validator",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "tool_validity": {
+      "denominator": "agent tool calls",
+      "tasks": "agent",
+      "description": "Tool is on the case allowlist and adapter reports valid execution",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "output_validation": {
+      "denominator": "agent cases",
+      "tasks": "agent",
+      "description": "All reference output fields match",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "step_count": {
+      "denominator": "agent cases",
+      "tasks": "agent",
+      "description": "Mean emitted tool events",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "execution_success": {
+      "denominator": "attempted cases",
+      "tasks": "all",
+      "description": "Execution completed or abstained",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "error_rate": {
+      "denominator": "attempted cases",
+      "tasks": "all",
+      "description": "Cases with runtime errors, excluding timeouts",
+      "aggregation": "sum numerator / sum denominator"
+    },
+    "timeout_rate": {
+      "denominator": "attempted cases",
+      "tasks": "all",
+      "description": "Cases exceeding the configured observation budget",
+      "aggregation": "sum numerator / sum denominator"
+    }
+  },
+  "/gates": {
+    "qa": {
+      "normalized_match": {
+        "min": 0.9
+      },
+      "error_rate": {
+        "max": 0.02
+      }
+    },
+    "agent": {
+      "task_completion": {
+        "min": 0.9
+      },
+      "error_rate": {
+        "max": 0.02
+      },
+      "timeout_rate": {
+        "max": 0.02
+      }
+    },
+    "rag": {
+      "recall": {
+        "min": 0.85,
+        "max_drop": 0.05
+      },
+      "citation_correctness": {
+        "min": 0.9,
+        "max_drop": 0.05
+      },
+      "abstention_accuracy": {
+        "min": 0.9
+      },
+      "error_rate": {
+        "max": 0.02
+      },
+      "timeout_rate": {
+        "max": 0.02
+      }
+    },
+    "structured": {
+      "schema_validity": {
+        "min": 0.95
+      },
+      "field_accuracy": {
+        "min": 0.95
+      },
+      "source_attribution": {
+        "min": 0.98
+      },
+      "error_rate": {
+        "max": 0.02
+      },
+      "timeout_rate": {
+        "max": 0.02
+      }
+    }
+  }
+}

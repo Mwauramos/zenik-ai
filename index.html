@@ -6,7 +6,7 @@
   <title>ZENIK.AI | Amos Mwaura</title>
   <meta name="description" content="Amos Mwaura builds data science, analytics and applied AI projects across healthcare, business and research, with live demos and open source code."/>
   <meta property="og:title" content="ZENIK.AI | Amos Mwaura"/>
-  <meta property="og:description" content="Data science, analytics and applied AI portfolio: 29 projects, live demos, and a fine-tuned LLM."/>
+  <meta property="og:description" content="Data science, analytics and applied AI portfolio: 30 projects, live demos, and a fine-tuned LLM."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://mwauramos.github.io/zenik-ai/"/>
   <meta property="og:image" content="https://mwauramos.github.io/zenik-ai/assets/logo.png"/>
@@ -100,8 +100,8 @@
     .card-links { display: flex; gap: 12px; margin-top: auto; }
     .card-link { font-size: 12px; font-weight: 600; color: var(--blue-light); text-decoration: none; transition: color 0.2s; }
     .card-link:hover { color: var(--cyan); }
-    .retail-card .retail-thumbnail, .rag-card .rag-thumbnail { display: block; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-    .retail-card .retail-thumbnail img, .rag-card .rag-thumbnail img { display: block; width: 100%; height: auto; }
+    .retail-card .retail-thumbnail, .rag-card .rag-thumbnail, .eval-card .eval-thumbnail { display: block; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .retail-card .retail-thumbnail img, .rag-card .rag-thumbnail img, .eval-card .eval-thumbnail img { display: block; width: 100%; height: auto; }
     .retail-card .card-links { flex-wrap: wrap; }
     .retail-card a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
     .sleep-note { font-size: 11px; color: var(--muted); margin-top: 8px; font-style: italic; }
@@ -175,7 +175,7 @@
     <a href="https://github.com/Mwauramos" target="_blank" class="btn btn-outline">GitHub</a>
   </div>
   <div class="stats">
-    <div class="stat"><div class="stat-num">29</div><div class="stat-label">Projects Built</div></div>
+    <div class="stat"><div class="stat-num">30</div><div class="stat-label">Projects Built</div></div>
     <div class="stat"><div class="stat-num">17</div><div class="stat-label">Deployed Demos</div></div>
     <div class="stat"><div class="stat-num">1</div><div class="stat-label">Fine-Tuned LLM</div></div>
     <div class="stat"><div class="stat-num">10+</div><div class="stat-label">ML Frameworks</div></div>
@@ -211,6 +211,21 @@
       <div class="card-links">
         <a href="https://kenya-health-datalake-hk3ymlytfnf9nmsypsasww.streamlit.app" target="_blank" class="card-link">Live Demo</a>
         <a href="https://github.com/Mwauramos/kenya-health-datalake" target="_blank" class="card-link">GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card featured eval-card" data-category="ai data-engineering">
+      <a class="eval-thumbnail" href="projects/ai-evaluation-observability-platform/" aria-label="View the AI Evaluation and Observability Platform">
+        <img src="assets/ai-evaluation-observability-platform/overview.png" loading="lazy" decoding="async" alt="Evaluation dashboard showing recorded runs and quality gates"/>
+      </a>
+      <h3>AI Evaluation &amp; Observability Platform</h3>
+      <div class="subtitle">Benchmarking · Quality gates</div>
+      <p>Evaluates document RAG and USGS extraction against locked references. The frozen RAG adapter retrieved the correct source page in the top five for 47 of 51 answerable questions.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">FastAPI</span><span class="tag">Docker</span></div>
+      <div class="card-links">
+        <a href="projects/ai-evaluation-observability-platform/" class="card-link">Case Study</a>
+        <a href="projects/ai-evaluation-observability-platform/demo/" class="card-link">Read-only Demo</a>
+        <a href="https://github.com/Mwauramos/ai-evaluation-observability-platform" class="card-link">GitHub</a>
       </div>
     </div>
 

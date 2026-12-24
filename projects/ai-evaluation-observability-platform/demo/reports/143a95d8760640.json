@@ -1,0 +1,197 @@
+{
+  "id": "143a95d8760640",
+  "application": "document-rag",
+  "application_version": "c87b82c485f95bb026801ea75ce2f6a678b2bdfe",
+  "kind": "new",
+  "scenario": "none",
+  "baseline": "hist-win",
+  "status": "complete",
+  "started": "2026-12-24T07:09:55.517501+00:00",
+  "completed": "2026-12-24T07:10:01.834162+00:00",
+  "benchmark": "rag-final",
+  "benchmark_version": "independent-v1",
+  "benchmark_sha256": "1f9d992221cfb25d0b754c1960c88f07732ad0709215874a8cd4ed73e922fe96",
+  "expected": 63,
+  "evaluated": 63,
+  "task": "rag",
+  "model": "offline extractive-selector-v3",
+  "config": {
+    "embedding": "TF-IDF SVD 96",
+    "seed": 42,
+    "mode": "dense",
+    "k": 5,
+    "rerank": "idf term coverage",
+    "chunk_words": 180,
+    "overlap": 30
+  },
+  "metrics": {
+    "recall": {
+      "value": 0.9215686274509803,
+      "numerator": 47.0,
+      "denominator": 51
+    },
+    "precision": {
+      "value": 0.20392156862745106,
+      "numerator": 10.400000000000004,
+      "denominator": 51
+    },
+    "mrr": {
+      "value": 0.8274509803921569,
+      "numerator": 42.2,
+      "denominator": 51
+    },
+    "ndcg": {
+      "value": 0.8494336635962205,
+      "numerator": 43.321116843407246,
+      "denominator": 51
+    },
+    "source_relevance": {
+      "value": 0.20392156862745098,
+      "numerator": 52,
+      "denominator": 255
+    },
+    "evidence_coverage": {
+      "value": 0.9215686274509803,
+      "numerator": 47,
+      "denominator": 51
+    },
+    "fact_coverage": {
+      "value": 0.8115942028985508,
+      "numerator": 56,
+      "denominator": 69
+    },
+    "citation_validity": {
+      "value": 1.0,
+      "numerator": 46,
+      "denominator": 46
+    },
+    "citation_correctness": {
+      "value": 1.0,
+      "numerator": 46,
+      "denominator": 46
+    },
+    "citation_completeness": {
+      "value": 0.8115942028985508,
+      "numerator": 56,
+      "denominator": 69
+    },
+    "numerical_accuracy": {
+      "value": 0.9,
+      "numerator": 54,
+      "denominator": 60
+    },
+    "unsupported_claims": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 46
+    },
+    "answer_correctness": {
+      "value": 0.803921568627451,
+      "numerator": 41,
+      "denominator": 51
+    },
+    "execution_success": {
+      "value": 1.0,
+      "numerator": 63,
+      "denominator": 63
+    },
+    "error_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 63
+    },
+    "timeout_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 63
+    },
+    "abstention_accuracy": {
+      "value": 1.0,
+      "numerator": 12,
+      "denominator": 12
+    }
+  },
+  "gates": [
+    {
+      "metric": "coverage",
+      "value": 1.0,
+      "limit": 1,
+      "passed": true,
+      "kind": "minimum"
+    },
+    {
+      "metric": "completed",
+      "value": "complete",
+      "limit": "complete",
+      "passed": true,
+      "kind": "status"
+    },
+    {
+      "metric": "p95_ms",
+      "value": 12.792599998647347,
+      "limit": 1000,
+      "passed": true,
+      "kind": "maximum"
+    },
+    {
+      "metric": "recall",
+      "value": 0.9215686274509803,
+      "limit": 0.85,
+      "passed": true,
+      "kind": "minimum"
+    },
+    {
+      "metric": "recall",
+      "value": 0.0,
+      "limit": -0.05,
+      "passed": true,
+      "kind": "baseline_delta"
+    },
+    {
+      "metric": "citation_correctness",
+      "value": 1.0,
+      "limit": 0.9,
+      "passed": true,
+      "kind": "minimum"
+    },
+    {
+      "metric": "citation_correctness",
+      "value": 0.0,
+      "limit": -0.05,
+      "passed": true,
+      "kind": "baseline_delta"
+    },
+    {
+      "metric": "abstention_accuracy",
+      "value": 1.0,
+      "limit": 0.9,
+      "passed": true,
+      "kind": "minimum"
+    },
+    {
+      "metric": "error_rate",
+      "value": 0.0,
+      "limit": 0.02,
+      "passed": true,
+      "kind": "maximum"
+    },
+    {
+      "metric": "timeout_rate",
+      "value": 0.0,
+      "limit": 0.02,
+      "passed": true,
+      "kind": "maximum"
+    }
+  ],
+  "execution": {
+    "requests": 63,
+    "samples": 63,
+    "median_ms": 10.005500000261236,
+    "p95_ms": 12.792599998647347,
+    "p99_ms": null,
+    "tokens": 0,
+    "token_samples": 63,
+    "cost_usd": 0.0,
+    "cost_samples": 63
+  }
+}

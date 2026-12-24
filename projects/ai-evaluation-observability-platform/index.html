@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Evaluation &amp; Observability Platform | ZENIK.AI</title>
+  <meta name="description" content="A reproducible evaluation dashboard for document retrieval and USGS structured extraction.">
+  <link rel="icon" href="../../assets/logo-icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+  <link rel="stylesheet" href="../retail-sales/portfolio.css">
+  <link rel="stylesheet" href="../enterprise-document-intelligence-rag/case-study.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Portfolio">
+    <a href="../../" aria-label="ZENIK.AI home"><img src="../../assets/logo-icon.png" width="40" height="40" alt="ZENIK.AI"></a>
+    <a href="../../#projects">All projects</a>
+  </nav>
+  <main>
+    <header>
+      <h1>AI Evaluation &amp; Observability Platform</h1>
+      <p class="intro">One dashboard for measuring document retrieval and structured extraction against locked benchmarks, with denominators, failure categories and quality gates.</p>
+      <div class="actions">
+        <a class="btn primary" href="demo/">Open read-only dashboard</a>
+        <a class="btn" href="https://github.com/Mwauramos/ai-evaluation-observability-platform">GitHub repository</a>
+        <a class="btn" href="https://github.com/Mwauramos/ai-evaluation-observability-platform/blob/main/reports/validation.md">Full validation report</a>
+        <a class="btn" href="#gallery">Dashboard screenshots</a>
+      </div>
+    </header>
+    <section aria-labelledby="results">
+      <h2 id="results">Measured results</h2>
+      <dl class="metrics">
+        <div><dt>RAG Recall@5</dt><dd>92.2%</dd><p>47/51 answerable cases in each environment</p></div>
+        <div><dt>Fully correct answers</dt><dd>41/51 · 43/51</dd><p>Windows · Docker</p></div>
+        <div><dt>Correct emitted citations</dt><dd>46/46 · 48/48</dd><p>Windows · Docker</p></div>
+        <div><dt>USGS field matches</dt><dd>440/440</dd><p>44 schema-valid events in each environment</p></div>
+      </dl>
+      <p>The frozen RAG adapter ran all 63 final questions, including 12 unsupported questions. Both environments abstained correctly on all 12. The 100-question benchmark and 20 historical run configurations remain separate from the new executions. Four labelled faulty controls triggered their intended gates.</p>
+    </section>
+    <section aria-labelledby="architecture">
+      <h2 id="architecture">Architecture</h2>
+      <figure class="flow">
+        <ol aria-label="Evaluation pipeline from inputs to dashboard">
+          <li><strong>Locked inputs</strong><span>Benchmark versions, reference labels and source digests</span></li>
+          <li><strong>Run adapters</strong><span>Frozen RAG search and answer selection or USGS QuakeML extraction</span></li>
+          <li><strong>Score and store</strong><span>Deterministic metrics, redacted local traces and gates in SQLite</span></li>
+          <li><strong>Review evidence</strong><span>Local FastAPI dashboard and static replay of reviewed aggregates</span></li>
+        </ol>
+        <figcaption>The public dashboard serves static files. It provides no execution, upload or private trace interface.</figcaption>
+      </figure>
+      <ul class="tags" aria-label="Technology stack"><li>Python</li><li>SQLite</li><li>FastAPI</li><li>JavaScript</li><li>Docker</li><li>GitHub Actions</li></ul>
+    </section>
+    <section aria-labelledby="limits">
+      <h2 id="limits">Methodology and limitations</h2>
+      <ul class="limits">
+        <li>The 63-question RAG evaluation uses previously unseen Kenya DHS publications. Labels were checked programmatically, without human review. Citation accuracy applies only to emitted citations. Cross-edition comparison remains a source of errors.</li>
+        <li>USGS QuakeML extraction was compared to references built by a separate CSV parser. Both formats come from the same USGS catalog. The sample covers 44 selected events.</li>
+        <li>Local evaluation timings reflect bounded test runs. They provide no production traffic measurements. The optional model judge and agent metrics were tested with fixtures only.</li>
+        <li>USGS served as the second evaluated application after the requested SEC endpoints returned HTTP 403. The financial application was outside the measured results.</li>
+      </ul>
+      <p><a href="https://github.com/Mwauramos/ai-evaluation-observability-platform/blob/main/docs/usgs-evaluation.md">USGS reference process and field definitions</a> · <a href="https://github.com/Mwauramos/ai-evaluation-observability-platform/blob/main/docs/release.md">Run modes and release scope</a></p>
+    </section>
+    <section id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Dashboard screenshots</h2>
+      <p>Captured from the local evaluation dashboard. The public replay shows a subset of these capabilities.</p>
+      <div class="gallery">
+        <figure class="gallery-card">
+          <a href="../../assets/ai-evaluation-observability-platform/overview.png"><img src="../../assets/ai-evaluation-observability-platform/overview.png" width="2880" height="1960" alt="Recorded runs and quality gates" loading="lazy" decoding="async"></a>
+          <figcaption>Recorded runs and quality gates</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a href="../../assets/ai-evaluation-observability-platform/benchmarks.png"><img src="../../assets/ai-evaluation-observability-platform/benchmarks.png" width="2880" height="1960" alt="Benchmark versions, counts and source provenance" loading="lazy" decoding="async"></a>
+          <figcaption>Benchmark versions, counts and source provenance</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a href="../../assets/ai-evaluation-observability-platform/compare.png"><img src="../../assets/ai-evaluation-observability-platform/compare.png" width="2880" height="1960" alt="Paired RAG comparison in the local dashboard" loading="lazy" decoding="async"></a>
+          <figcaption>Paired RAG comparison in the local dashboard</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a href="../../assets/ai-evaluation-observability-platform/quality.png"><img src="../../assets/ai-evaluation-observability-platform/quality.png" width="2880" height="1960" alt="RAG metrics and denominators" loading="lazy" decoding="async"></a>
+          <figcaption>RAG metrics and denominators</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a href="../../assets/ai-evaluation-observability-platform/quality-structured.png"><img src="../../assets/ai-evaluation-observability-platform/quality-structured.png" width="2880" height="1960" alt="USGS schema checks and field accuracy" loading="lazy" decoding="async"></a>
+          <figcaption>USGS schema checks and field accuracy</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a href="../../assets/ai-evaluation-observability-platform/failures.png"><img src="../../assets/ai-evaluation-observability-platform/failures.png" width="2880" height="1960" alt="Local evaluation failure analysis" loading="lazy" decoding="async"></a>
+          <figcaption>Local evaluation failure analysis</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a href="../../assets/ai-evaluation-observability-platform/traces.png"><img src="../../assets/ai-evaluation-observability-platform/traces.png" width="2880" height="1960" alt="Measured local timings and operation spans" loading="lazy" decoding="async"></a>
+          <figcaption>Measured local timings and operation spans</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a href="../../assets/ai-evaluation-observability-platform/gates.png"><img src="../../assets/ai-evaluation-observability-platform/gates.png" width="2880" height="1960" alt="Quality gates and aggregate reports" loading="lazy" decoding="async"></a>
+          <figcaption>Quality gates and aggregate reports</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a href="../../assets/ai-evaluation-observability-platform/overview-mobile.png"><img src="../../assets/ai-evaluation-observability-platform/overview-mobile.png" width="780" height="1688" alt="Evaluation overview at mobile width" loading="lazy" decoding="async"></a>
+          <figcaption>Evaluation overview at mobile width</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

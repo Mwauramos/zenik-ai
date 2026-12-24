@@ -1,0 +1,11 @@
+metric,value,numerator,denominator
+schema_validity,1.0,44,44
+field_accuracy,1.0,440,440
+required_completeness,1.0,440,440
+numeric_tolerance,1.0,176,176
+unit_consistency,1.0,88,88
+date_accuracy,1.0,44,44
+source_attribution,1.0,44,44
+execution_success,1.0,44,44
+error_rate,0.0,0,44
+timeout_rate,0.0,0,44

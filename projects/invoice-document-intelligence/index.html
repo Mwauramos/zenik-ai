@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice Document Intelligence &amp; OCR Evaluation Platform | ZENIK.AI</title>
+  <meta name="description" content="A reproducible OCR benchmark and evidence review workbench for photographed invoices and receipts.">
+  <link rel="icon" href="../../assets/logo-icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+  <link rel="stylesheet" href="../retail-sales/portfolio.css">
+  <link rel="stylesheet" href="../enterprise-document-intelligence-rag/case-study.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Portfolio">
+    <a href="../../" aria-label="ZENIK.AI home"><img src="../../assets/logo-icon.png" width="40" height="40" alt="ZENIK.AI"></a>
+    <a href="../../#projects">All projects</a>
+  </nav>
+  <main>
+    <header>
+      <h1>Invoice Document Intelligence &amp; OCR Evaluation Platform</h1>
+      <p class="intro">A local workbench for measuring OCR on photographed business documents and reviewing the evidence behind extracted fields.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://mwauramos.github.io/invoice-document-intelligence/">Live Demo</a>
+        <a class="btn" href="https://github.com/Mwauramos/invoice-document-intelligence">GitHub</a>
+        <a class="btn" href="#gallery">Screenshots</a>
+      </div>
+    </header>
+    <section aria-labelledby="problem">
+      <h2 id="problem">Business problem</h2>
+      <p>Invoices and receipts arrive as phone photos, scans and PDFs. Poor recognition can hide a total, and clear OCR text can still lead to the wrong value when an amount is tied to a misleading label. The workbench measures recognition and extraction separately and keeps the evidence available for review.</p>
+    </section>
+    <section aria-labelledby="results">
+      <h2 id="results">Measured results</h2>
+      <dl class="metrics">
+        <div><dt>Development OCR recovery</dt><dd>17/48 → 44/48</dd><p>Phase 1 layout to RapidOCR</p></div>
+        <div><dt>Final field matches</dt><dd>34/109 → 54/109</dd><p>Phase 1 layout to Phase 3</p></div>
+        <div><dt>Final invoice totals</dt><dd>10/28 → 18/28</dd><p>Same 28 previously unscored documents</p></div>
+        <div><dt>Human review</dt><dd>28/28</dd><p>Every final document required review</p></div>
+      </dl>
+      <p>The chosen Phase 3 run found 105 of 109 expected field values in OCR output. Candidate selection matched 54 of the 109 labels and missed all 25 tax labels and 22 valid vendor IDs. No document was completely correct. The 28-document sample came from one connected vendor and layout component.</p>
+      <p>A separate six-document Indonesian CORD receipt experiment measured normalized character error rates of 50.2% for Tesseract and 27.8% for RapidOCR. The Portuguese benchmark has no full transcripts. <a href="https://github.com/Mwauramos/invoice-document-intelligence/blob/main/reports/phase3-technical.md">Read the methodology and full results</a></p>
+    </section>
+    <section aria-labelledby="architecture">
+      <h2 id="architecture">Technical implementation</h2>
+      <figure class="flow">
+        <ol aria-label="Document pipeline from intake to reviewed export">
+          <li><strong>Inspect and queue</strong><span>File limits, SHA-256 identity and SQLite state</span></li>
+          <li><strong>Recover text regions</strong><span>PDF text or local OCR with bounding boxes</span></li>
+          <li><strong>Rank evidence</strong><span>Spatial candidates, normalized values and reconciliation</span></li>
+          <li><strong>Review and export</strong><span>Recorded corrections, approval and reviewed CSV or JSON</span></li>
+        </ol>
+        <figcaption>The separate evaluation adapter stores redacted results and timing. The public replay uses a synthetic invoice and real benchmark aggregates.</figcaption>
+      </figure>
+      <ul class="tags" aria-label="Technology stack"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Tesseract</li><li>RapidOCR</li><li>ONNX Runtime</li><li>Docker</li></ul>
+    </section>
+    <section aria-labelledby="review">
+      <h2 id="review">Human review and limitations</h2>
+      <p>Reviewers inspect evidence boxes and OCR confidence, correct or reject fields, and record a decision before export. The original extraction remains available beside its revisions.</p>
+      <ul class="limits">
+        <li>The Portuguese corpus contains 813 paired photographs and annotations from Francisco Cruz and Mauro Castelli. The study used header labels and has no measured real-document line-item accuracy.</li>
+        <li>The selected method used pretrained OCR and deterministic extraction. The evaluation froze on development results before opening the reserved sample. No model training took place.</li>
+        <li>The final sample establishes performance within a bounded document group. The tax and vendor failures rule out unattended use.</li>
+      </ul>
+      <p>Data credit goes to Cruz and Castelli and to NAVER CLOVA and the CORD authors. The aggregate reports use normalized benchmarks. <a href="https://doi.org/10.5281/zenodo.6371710">Portuguese source</a> · <a href="https://github.com/clovaai/cord">CORD</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    </section>
+    <section id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Application screenshots</h2>
+      <div class="gallery">
+        <figure class="gallery-card"><a href="../../assets/invoice-document-intelligence/evaluation.png"><img src="../../assets/invoice-document-intelligence/evaluation.png" alt="Measured outcomes and comparisons" loading="lazy" decoding="async"></a><figcaption>Measured outcomes and comparisons</figcaption></figure>
+        <figure class="gallery-card"><a href="../../assets/invoice-document-intelligence/inspector.png"><img src="../../assets/invoice-document-intelligence/inspector.png" alt="Extraction evidence on a labelled synthetic invoice" loading="lazy" decoding="async"></a><figcaption>Extraction evidence on a labelled synthetic invoice</figcaption></figure>
+        <figure class="gallery-card"><a href="../../assets/invoice-document-intelligence/review.png"><img src="../../assets/invoice-document-intelligence/review.png" alt="Human-review queue" loading="lazy" decoding="async"></a><figcaption>Human-review queue</figcaption></figure>
+        <figure class="gallery-card"><a href="../../assets/invoice-document-intelligence/analytics.png"><img src="../../assets/invoice-document-intelligence/analytics.png" alt="Operational timing and status" loading="lazy" decoding="async"></a><figcaption>Operational timing and status</figcaption></figure>
+        <figure class="gallery-card"><a href="../../assets/invoice-document-intelligence/inspector-mobile.png"><img src="../../assets/invoice-document-intelligence/inspector-mobile.png" alt="Mobile extraction workspace" loading="lazy" decoding="async"></a><figcaption>Mobile extraction workspace</figcaption></figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

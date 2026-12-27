@@ -21,11 +21,42 @@
       <p class="intro">A research workspace that retrieves passages from policy and statistical documents, links them to the original PDF page, and abstains when it lacks matching evidence.</p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/Mwauramos/enterprise-document-intelligence-rag">GitHub repository</a>
-        <a class="btn" href="https://zenik-document-intelligence.streamlit.app/">Live archive demo</a>
-        <a class="btn" href="#gallery">Application screenshots</a>
+        <a class="btn" href="https://zenik-document-intelligence.streamlit.app/">Live Demo · American archive</a>
+        <a class="btn" href="#kenyan-extension">Kenyan research extension</a>
+        <a class="btn" href="#gallery">Archival project screenshots</a>
         <a class="btn" href="https://github.com/Mwauramos/enterprise-document-intelligence-rag/blob/main/reports/final-validation.md">Full evaluation report</a>
       </div>
     </header>
+    <section id="kenyan-extension" aria-labelledby="phase3-results">
+      <h2 id="phase3-results">Experimental Kenyan research extension</h2>
+      <p>The Kenyan preview runs locally and uses 11 curated publisher-abstract summaries and 75 annual Kenyan observations across three indicators. An extended local research workspace was evaluated using a separate 39-publication PDF vault. The Live Demo opens only the existing American public-domain archive.</p>
+      <dl class="metrics">
+        <div><dt>Overall correctness</dt><dd>68/82 each</dd><p>Distinct public and local source scopes</p></div>
+        <div><dt>Cross-year accuracy</dt><dd>9/10 · 12/13</dd><p>Public · local answerable cases</p></div>
+        <div><dt>Abstention recall</dt><dd>34/36 · 19/22</dd><p>Public · local, including ambiguous questions</p></div>
+        <div><dt>Multi-step accuracy</dt><dd>8/9 · 12/13</dd><p>Public · local eligible cases</p></div>
+      </dl>
+      <p>Both runs missed the 85% correctness and 95% abstention gates. False support included a renewable capacity request answered with electricity access, a change request with a missing baseline, and a local request to pool incompatible fertility measures. No independent human label verification took place.</p>
+      <figure class="flow">
+        <ol aria-label="Phase 3 architecture">
+          <li><strong>Resolve the request</strong><span>Indicator, source, location, period and operation</span></li>
+          <li><strong>Fetch each evidence item</strong><span>Locked annual observations or publisher summaries</span></li>
+          <li><strong>Verify and calculate</strong><span>Compatible records, Decimal arithmetic, verified citations or partial evidence</span></li>
+          <li><strong>Cite and evaluate</strong><span>Official links, independent scenarios and redacted traces</span></li>
+        </ol>
+      </figure>
+      <p>The pipeline identifies the indicator and reporting period, retrieves each required observation, and keeps structured values separate from search over publication summaries. For compatible readings, it uses Decimal arithmetic to distinguish percentage-point changes from relative changes and cites the source of each operand.</p>
+      <p>Future research topics include independent label review, tighter scope and denominator matching, and more varied paraphrases. The optimisation programme is complete. These seven images show the locally run experimental preview.</p>
+      <div class="gallery">
+<figure class="gallery-card"><a href="../../assets/enterprise-document-intelligence-rag/kenya-phase3/research.png"><img src="../../assets/enterprise-document-intelligence-rag/kenya-phase3/research.png" width="2880" height="2000" loading="lazy" alt="Research Workspace"></a><figcaption><h3>Research Workspace</h3></figcaption></figure>
+<figure class="gallery-card"><a href="../../assets/enterprise-document-intelligence-rag/kenya-phase3/library.png"><img src="../../assets/enterprise-document-intelligence-rag/kenya-phase3/library.png" width="2880" height="2000" loading="lazy" alt="Document Library"></a><figcaption><h3>Document Library</h3></figcaption></figure>
+<figure class="gallery-card"><a href="../../assets/enterprise-document-intelligence-rag/kenya-phase3/indicators.png"><img src="../../assets/enterprise-document-intelligence-rag/kenya-phase3/indicators.png" width="2880" height="2000" loading="lazy" alt="Indicator Explorer"></a><figcaption><h3>Indicator Explorer</h3></figcaption></figure>
+<figure class="gallery-card"><a href="../../assets/enterprise-document-intelligence-rag/kenya-phase3/citations.png"><img src="../../assets/enterprise-document-intelligence-rag/kenya-phase3/citations.png" width="2880" height="2000" loading="lazy" alt="Source and Citation Inspector"></a><figcaption><h3>Source and Citation Inspector</h3></figcaption></figure>
+<figure class="gallery-card"><a href="../../assets/enterprise-document-intelligence-rag/kenya-phase3/comparison.png"><img src="../../assets/enterprise-document-intelligence-rag/kenya-phase3/comparison.png" width="2880" height="2000" loading="lazy" alt="Document Comparison"></a><figcaption><h3>Document Comparison</h3></figcaption></figure>
+<figure class="gallery-card"><a href="../../assets/enterprise-document-intelligence-rag/kenya-phase3/evaluation.png"><img src="../../assets/enterprise-document-intelligence-rag/kenya-phase3/evaluation.png" width="2880" height="2000" loading="lazy" alt="Evaluation and Limitations"></a><figcaption><h3>Evaluation and Limitations</h3></figcaption></figure>
+<figure class="gallery-card"><a href="../../assets/enterprise-document-intelligence-rag/kenya-phase3/mobile.png"><img src="../../assets/enterprise-document-intelligence-rag/kenya-phase3/mobile.png" width="780" height="1688" loading="lazy" alt="Mobile research view"></a><figcaption><h3>Mobile research view</h3></figcaption></figure>
+      </div>
+    </section>
     <section aria-labelledby="results-title">
       <h2 id="results-title">Results on unseen reports</h2>
       <p>The final evaluation used 63 questions from 13 previously unseen Kenya Demographic and Health Survey reports and fact sheets. The configuration was frozen after using a separate 100-question benchmark for selection and development.</p>

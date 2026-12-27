@@ -43,3 +43,21 @@ details summary{cursor:pointer;color:var(--teal)}.key{font-size:.75rem;font-fami
   .tableScroll table{min-width:440px}
   .tableScroll th,.tableScroll td{padding-inline:8px;overflow-wrap:break-word}
 }
+
+#display-mode,#menu-toggle{min-width:0;width:auto;max-width:125px;min-height:42px;padding:7px 9px;border:1px solid currentColor;background:var(--card);color:var(--ink,var(--white));font:600 14px system-ui;border-radius:9px;cursor:pointer}
+:focus-visible{outline:3px solid #0786cc;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.top{flex-wrap:wrap;gap:8px;height:auto;min-height:58px;padding-block:8px}
+#display-mode{background:var(--paper);font-size:13px}
+:root[data-theme=dark]{color-scheme:dark;--paper:#0d1821;--card:#182933;--surface:#182933;--ink:#eff7ff;--muted:#b9ceda;--line:#385260;--stroke:#385260;--accent:#79dec1;--teal:#78dfcf;--tealSoft:#16443e;--bad:#ffb7a8;--badSoft:#552922;--danger:#ffb7a8}
+[data-theme=dark] main .tile, [data-theme=dark] main select, [data-theme=dark] main input, [data-theme=dark] main .top, [data-theme=dark] main textarea{background:var(--surface);color:var(--ink)}
+[data-theme=dark] main a:not(.button){color:#87e8ce}
+[data-theme=dark] main .detail, [data-theme=dark] main .chip.neutral, [data-theme=dark] main .track{background:#304955;color:#edf5fc}
+[data-theme=dark] .chip:not(.bad):not(.error):not(.pending):not(.neutral){color:#104835;background:#b7f1db}
+[data-theme=dark] main .chip.bad{color:var(--bad)}
+[data-theme=dark] main th{color:var(--muted)}
+
+.top #display-mode{margin:4px 10px 4px 0}
+.top>span{margin:4px 0}
+@media(max-width:480px){main h1{font-size:1.65rem}.top{justify-content:flex-start}.top>span{margin-right:10px}}

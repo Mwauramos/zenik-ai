@@ -14,7 +14,7 @@ const metrics={
   numeric_tolerance:"Numeric tolerance",error_rate:"Error rate",timeout_rate:"Timeout rate",
   execution_success:"Successful executions",unsupported_claims:"Unverifiable claims",source_relevance:"Source-page relevance"
 };
-const label = key => metrics[key] || key.replaceAll("_"," ");
+const label = key => metrics[key] || key.split("_").join(" ");
 const apps={"document-rag":"Document RAG","usgs-quakeml":"USGS structured extraction"};
 const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const p = v => Number.isFinite(v)?(v*100).toFixed(1)+"%":"Unavailable";
@@ -37,7 +37,7 @@ const api = async path => {
       });
     }
     const replay = await replayData;
-    if (Object.hasOwn(replay, path)) return replay[path];
+    if (Object.prototype.hasOwnProperty.call(replay, path)) return replay[path];
     if (path.startsWith("/compare?")) return {pairs: 0};
     if (/^\/runs\/[a-z0-9-]+\/cases$/.test(path)) return [];
     throw Error("This operation is unavailable in static replay");
@@ -75,5 +75,5 @@ function benchmarkView(){
     benchmarks.map(b=>b.validated===false?panel(esc(b.source), `<p role="alert">${esc(b.validation_error)}</p>`):panel(esc(b.source),'<div class="tiles">'+tile("Cases",b.count)+tile("Answerable",b.answerable)+
       tile("Version",b.version)+tile("Content SHA-256",b.sha256.slice(0,10))+'</div>'+
       `<p>${esc(b.provenance)} ${esc(b.license)}</p><p class="caption">${Object.entries(b.partitions).map(([k,v])=>esc(k)+": "+v).join(" · ")}</p>`+
-      table(["Category","Cases"],Object.entries(b.categories).map(([k,v])=>[esc(k.replaceAll("_"," ")),v])))).join("");
+      table(["Category","Cases"],Object.entries(b.categories).map(([k,v])=>[esc(k.split("_").join(" ")),v])))).join("");
 }

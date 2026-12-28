@@ -5,7 +5,7 @@ const $=name=>ui[name]??={classList:{toggle(){},remove(){}},addEventListener(){}
 const synth={speak(u){utter=u;u.onstart()},cancel(){}}
 class Utterance{constructor(t){this.text=t}}
 class Recognition{start(){recognizer=this;this.onaudiostart()}abort(){this.aborted=true}}
-const env={language:()=>"en-US",issue:e=>messages.error=e.error,assert,$,synth,window:{SpeechSynthesisUtterance:Utterance,SpeechRecognition:Recognition,addEventListener(){}},SpeechSynthesisUtterance:Utterance,document:{querySelectorAll:()=>[$('#mic')],addEventListener(){}},confirm:()=>allow,read:false,turn:0,stop(){},performance:{now:()=>clock++},setTimeout,clearTimeout,send:async q=>{messages.push(q);return q==='human'?['Draft',{'Draft email':'test'}]:['Found '+q]},console}
+const env={reviewSpeech:q=>messages.draft=q,language:()=>"en-US",issue:e=>messages.error=e.error,assert,$,synth,window:{SpeechSynthesisUtterance:Utterance,SpeechRecognition:Recognition,addEventListener(){}},SpeechSynthesisUtterance:Utterance,document:{querySelectorAll:()=>[$('#mic')],addEventListener(){}},confirm:()=>allow,read:false,turn:0,stop(){},performance:{now:()=>clock++},setTimeout,clearTimeout,send:async q=>{messages.push(q);return q==='human'?['Draft',{'Draft email':'test'}]:['Found '+q]},console}
 const inspect=()=>vm.runInContext('session',env)
 vm.createContext(env);vm.runInContext(fs.readFileSync('voice-mode.js','utf8'),env)
 const btn=$('#talk'),speak=q=>recognizer.onresult({results:[[{transcript:q}]]})
@@ -28,6 +28,26 @@ async function run(){
  btn.onclick();utter.onend();for(let i=0;i<10;i++){await speak('invoice');utter.onend()}
  assert.equal(inspect(),null);assert.match($('#voiceInfo').textContent,/Ten-turn/)
  btn.onclick();utter.onerror();assert.equal(inspect(),null)
+ const count=messages.length
+ btn.onclick();utter.onend()
+ await recognizer.onresult({results:[Object.assign([{transcript:'invoice OCR'}],{isFinal:false})]})
+ recognizer.stop=()=>recognizer.onend()
+ $('#finishVoice').onclick()
+ assert.equal(messages.draft,'invoice OCR');assert.equal(messages.length,count)
+ assert.equal(inspect(),null)
+ btn.onclick();utter.onend();recognizer.onend()
+ assert.match($('#voiceResult').textContent,/No words received/)
+ assert.equal(inspect(),null)
+ btn.onclick();utter.onend()
+ const previous=recognizer
+ previous.stop=()=>previous.onresult({results:[[{transcript:'retail'}],[{transcript:'sales'}]]})
+ $('#finishVoice').onclick()
+ await new Promise(setImmediate)
+ previous.onend()
+ assert.equal(messages.at(-1),'retail sales')
+ assert.equal(messages.length,count+1)
+ assert.match($('#voiceResult').textContent,/Found retail sales/)
+ btn.onclick()
  console.log('Speech lifecycle fixture checks passed')
 }
 run().catch(e=>{console.error(e);process.exit(1)})

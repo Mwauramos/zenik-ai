@@ -5,13 +5,13 @@ function displayCall(s,phase){
  if(session!==s)return
  s.phase=phase
  $('#status').textContent=phase
- interrupt.disabled=phase!=='Speaking'
+ interrupt.disabled=phase!=='Speaking';interrupt.hidden=interrupt.disabled
  $('#wave').classList.toggle('active',phase==='Speaking'||phase==='Listening')
 }
 function endCall(reason='Conversation ended'){
  const s=session
  if(!s)return
- session=null;turn++;clearTimeout(s.deadline);clearTimeout(s.timer)
+ $('#finishVoice').hidden=true;session=null;turn++;clearTimeout(s.deadline);clearTimeout(s.timer)
  if(s.r)try{s.r.abort()}catch{}
  synth.cancel()
  callBtn.textContent='Start voice conversation';interrupt.hidden=true
@@ -30,10 +30,15 @@ function speakTurn(s,text,start=null){
  displayCall(s,'Speaking')
  const utter=new SpeechSynthesisUtterance(text)
  s.utter=utter;utter.lang='en-KE'
- utter.onstart=()=>{if(session===s&&s.utter===utter&&start!==null)s.times.push(performance.now()-start)}
+ if(start!==null)$('#voiceResult').textContent='You said “'+s.last+'” · '+text.slice(0,165)+(text.length>165?'… See chat for the full reply.':'')
+ utter.onstart=()=>{
+  if(session!==s||s.utter!==utter)return
+  if(start!==null)s.times.push(performance.now()-start)
+  guard(s,60000,()=>endCall('Speech timed out. See the reply in chat.'))
+ }
  utter.onend=()=>{if(session===s&&s.utter===utter){s.utter=null;listenTurn(s)}}
  utter.onerror=()=>{if(session===s&&s.utter===utter)endCall('Speech output failed. Use text chat.')}
- guard(s,60000,()=>endCall('Speech timed out'))
+ guard(s,8000,()=>endCall('Audio playback did not start. Use chat below.'))
  try{synth.speak(utter)}catch{endCall('Speech output unavailable')}
 }
 function listenTurn(s){
@@ -43,22 +48,52 @@ function listenTurn(s){
  try{
  const r=s.r=new s.R()
  r.lang=language();r.continuous=false;r.interimResults=true
- r.onaudiostart=()=>{if(session===s&&s.r===r){displayCall(s,'Listening');guard(s,22000,()=>fail('timeout'))}}
- function fail(e){if(session===s&&s.r===r){endCall('Voice session ended');issue(e)}}
+ let partial='',finishing=false
+ const active=()=>session===s&&s.r===r
+ const finish=$('#finishVoice')
+ finish.hidden=false;finish.textContent='Finish speaking'
+ function fail(e){
+  if(!active())return
+  const draft=partial
+  endCall('Voice session ended')
+  if(draft){
+   reviewSpeech(draft)
+   return
+  }
+  $('#voiceResult').textContent='No words received. Try device dictation or select a project in chat.'
+  issue(e)
+ }
+ function finishInput(){
+  if(!active()||finishing)return
+  finishing=true;finish.hidden=true
+  displayCall(s,'Waiting for words…')
+  guard(s,3500,()=>fail('no-result'))
+  try{r.stop()}catch{fail('no-result')}
+ }
+ finish.onclick=finishInput
+ r.onaudiostart=()=>{if(active()&&!finishing){displayCall(s,'Listening');guard(s,10000,finishInput)}}
+ r.onspeechstart=()=>{if(active()&&!finishing){displayCall(s,'Speech detected…');guard(s,16000,finishInput)}}
+ r.onspeechend=()=>{if(active()&&!finishing){displayCall(s,'Processing speech…');guard(s,900,finishInput)}}
  r.onerror=fail
  r.onend=()=>fail('no-result')
  r.onresult=async e=>{
-  if(session!==s||s.r!==r)return
-  const row=e.results[e.resultIndex||0]
-  if(!row||!row[0])return
-  const start=performance.now(),q=row[0].transcript.slice(0,400).trim()
-  if(row.isFinal===false){$('#status').textContent='Hearing “'+q.slice(0,65)+'”';return}
+  if(!active())return
+  const rows=Array.from(e.results||[])
+  const start=performance.now(),q=rows.map(row=>row[0]&&row[0].transcript||'').join(' ').trim().slice(0,400)
+  if(!q)return
+  if(rows.some(row=>row.isFinal===false)){
+   partial=q;$('#status').textContent='Hearing “'+q+'”'
+   if(!finishing)guard(s,2600,finishInput)
+   return
+  }
+  finish.hidden=true;s.last=q
+  $('#voiceResult').textContent='You said “'+q+'”'
   s.r=null;try{r.abort()}catch{}
-  if(!q||/^(stop|goodbye|hang up|end (the )?(call|conversation))[.!?]*$/i.test(q)){endCall();return}
+  if(/^(stop|goodbye|hang up|end (the )?(call|conversation))[.!?]*$/i.test(q)){endCall();return}
   s.n++
   guard(s,24000,()=>endCall('Reply timed out'))
   try{
-   const response=send(q)
+   const response=send(q,true)
    displayCall(s,'Finding an answer')
    const answer=await response
    if(session!==s)return
@@ -68,7 +103,7 @@ function listenTurn(s){
    speakTurn(s,answer[0]+options,start)
   }catch{endCall('Unable to process the request')}
  }
- guard(s,30000,()=>fail('timeout'))
+ guard(s,14000,()=>fail('timeout'))
  r.start()
  }catch(e){endCall('Voice session ended');issue(e)}
 }
@@ -83,7 +118,7 @@ callBtn.onclick=()=>{
  if(!R){stop();issue('unsupported');return}
  if(!synth||!window.SpeechSynthesisUtterance){voiceInfo.textContent='Voice unavailable here. Use text or try a speech-enabled browser.';return}
  if(!confirm('Start a voice session? Your browser may process audio online. Final transcripts go straight to chat without review. The microphone reopens after replies for up to 10 inputs or 3 minutes. Avoid private details.'))return
- stop();turn++;if(read)$('#sound').click()
+ stop();$('#voiceResult').textContent='';turn++;if(read)$('#sound').click()
  const controls=Array.from(document.querySelectorAll('#mic,#language,#checkMic,#engine,#sound,#capture,form input,form button,#quick button,#log button')).filter(x=>!x.disabled)
  const s=session={R,controls,n:0,cut:0,times:[]}
  controls.forEach(b=>b.disabled=true)

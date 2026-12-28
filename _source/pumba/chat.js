@@ -2,9 +2,9 @@ const engine=$('#engine')
 engine.disabled=location.hostname!=='127.0.0.1'
 $('#engineNote').textContent=engine.disabled?'Open with launch.py to enable Ollama.':'Optional Ollama uses the current message and recent project IDs for unmatched requests.'
 engine.onchange=()=>{turn++;$('#status').textContent='Mode changed.'}
-async function send(t){
+async function send(t,voiceTurn=false){
  if(!t.trim())return
- stop();field.value='';$('#status').textContent='Microphone off';add(t,null,null,true)
+ if(!voiceTurn)stop();field.value='';$('#status').textContent='Microphone off';add(t,null,null,true)
  const n=++turn
  let out=converse(t)
  const scheduling=!intentBoundary(t)&&/\b(book|schedule|appointments?|meetings?|availability|reschedule|booking|slots?)\b/i.test(t)&&!out[0].includes('No action taken')&&typeof navigate==='function'

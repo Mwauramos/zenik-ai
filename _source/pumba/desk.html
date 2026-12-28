@@ -34,12 +34,19 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 #level{width:100%;margin-top:10px}
 #fallback{overflow-wrap:anywhere}
 #device{margin-top:6px}
+#finishVoice,#sendVoice{background:#acffd7;color:#083434;font-weight:700;margin-top:8px}
+#voiceResult,#status{overflow-wrap:anywhere}
+#voiceResult{font-size:14px;padding:10px;border-left:3px solid #acffd7;background:#083434;border-radius:4px}
+#voiceResult:empty{display:none}
 </style>
 <header><strong>ZENIK.AI</strong><span class="sub"> / &nbsp; Portfolio reception</span><select class="push" id="theme" aria-label="Appearance"><option>System</option><option>Light</option><option>Dark</option></select><button id="reset">Start over</button></header>
 <main><aside><div class="label">Voice receptionist</div><h1>Karibu, I’m Pumba.</h1><p>Ask about Amos’s work in data science and applied AI.</p>
 <select aria-label="Search mode" id="engine" style="margin-top:15px;color:var(--ink);width:100%"><option value="search">Catalogue search</option><option value="model">Catalogue + Ollama</option></select><p id="engineNote" style="font-size:13px"></p><div id="wave" aria-hidden="true"></div>
 <button id="talk">Start voice conversation</button>
 <button hidden id="interrupt">Interrupt and speak</button>
+<button hidden id="finishVoice">Finish speaking</button>
+<p id="voiceResult" aria-live="polite"></p>
+<button hidden id="sendVoice">Send these words</button>
 <p id="voiceInfo" role="status">Auto-send · Up to 3 minutes · No phone call</p>
 <button id="mic">Dictate one message</button><div id="inputTools"><button id="checkMic">Check microphone</button><select id="language" aria-label="Speech recognition language"><option value="en-US">English (US)</option><option value="en-KE">English (Kenya)</option><option value="en-GB">English (UK)</option></select></div>
 <meter id="level" min="0" max="1" value="0" aria-label="Microphone input level" hidden></meter><div role="status" id="status">Voice is off. Type or choose a topic.</div>
@@ -83,12 +90,12 @@ function add(text,links,opts,me=false){
  if(opts)choices(r,opts);if(r.children.length)m.append(r);$('#log').append(m);$('#log').scrollTop=me?$('#log').scrollHeight:m.offsetTop-$('#log').offsetTop-8
  if(read&&!me){synth.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-KE';synth.speak(u)}
 }
-function stop(){stopProbe();clearTimeout(dictationTimer);if(rec){let old=rec;rec=null;try{old.abort()}catch{}}if(synth)synth.cancel();$('#wave').classList.remove('active');$('#mic').textContent='Dictate one message'}
+function stop(){stopProbe();clearTimeout(dictationTimer);$('#finishVoice').hidden=true;$('#sendVoice').hidden=true;if(rec){let old=rec;rec=null;try{old.abort()}catch{}}if(synth)synth.cancel();$('#wave').classList.remove('active');$('#mic').textContent='Dictate one message'}
 CHAT_JS
 $('form').onsubmit=e=>{e.preventDefault();send(field.value)}
 choices($('#quick'),['Invoice OCR','Book a meeting','Kenya health RAG','Retail sales','AI evaluation','Contact Amos'])
 $('#sound').onclick=()=>{if(!synth){$('#status').textContent='Read-aloud unavailable here.';return}read=!read;synth.cancel();$('#sound').textContent='Read aloud · '+(read?'On':'Off');$('#sound').setAttribute('aria-pressed',read)}
-$('#reset').onclick=()=>{stop();resetChat();if(read)$('#sound').click();last=null;field.value='';$('#log').textContent='';$('#status').textContent='Voice is off. Type or choose a topic.';add('Welcome! Ask for a demo or try “Compare invoice OCR and retail sales”. I can also prepare an email to Amos.')}
+$('#reset').onclick=()=>{stop();$('#voiceResult').textContent='';resetChat();if(read)$('#sound').click();last=null;field.value='';$('#log').textContent='';$('#status').textContent='Voice is off. Type or choose a topic.';add('Welcome! Ask for a demo or try “Compare invoice OCR and retail sales”. I can also prepare an email to Amos.')}
 $('#reset').click()
 INPUT_JS
 </script></html>

@@ -7,6 +7,10 @@ On 40 new scripted text conversations, 34 reached the expected final route, up f
 
 [Microphone trial and deployment guide](TRIAL.md) · [Start the voice test](public/index.html#lab)
 
+## Speaking to Pumba
+
+Choose Start voice conversation, wait for Listening and say “Retail sales”. A final transcript goes to chat automatically. If the browser keeps listening, choose Finish speaking. If only a partial transcript arrives, review it and select Send these words. With no transcript, use device dictation in the message box. Check microphone only measures sound and does not answer questions.
+
 ## Run
 
 From the zenik-ai repository root, enter `_source/pumba`. Use Python 3.12 and Node 24. Only the two generated pages in public/ and a screenshot belong in projects/pumba/. The check.yml.example file is a template for standalone use.

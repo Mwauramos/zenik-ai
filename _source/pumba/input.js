@@ -67,6 +67,15 @@ $('#checkMic').onclick=async()=>{
  }catch(e){if(probe===p){stopProbe();issue(e)}}
 }
 $('#device').onclick=()=>{endCall();stop();$('#status').textContent='Use your keyboard microphone or Windows + H, then Send.';field.focus()}
+function reviewSpeech(text,final=false){
+ field.value=text.slice(0,400)
+ $('#voiceResult').textContent=(final?'You said “':'Partial transcript · “')+field.value+'”'
+ $('#status').textContent='Review your words, then press Send these words.'
+ const button=$('#sendVoice')
+ button.hidden=false
+ button.onclick=()=>{if(!field.value.trim()){field.focus();return}button.hidden=true;send(field.value);$('#log').scrollIntoView({block:'nearest'})}
+ field.oninput=()=>{button.hidden=true;$('#voiceResult').textContent=''}
+}
 $('#mic').onclick=()=>{
  const R=window.SpeechRecognition||window.webkitSpeechRecognition,status=$('#status')
  if(rec){stop();status.textContent='Listening cancelled.';return}
@@ -75,6 +84,19 @@ $('#mic').onclick=()=>{
  stop()
  try{
  const r=rec=new R()
+ let draft='',finishing=false
+ $('#voiceResult').textContent=''
+ const finish=$('#finishVoice')
+ finish.hidden=false
+ function flush(){
+  if(rec!==r||finishing)return
+  finishing=true;finish.hidden=true
+  status.textContent='Waiting for words…'
+  clearTimeout(dictationTimer);dictationTimer=setTimeout(()=>fail('no-result'),3500)
+  try{r.stop()}catch{fail('no-result')}
+ }
+ finish.onclick=flush
+ r.onspeechend=()=>{if(rec===r&&!finishing){clearTimeout(dictationTimer);dictationTimer=setTimeout(flush,900)}}
  r.lang=language();r.interimResults=true;r.continuous=false
  status.textContent='Starting microphone…';$('#mic').textContent='Cancel listening'
  r.onaudiostart=()=>{if(rec===r){status.textContent='Listening… Speak now.';$('#wave').classList.add('active')}}
@@ -83,12 +105,12 @@ $('#mic').onclick=()=>{
  if(rec!==r)return
  const row=e.results[e.resultIndex||0],text=row&&row[0]&&row[0].transcript.trim()
  if(!text)return
- if(row.isFinal===false){status.textContent='Hearing “'+text.slice(0,65)+'”';return}
- stop();field.value=text.slice(0,400);status.textContent='Review your words and press Send.';field.focus()
+ if(row.isFinal===false){draft=text;if(!finishing){clearTimeout(dictationTimer);dictationTimer=setTimeout(flush,2600)}status.textContent='Hearing “'+text.slice(0,65)+'”';return}
+ stop();reviewSpeech(text,true)
  }
- function fail(e){if(rec===r){stop();issue(e)}}
+ function fail(e){if(rec===r){stop();if(draft)reviewSpeech(draft);else issue(e)}}
  r.onerror=fail;r.onend=()=>fail('no-result')
- dictationTimer=setTimeout(()=>fail('timeout'),25000)
+ dictationTimer=setTimeout(flush,14000)
  r.start()
  }catch(e){stop();issue(e)}
 }

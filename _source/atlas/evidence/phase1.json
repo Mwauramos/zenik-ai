@@ -1,0 +1,127 @@
+{
+  "method": "Author-written text checks against eight curated records. No independent review.",
+  "top1": 14,
+  "unmatched": 3,
+  "cases": [
+    {
+      "q": "walking to vaccination",
+      "expected": 32933501,
+      "actual": 32933501,
+      "pass": true
+    },
+    {
+      "q": "childhood immunization",
+      "expected": 32933501,
+      "actual": 32933501,
+      "pass": true
+    },
+    {
+      "q": "pentavalent uptake",
+      "expected": 35468754,
+      "actual": 32933501,
+      "pass": false
+    },
+    {
+      "q": "Kilifi vaccination",
+      "expected": 35468754,
+      "actual": 35468754,
+      "pass": true
+    },
+    {
+      "q": "public and private sector",
+      "expected": 36407994,
+      "actual": 36407994,
+      "pass": true
+    },
+    {
+      "q": "facility inventory",
+      "expected": 36407994,
+      "actual": 36407994,
+      "pass": true
+    },
+    {
+      "q": "insurance network",
+      "expected": 38637821,
+      "actual": 38637821,
+      "pass": true
+    },
+    {
+      "q": "NHIF",
+      "expected": 38637821,
+      "actual": 38637821,
+      "pass": true
+    },
+    {
+      "q": "public emergency department",
+      "expected": 41807020,
+      "actual": 41807020,
+      "pass": true
+    },
+    {
+      "q": "golden hour",
+      "expected": 41807020,
+      "actual": 41807020,
+      "pass": true
+    },
+    {
+      "q": "road congestion",
+      "expected": 32161711,
+      "actual": 32161711,
+      "pass": true
+    },
+    {
+      "q": "traffic in Nairobi",
+      "expected": 32161711,
+      "actual": 32161711,
+      "pass": true
+    },
+    {
+      "q": "Kilifi admissions",
+      "expected": 21346921,
+      "actual": 21346921,
+      "pass": true
+    },
+    {
+      "q": "pediatric surveillance",
+      "expected": 21346921,
+      "actual": 35468754,
+      "pass": false
+    },
+    {
+      "q": "wealth and childbirth",
+      "expected": 31992319,
+      "actual": 31992319,
+      "pass": true
+    },
+    {
+      "q": "hospital delivery",
+      "expected": 31992319,
+      "actual": 31992319,
+      "pass": true
+    },
+    {
+      "q": "cancer treatment",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "q": "diabetes",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "q": "malaria in Kenya",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "q": "private schools",
+      "expected": null,
+      "actual": 36407994,
+      "pass": false
+    }
+  ]
+}

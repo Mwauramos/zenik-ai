@@ -60,7 +60,7 @@ function listenTurn(s){
    reviewSpeech(draft)
    return
   }
-  $('#voiceResult').textContent='No words received. Try device dictation or select a project in chat.'
+  $('#voiceResult').textContent=r.local?'No words received. Check the input level and try again.':'No words received. Try Enable local voice above or use device dictation.'
   issue(e)
  }
  function finishInput(){
@@ -71,6 +71,12 @@ function listenTurn(s){
   try{r.stop()}catch{fail('no-result')}
  }
  finish.onclick=finishInput
+ r.processing=()=>{
+  if(!active())return
+  finishing=true;finish.hidden=true
+  displayCall(s,'Transcribing locally…')
+  guard(s,45000,()=>fail('timeout'))
+ }
  r.onaudiostart=()=>{if(active()&&!finishing){displayCall(s,'Listening');guard(s,10000,finishInput)}}
  r.onspeechstart=()=>{if(active()&&!finishing){displayCall(s,'Speech detected…');guard(s,16000,finishInput)}}
  r.onspeechend=()=>{if(active()&&!finishing){displayCall(s,'Processing speech…');guard(s,900,finishInput)}}
@@ -114,10 +120,11 @@ interrupt.onclick=()=>{
 }
 callBtn.onclick=()=>{
  if(session){endCall();return}
- const R=window.SpeechRecognition||window.webkitSpeechRecognition
+ const R=voiceEngine()
+ if(!R&&decoder)return
  if(!R){stop();issue('unsupported');return}
  if(!synth||!window.SpeechSynthesisUtterance){voiceInfo.textContent='Voice unavailable here. Use text or try a speech-enabled browser.';return}
- if(!confirm('Start a voice session? Your browser may process audio online. Final transcripts go straight to chat without review. The microphone reopens after replies for up to 10 inputs or 3 minutes. Avoid private details.'))return
+ if(!confirm(localReady?'Start local voice? Final transcripts go directly to chat. The microphone reopens after replies for up to 10 inputs or 3 minutes. Spoken replies may use an online voice. Avoid private details.':'Start a voice session? Your browser may process audio online. Final transcripts go straight to chat without review. The microphone reopens after replies for up to 10 inputs or 3 minutes. Avoid private details.'))return
  stop();$('#voiceResult').textContent='';turn++;if(read)$('#sound').click()
  const controls=Array.from(document.querySelectorAll('#mic,#language,#checkMic,#engine,#sound,#capture,form input,form button,#quick button,#log button')).filter(x=>!x.disabled)
  const s=session={R,controls,n:0,cut:0,times:[]}

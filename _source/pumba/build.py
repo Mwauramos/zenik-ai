@@ -1,6 +1,7 @@
 from pathlib import Path
 import json
 s=Path('desk.html').read_text(encoding='utf-8').replace('CATALOG_DATA',json.dumps(json.loads(Path('catalog.json').read_text(encoding='utf-8'))).replace('<',r'\u003c'))
+s=s.replace('LOCAL_JS',Path('local-voice.js').read_text(encoding='utf-8'))
 s=s.replace('INPUT_JS',Path('input.js').read_text(encoding='utf-8'))
 s=s.replace('DIALOGUE_JS',Path('dialogue.js').read_text(encoding='utf-8')).replace('CHAT_JS',Path('chat.js').read_text(encoding='utf-8'))
 s=s.replace('</header>', '</header>'+Path('panel.html').read_text(encoding='utf-8'))
@@ -29,7 +30,7 @@ preview=re.sub(r'  if\(hosted\)\{.*?\}else state=localCalendar',r'  state=localC
 assert "fetch(" not in preview and "const hosted=false" in preview
 script=preview.split('<script>')[1].split('</script>')[0].replace('\r\n','\n')
 digest=base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
-policy=f"default-src 'none'; script-src 'sha256-{digest}'; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+policy=f"default-src 'none'; script-src 'sha256-{digest}'; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
 preview=preview.replace('<title>',f'<link rel="icon" href="data:,"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="{policy}"><title>')
 Path('public').mkdir(exist_ok=True)
 Path('public/index.html').write_bytes(preview.encode())

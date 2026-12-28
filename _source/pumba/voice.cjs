@@ -5,7 +5,7 @@ const $=name=>ui[name]??={classList:{toggle(){},remove(){}},addEventListener(){}
 const synth={speak(u){utter=u;u.onstart()},cancel(){}}
 class Utterance{constructor(t){this.text=t}}
 class Recognition{start(){recognizer=this;this.onaudiostart()}abort(){this.aborted=true}}
-const env={reviewSpeech:q=>messages.draft=q,language:()=>"en-US",issue:e=>messages.error=e.error,assert,$,synth,window:{SpeechSynthesisUtterance:Utterance,SpeechRecognition:Recognition,addEventListener(){}},SpeechSynthesisUtterance:Utterance,document:{querySelectorAll:()=>[$('#mic')],addEventListener(){}},confirm:()=>allow,read:false,turn:0,stop(){},performance:{now:()=>clock++},setTimeout,clearTimeout,send:async q=>{messages.push(q);return q==='human'?['Draft',{'Draft email':'test'}]:['Found '+q]},console}
+const env={localReady:false,voiceEngine:()=>Recognition,reviewSpeech:q=>messages.draft=q,language:()=>"en-US",issue:e=>messages.error=e.error,assert,$,synth,window:{SpeechSynthesisUtterance:Utterance,SpeechRecognition:Recognition,addEventListener(){}},SpeechSynthesisUtterance:Utterance,document:{querySelectorAll:()=>[$('#mic')],addEventListener(){}},confirm:()=>allow,read:false,turn:0,stop(){},performance:{now:()=>clock++},setTimeout,clearTimeout,send:async q=>{messages.push(q);return q==='human'?['Draft',{'Draft email':'test'}]:['Found '+q]},console}
 const inspect=()=>vm.runInContext('session',env)
 vm.createContext(env);vm.runInContext(fs.readFileSync('voice-mode.js','utf8'),env)
 const btn=$('#talk'),speak=q=>recognizer.onresult({results:[[{transcript:q}]]})

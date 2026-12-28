@@ -9,11 +9,13 @@ On 40 new scripted text conversations, 34 reached the expected final route, up f
 
 ## Speaking to Pumba
 
+In Brave, choose **Enable local voice** and wait for Whisper ready. The optional worker downloads Transformers.js 2.17.2 and Whisper Tiny English from jsDelivr and Hugging Face. It transcribes short microphone clips on the device. Spoken replies may use an online voice. Use HTTPS or launch.py for worker access. The separate guided speech trial still tests browser recognition.
+
 Choose Start voice conversation, wait for Listening and say “Retail sales”. A final transcript goes to chat automatically. If the browser keeps listening, choose Finish speaking. If only a partial transcript arrives, review it and select Send these words. With no transcript, use device dictation in the message box. Check microphone only measures sound and does not answer questions.
 
 ## Run
 
-From the zenik-ai repository root, enter `_source/pumba`. Use Python 3.12 and Node 24. Only the two generated pages in public/ and a screenshot belong in projects/pumba/. The check.yml.example file is a template for standalone use.
+From the zenik-ai repository root, enter `_source/pumba`. Use Python 3.12 and Node 24. Only the two generated pages, public/transcribe.js and a screenshot belong in projects/pumba/. The check.yml.example file is a template for standalone use.
 
 Run `python verify.py` to rebuild the demo, run tests and check all 128 text outcomes. Open public/case-study.html to inspect each new case and launch the demo.
 Open Pumba-Receptionist.html for the catalogue and temporary calendar. For the local model option, extract everything, open PowerShell in the package folder, and run **py launch.py** (Python 3.9+). The browser opens a loopback address. Ctrl+C stops the server. Only the Python standard library is required.

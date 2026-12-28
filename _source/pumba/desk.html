@@ -38,10 +38,15 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 #voiceResult,#status{overflow-wrap:anywhere}
 #voiceResult{font-size:14px;padding:10px;border-left:3px solid #acffd7;background:#083434;border-radius:4px}
 #voiceResult:empty{display:none}
+#localVoice{background:#083434;color:#acffd7;border-color:#acffd7;font-weight:650}
+#localNote{font-size:13px;text-align:center;margin:6px 0 12px}
+#level{accent-color:#acffd7}
 </style>
 <header><strong>ZENIK.AI</strong><span class="sub"> / &nbsp; Portfolio reception</span><select class="push" id="theme" aria-label="Appearance"><option>System</option><option>Light</option><option>Dark</option></select><button id="reset">Start over</button></header>
 <main><aside><div class="label">Voice receptionist</div><h1>Karibu, I’m Pumba.</h1><p>Ask about Amos’s work in data science and applied AI.</p>
 <select aria-label="Search mode" id="engine" style="margin-top:15px;color:var(--ink);width:100%"><option value="search">Catalogue search</option><option value="model">Catalogue + Ollama</option></select><p id="engineNote" style="font-size:13px"></p><div id="wave" aria-hidden="true"></div>
+<button id="localVoice">Enable local voice · Brave</button>
+<p role="status" id="localNote">No words in Brave? Load Whisper once, then speak after “Listening”.</p>
 <button id="talk">Start voice conversation</button>
 <button hidden id="interrupt">Interrupt and speak</button>
 <button hidden id="finishVoice">Finish speaking</button>
@@ -97,5 +102,6 @@ choices($('#quick'),['Invoice OCR','Book a meeting','Kenya health RAG','Retail s
 $('#sound').onclick=()=>{if(!synth){$('#status').textContent='Read-aloud unavailable here.';return}read=!read;synth.cancel();$('#sound').textContent='Read aloud · '+(read?'On':'Off');$('#sound').setAttribute('aria-pressed',read)}
 $('#reset').onclick=()=>{stop();$('#voiceResult').textContent='';resetChat();if(read)$('#sound').click();last=null;field.value='';$('#log').textContent='';$('#status').textContent='Voice is off. Type or choose a topic.';add('Welcome! Ask for a demo or try “Compare invoice OCR and retail sales”. I can also prepare an email to Amos.')}
 $('#reset').click()
+LOCAL_JS
 INPUT_JS
 </script></html>

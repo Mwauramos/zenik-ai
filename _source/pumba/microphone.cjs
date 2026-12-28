@@ -10,7 +10,7 @@ class Context{
 }
 const stream={getTracks:()=>[{stop(){released++}}]}
 const mediaDevices={getUserMedia:async()=>stream}
-const ctx={$,window:{SpeechRecognition:Recognizer,AudioContext:Context},navigator:{mediaDevices},
+const ctx={localReady:false,voiceEngine:()=>Recognizer,$,window:{SpeechRecognition:Recognizer,AudioContext:Context},navigator:{mediaDevices},
  setTimeout:(fn,n)=>{if(n===6000)done=fn},clearTimeout(){},setInterval:fn=>{measure=fn},clearInterval(){},
  field:{value:'',focus(){}},confirm:()=>true,endCall(){},synth:null}
 const html=fs.readFileSync('public/index.html','utf8')

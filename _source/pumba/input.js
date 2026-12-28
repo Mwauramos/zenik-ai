@@ -4,6 +4,7 @@ function language(){return $('#language').value||'en-US'}
 function speechIssue(e){
  const key=e&&(e.error||e.name)||e
  return ({
+ decoder:'Local transcription failed. Try a shorter phrase or device dictation.',
  'not-allowed':'Allow microphone access in site settings and your system privacy settings, then retry.',
  NotAllowedError:'Microphone blocked. Allow this site and your browser in system microphone settings.',
  NotFoundError:'No microphone found. Connect or select an input device.',
@@ -77,13 +78,19 @@ function reviewSpeech(text,final=false){
  field.oninput=()=>{button.hidden=true;$('#voiceResult').textContent=''}
 }
 $('#mic').onclick=()=>{
- const R=window.SpeechRecognition||window.webkitSpeechRecognition,status=$('#status')
+ const R=voiceEngine(),status=$('#status')
  if(rec){stop();status.textContent='Listening cancelled.';return}
+ if(!R&&decoder)return
  if(!R){stop();issue('unsupported');return}
- if(!confirm('Your browser may process audio online. Avoid sensitive details. Start listening for one message?'))return
+ if(!confirm(localReady?'Dictate one message with local Whisper? Review the words before sending.':'Your browser may process audio online. Avoid sensitive details. Start listening for one message?'))return
  stop()
  try{
  const r=rec=new R()
+ r.processing=()=>{
+  if(rec!==r)return
+  finishing=true;finish.hidden=true;status.textContent='Transcribing locally…'
+  clearTimeout(dictationTimer);dictationTimer=setTimeout(()=>fail('timeout'),45000)
+ }
  let draft='',finishing=false
  $('#voiceResult').textContent=''
  const finish=$('#finishVoice')

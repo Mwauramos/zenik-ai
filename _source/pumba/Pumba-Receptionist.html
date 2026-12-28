@@ -38,6 +38,9 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 #voiceResult,#status{overflow-wrap:anywhere}
 #voiceResult{font-size:14px;padding:10px;border-left:3px solid #acffd7;background:#083434;border-radius:4px}
 #voiceResult:empty{display:none}
+#localVoice{background:#083434;color:#acffd7;border-color:#acffd7;font-weight:650}
+#localNote{font-size:13px;text-align:center;margin:6px 0 12px}
+#level{accent-color:#acffd7}
 [hidden]{display:none!important}
 #tabs{margin:18px 0;gap:6px}
 #tabs button{flex:1;min-width:0;padding:11px 3px}
@@ -96,6 +99,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 
 <main><aside><div class="label">Voice receptionist</div><h1>Karibu, I’m Pumba.</h1><p>Ask about Amos’s work in data science and applied AI.</p>
 <select aria-label="Search mode" id="engine" style="margin-top:15px;color:var(--ink);width:100%"><option value="search">Catalogue search</option><option value="model">Catalogue + Ollama</option></select><p id="engineNote" style="font-size:13px"></p><div id="wave" aria-hidden="true"></div>
+<button id="localVoice">Enable local voice · Brave</button>
+<p role="status" id="localNote">No words in Brave? Load Whisper once, then speak after “Listening”.</p>
 <button id="talk">Start voice conversation</button>
 <button hidden id="interrupt">Interrupt and speak</button>
 <button hidden id="finishVoice">Finish speaking</button>
@@ -302,12 +307,126 @@ choices($('#quick'),['Invoice OCR','Book a meeting','Kenya health RAG','Retail s
 $('#sound').onclick=()=>{if(!synth){$('#status').textContent='Read-aloud unavailable here.';return}read=!read;synth.cancel();$('#sound').textContent='Read aloud · '+(read?'On':'Off');$('#sound').setAttribute('aria-pressed',read)}
 $('#reset').onclick=()=>{$('#clear').click();stop();$('#voiceResult').textContent='';resetChat();if(read)$('#sound').click();last=null;field.value='';$('#log').textContent='';$('#status').textContent='Voice is off. Type or choose a topic.';add('Welcome! Ask for a demo or try “Compare invoice OCR and retail sales”. I can also prepare an email to Amos.')}
 
+// Explicit opt-in. Keep the speech model in a worker, separate from the chat UI.
+let decoder=null,localReady=false,localJob=null,jobNumber=0,loadTimer
+const localButton=$('#localVoice'),localNote=$('#localNote')
+function resetDecoder(note){
+ clearTimeout(loadTimer)
+ if(decoder)decoder.terminate()
+ decoder=null;localReady=false;localJob=null
+ localButton.textContent='Enable local voice · Brave'
+ localNote.textContent=note
+ $('#language').hidden=false
+}
+localButton.onclick=()=>{
+ if(decoder){
+  endCall();stop()
+  resetDecoder('Browser recognition selected.');return
+ }
+ if(location.protocol==='file:'){localNote.textContent='Use the hosted demo or launch.py for local voice.';return}
+ if(!confirm('Download the English Whisper model and runtime from Hugging Face and jsDelivr (about 60 MB)? Speech input is processed on this device. Spoken replies may use your browser’s online voice.'))return
+ endCall();stop()
+ localNote.textContent='Loading Whisper… No microphone access yet.'
+ localButton.textContent='Cancel download'
+ const failure='Could not load Whisper. Check your connection or use device dictation below.'
+ try{
+ const w=decoder=new Worker('transcribe.js',{type:'module'})
+ loadTimer=setTimeout(()=>{if(w===decoder)resetDecoder(failure)},150000)
+ w.onerror=()=>{
+  if(w!==decoder)return
+  const current=localJob
+  resetDecoder(failure)
+  if(current)current.onerror('decoder')
+ }
+ w.onmessage=({data})=>{
+  if(w!==decoder)return
+  if(data.progress!=null){localNote.textContent='Loading '+data.file+' · '+data.progress+'%';return}
+  if(data.ready){
+   clearTimeout(loadTimer);localReady=true
+   localButton.textContent='Switch to browser recognition'
+   localNote.textContent='Whisper ready · English. Start a conversation or dictate one message.'
+   $('#language').hidden=true;$('#voiceResult').textContent=''
+   $('#status').textContent='Local voice ready.';return
+  }
+  if(!data.id){resetDecoder(failure);return}
+  const job=localJob
+  if(!job||job.id!==data.id)return
+  localJob=null
+  if(data.error||!data.text){job.onerror(data.error?'decoder':'no-result');return}
+  job.onresult({resultIndex:0,results:[Object.assign([{transcript:data.text}],{isFinal:true})]})
+ }
+ w.postMessage({})
+ }catch{resetDecoder(failure)}
+}
+function voiceEngine(){
+ if(decoder&&!localReady){localNote.textContent='Download in progress. Wait for Whisper ready.';return null}
+ return localReady?LocalSpeech:window.SpeechRecognition||window.webkitSpeechRecognition
+}
+class LocalSpeech{
+ constructor(){this.local=true;this.frames=[];this.id=++jobNumber}
+ async start(){
+  try{
+   const ctx=this.ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:16000})
+   await ctx.resume()
+   if(this.done)return
+   const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}})
+   if(this.done){stream.getTracks().forEach(t=>t.stop());return}
+   this.stream=stream
+   this.source=ctx.createMediaStreamSource(stream)
+   const processor=this.processor=ctx.createScriptProcessor(2048,1,1)
+   let quiet=0
+   processor.onaudioprocess=e=>{
+    if(this.done)return
+    const frame=e.inputBuffer.getChannelData(0).slice()
+    this.frames.push(frame)
+    const rms=Math.sqrt(frame.reduce((v,x)=>v+x*x,0)/frame.length)
+    $('#level').value=Math.min(1,rms*12)
+    if(rms>.006){
+     quiet=0
+     if(!this.heard){this.heard=true;if(this.onspeechstart)this.onspeechstart()}
+    }else quiet+=frame.length
+    if(this.frames.length*frame.length>=ctx.sampleRate*12||(this.heard&&quiet>=ctx.sampleRate*1.35))this.stop()
+   }
+   this.source.connect(processor);processor.connect(ctx.destination)
+   $('#level').hidden=false;$('#level').value=0
+   this.onaudiostart()
+  }catch(e){if(!this.done)this.onerror(e)}
+ }
+ release(){
+  this.done=true
+  if(this.processor){this.processor.onaudioprocess=null;this.processor.disconnect();this.processor=null}
+  if(this.source){this.source.disconnect();this.source=null}
+  if(this.stream){this.stream.getTracks().forEach(t=>t.stop());this.stream=null}
+  if(this.ctx){this.ctx.close().catch(()=>{});this.ctx=null}
+  $('#level').hidden=true
+ }
+ abort(){
+  if(localJob===this)localJob=null
+  this.release();this.frames=[]
+ }
+ stop(){
+  if(this.done)return
+  const rate=this.ctx&&this.ctx.sampleRate
+  this.release()
+  if(!this.heard||!this.frames.length){this.onerror('no-speech');return}
+  const size=this.frames[0].length
+  const audio=new Float32Array(Math.floor(this.frames.length*size*16000/rate))
+  for(let i=0;i<audio.length;i++){
+   const n=Math.floor(i*rate/16000)
+   audio[i]=this.frames[Math.floor(n/size)][n%size]
+  }
+  this.frames=[];localJob=this;this.processing()
+  try{decoder.postMessage({id:this.id,audio},[audio.buffer])}catch{this.onerror('decoder')}
+ }
+}
+
 // No microphone access on page load. The level check never records or transcribes.
 let probe=null,dictationTimer
 function language(){return $('#language').value||'en-US'}
 function speechIssue(e){
  const key=e&&(e.error||e.name)||e
  return ({
+ decoder:'Local transcription failed. Try a shorter phrase or device dictation.',
  'not-allowed':'Allow microphone access in site settings and your system privacy settings, then retry.',
  NotAllowedError:'Microphone blocked. Allow this site and your browser in system microphone settings.',
  NotFoundError:'No microphone found. Connect or select an input device.',
@@ -381,13 +500,19 @@ function reviewSpeech(text,final=false){
  field.oninput=()=>{button.hidden=true;$('#voiceResult').textContent=''}
 }
 $('#mic').onclick=()=>{
- const R=window.SpeechRecognition||window.webkitSpeechRecognition,status=$('#status')
+ const R=voiceEngine(),status=$('#status')
  if(rec){stop();status.textContent='Listening cancelled.';return}
+ if(!R&&decoder)return
  if(!R){stop();issue('unsupported');return}
- if(!confirm('Your browser may process audio online. Avoid sensitive details. Start listening for one message?'))return
+ if(!confirm(localReady?'Dictate one message with local Whisper? Review the words before sending.':'Your browser may process audio online. Avoid sensitive details. Start listening for one message?'))return
  stop()
  try{
  const r=rec=new R()
+ r.processing=()=>{
+  if(rec!==r)return
+  finishing=true;finish.hidden=true;status.textContent='Transcribing locally…'
+  clearTimeout(dictationTimer);dictationTimer=setTimeout(()=>fail('timeout'),45000)
+ }
  let draft='',finishing=false
  $('#voiceResult').textContent=''
  const finish=$('#finishVoice')
@@ -715,7 +840,7 @@ function listenTurn(s){
    reviewSpeech(draft)
    return
   }
-  $('#voiceResult').textContent='No words received. Try device dictation or select a project in chat.'
+  $('#voiceResult').textContent=r.local?'No words received. Check the input level and try again.':'No words received. Try Enable local voice above or use device dictation.'
   issue(e)
  }
  function finishInput(){
@@ -726,6 +851,12 @@ function listenTurn(s){
   try{r.stop()}catch{fail('no-result')}
  }
  finish.onclick=finishInput
+ r.processing=()=>{
+  if(!active())return
+  finishing=true;finish.hidden=true
+  displayCall(s,'Transcribing locally…')
+  guard(s,45000,()=>fail('timeout'))
+ }
  r.onaudiostart=()=>{if(active()&&!finishing){displayCall(s,'Listening');guard(s,10000,finishInput)}}
  r.onspeechstart=()=>{if(active()&&!finishing){displayCall(s,'Speech detected…');guard(s,16000,finishInput)}}
  r.onspeechend=()=>{if(active()&&!finishing){displayCall(s,'Processing speech…');guard(s,900,finishInput)}}
@@ -769,10 +900,11 @@ interrupt.onclick=()=>{
 }
 callBtn.onclick=()=>{
  if(session){endCall();return}
- const R=window.SpeechRecognition||window.webkitSpeechRecognition
+ const R=voiceEngine()
+ if(!R&&decoder)return
  if(!R){stop();issue('unsupported');return}
  if(!synth||!window.SpeechSynthesisUtterance){voiceInfo.textContent='Voice unavailable here. Use text or try a speech-enabled browser.';return}
- if(!confirm('Start a voice session? Your browser may process audio online. Final transcripts go straight to chat without review. The microphone reopens after replies for up to 10 inputs or 3 minutes. Avoid private details.'))return
+ if(!confirm(localReady?'Start local voice? Final transcripts go directly to chat. The microphone reopens after replies for up to 10 inputs or 3 minutes. Spoken replies may use an online voice. Avoid private details.':'Start a voice session? Your browser may process audio online. Final transcripts go straight to chat without review. The microphone reopens after replies for up to 10 inputs or 3 minutes. Avoid private details.'))return
  stop();$('#voiceResult').textContent='';turn++;if(read)$('#sound').click()
  const controls=Array.from(document.querySelectorAll('#mic,#language,#checkMic,#engine,#sound,#capture,form input,form button,#quick button,#log button')).filter(x=>!x.disabled)
  const s=session={R,controls,n:0,cut:0,times:[]}

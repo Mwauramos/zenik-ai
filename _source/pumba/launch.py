@@ -54,7 +54,9 @@ class Page(BaseHTTPRequestHandler):
     def host(self):
         return '127.0.0.1:'+str(self.server.server_port)
     def do_GET(self):
-        if self.headers.get('Host')!=self.host() or self.path!='/':return self.reply(404)
+        if self.headers.get('Host')!=self.host():return self.reply(404)
+        if self.path=='/transcribe.js':return self.reply(200,(ROOT/'public'/'transcribe.js').read_bytes(),'text/javascript')
+        if self.path!='/':return self.reply(404)
         self.reply(200,PAGE,'text/html; charset=utf-8')
     def do_POST(self):
         if (self.path not in ('/match','/calendar') or self.headers.get('Host')!=self.host() or

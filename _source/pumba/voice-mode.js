@@ -132,7 +132,7 @@ callBtn.onclick=()=>{
  s.deadline=setTimeout(()=>{if(session===s)endCall('Three-minute limit reached')},180000)
  callBtn.textContent='End conversation';interrupt.hidden=false
  voiceInfo.textContent='Voice session active · Say “goodbye” while listening to stop.'
- speakTurn(s,'Karibu. I’m Pumba, an automated portfolio assistant. Which project would you like to explore?')
+ speakTurn(s,'Karibu. I’m Poom-bah, an automated portfolio assistant. Which project would you like to explore?')
 }
 $('#reset').addEventListener('click',()=>{endCall();voiceInfo.textContent='Auto-send · Up to 3 minutes · No phone call'})
 $('#lab').addEventListener('toggle',()=>{if($('#lab').open)endCall()})

@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k1bvwNjbxtkRdpZaoJ9cj4VKRe67XLwLVfNAcmkmqEA='; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Pumba · ZENIK.AI Voice Receptionist</title>
+<link rel="icon" href="data:,"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mCW3bSrGnHyBkiZQAFUCzLKNhnlubLhzyunCCWZv87M='; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Pumba · ZENIK.AI Voice Receptionist</title>
 <style>
 :root{--bg:#f3f5f0;--panel:#fff;--ink:#132f30;--soft:#546866;--edge:#d7e0db;--green:#006151;--pale:#e0f4ec;color-scheme:light}
 :root.dark{--bg:#0b191b;--panel:#132629;--ink:#eef8f4;--soft:#b2c9c5;--edge:#344c4b;--green:#7fe6c3;--pale:#203e39;color-scheme:dark}
@@ -99,8 +99,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 
 <main><aside><div class="label">Voice receptionist</div><h1>Karibu, I’m Pumba.</h1><p>Ask about Amos’s work in data science and applied AI.</p>
 <select aria-label="Search mode" id="engine" style="margin-top:15px;color:var(--ink);width:100%"><option value="search">Catalogue search</option><option value="model">Catalogue + Ollama</option></select><p id="engineNote" style="font-size:13px"></p><div id="wave" aria-hidden="true"></div>
-<button id="localVoice">Enable local voice · Brave</button>
-<p role="status" id="localNote">No words in Brave? Load Whisper once, then speak after “Listening”.</p>
+<button id="localVoice">Enable local voice</button>
+<p role="status" id="localNote">Use Whisper to transcribe speech on this device.</p>
 <button id="talk">Start voice conversation</button>
 <button hidden id="interrupt">Interrupt and speak</button>
 <button hidden id="finishVoice">Finish speaking</button>
@@ -302,7 +302,7 @@ function resetDecoder(note){
  clearTimeout(loadTimer)
  if(decoder)decoder.terminate()
  decoder=null;localReady=false;localJob=null
- localButton.textContent='Enable local voice · Brave'
+ localButton.textContent='Enable local voice'
  localNote.textContent=note
  $('#language').hidden=false
 }
@@ -896,7 +896,7 @@ callBtn.onclick=()=>{
  s.deadline=setTimeout(()=>{if(session===s)endCall('Three-minute limit reached')},180000)
  callBtn.textContent='End conversation';interrupt.hidden=false
  voiceInfo.textContent='Voice session active · Say “goodbye” while listening to stop.'
- speakTurn(s,'Karibu. I’m Pumba, an automated portfolio assistant. Which project would you like to explore?')
+ speakTurn(s,'Karibu. I’m Poom-bah, an automated portfolio assistant. Which project would you like to explore?')
 }
 $('#reset').addEventListener('click',()=>{endCall();voiceInfo.textContent='Auto-send · Up to 3 minutes · No phone call'})
 $('#lab').addEventListener('toggle',()=>{if($('#lab').open)endCall()})

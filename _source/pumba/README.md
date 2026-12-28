@@ -9,7 +9,7 @@ On 40 new scripted text conversations, 34 reached the expected final route, up f
 
 ## Speaking to Pumba
 
-In Brave, choose **Enable local voice** and wait for Whisper ready. The optional worker downloads Transformers.js 2.17.2 and Whisper Tiny English from jsDelivr and Hugging Face. It transcribes short microphone clips on the device. Spoken replies may use an online voice. Use HTTPS or launch.py for worker access. The separate guided speech trial still tests browser recognition.
+For on-device transcription, choose **Enable local voice** and wait for Whisper ready. The optional worker downloads Transformers.js 2.17.2 and Whisper Tiny English from jsDelivr and Hugging Face. It transcribes short microphone clips on the device. Spoken replies may use an online voice. Use HTTPS or launch.py for worker access. The separate guided speech trial still tests browser recognition.
 
 Choose Start voice conversation, wait for Listening and say “Retail sales”. A final transcript goes to chat automatically. If the browser keeps listening, choose Finish speaking. If only a partial transcript arrives, review it and select Send these words. With no transcript, use device dictation in the message box. Check microphone only measures sound and does not answer questions.
 

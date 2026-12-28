@@ -12,6 +12,7 @@ const btn=$('#talk'),speak=q=>recognizer.onresult({results:[[{transcript:q}]]})
 async function run(){
  allow=false;btn.onclick();assert.equal(inspect(),null);allow=true
  btn.onclick();assert.equal(inspect().phase,'Speaking')
+ assert.match(utter.text,/I’m Poom-bah,/)
  const old=utter;$('#interrupt').onclick();assert.equal(inspect().phase,'Listening')
  const r=recognizer;old.onend();assert.equal(recognizer,r)
  assert.equal(r.lang,'en-US')

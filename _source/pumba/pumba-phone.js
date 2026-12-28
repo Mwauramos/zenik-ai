@@ -156,7 +156,7 @@ function modelReply(ids){
  }
  const d=String(event.Digits||''),q=String(event.SpeechResult||'').toLowerCase().slice(0,400).trim()
  const menu='Press 1 for invoice processing, 2 for document search, 3 for evaluation, 0 for contact, or 9 to end.'
- if(n===0)return prompt('Karibu. This is Pumba, an automated assistant. Press 1 to allow speech processing by the voice provider, or 2 for keypad only. Avoid sharing personal details.','consent')
+ if(n===0)return prompt('Karibu. This is Poom-bah, an automated assistant. Press 1 to allow speech processing by the voice provider, or 2 for keypad only. Avoid sharing personal details.','consent')
  if(d==='9'||/^(stop|goodbye|hang up|end call)[.!?]*$/.test(q))return finish('Goodbye.')
  if(event.mode==='consent'){
   if(d==='1')return prompt('Say a portfolio project or use the keypad. '+menu)

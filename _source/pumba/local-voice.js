@@ -5,7 +5,7 @@ function resetDecoder(note){
  clearTimeout(loadTimer)
  if(decoder)decoder.terminate()
  decoder=null;localReady=false;localJob=null
- localButton.textContent='Enable local voice · Brave'
+ localButton.textContent='Enable local voice'
  localNote.textContent=note
  $('#language').hidden=false
 }

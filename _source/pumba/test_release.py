@@ -8,6 +8,9 @@ class Release(unittest.TestCase):
   for text in ['fetch(',"'/calendar'",'/match','localStorage','sessionStorage','AGENT_NUMBER','TWILIO_AUTH_TOKEN']:self.assertNotIn(text,s)
   self.assertIn("connect-src 'none'",s)
   self.assertIn('const hosted=false',s)
+  self.assertNotIn('Brave',s)
+  self.assertIn('Karibu, I’m Pumba.</h1>',s)
+  self.assertNotIn('Poom-bah',s.split('<script>')[0])
   code=s.split('<script>')[1].split('</script>')[0]
   self.assertIn('sha256-'+base64.b64encode(hashlib.sha256(code.encode()).digest()).decode(),s)
  def test_speech(self):

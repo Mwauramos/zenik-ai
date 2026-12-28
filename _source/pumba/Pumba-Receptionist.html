@@ -1,0 +1,730 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pumba · ZENIK.AI Voice Receptionist</title>
+<style>
+:root{--bg:#f3f5f0;--panel:#fff;--ink:#132f30;--soft:#546866;--edge:#d7e0db;--green:#006151;--pale:#e0f4ec;color-scheme:light}
+:root.dark{--bg:#0b191b;--panel:#132629;--ink:#eef8f4;--soft:#b2c9c5;--edge:#344c4b;--green:#7fe6c3;--pale:#203e39;color-scheme:dark}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,Arial,sans-serif;margin:auto;max-width:1130px;padding:0 24px 25px;background:var(--bg);color:var(--ink)}
+header,.row,form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid var(--edge)}strong{letter-spacing:-1px;font-size:21px}small,.sub{color:var(--soft);font-size:14px}.push{margin-left:auto}
+button,select,input,a{font:inherit;color:inherit;border:1px solid var(--edge);border-radius:12px;background:var(--panel);padding:10px 14px;font-size:14px}button,a,select{cursor:pointer}button:hover,a:hover{border-color:var(--green)}a{display:inline-block;text-decoration:none;color:var(--green);font-weight:600}:focus-visible{outline:3px solid #ef9248;outline-offset:2px}
+main{display:grid;grid-template-columns:36% 1fr;gap:20px;margin-top:28px}
+aside,article{border-radius:24px;padding:26px;min-width:0}aside{background:radial-gradient(ellipse at 50% 42%,#156b60,transparent 53%),#083434;color:#f6fff9;display:flex;flex-direction:column}
+article{background:var(--panel);border:1px solid var(--edge)}
+.label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}aside .label{color:#9de8c9}
+h1{font-size:36px;letter-spacing:-1.6px;margin:8px 0 0}aside p{color:#c1ded9;margin:6px 0;font-size:15px}
+#wave{display:flex;justify-content:center;align-items:center;gap:4px;min-height:105px;flex:1}
+i{width:4px;border-radius:6px;background:linear-gradient(#c0ffd5,#3ed5c4)}.active i{animation:talk .6s ease-in-out infinite alternate}@keyframes talk{to{transform:scaleY(.22)}}@media(prefers-reduced-motion:reduce){.active i{animation:none}}
+#mic{background:#acffd7;color:#083434;border:none;font-weight:700;font-size:16px;padding:15px}
+#status{min-height:44px;text-align:center;font-size:14px;color:#c2e6db;padding-top:8px}
+aside details{margin-top:14px;border-top:1px solid #47706c;padding-top:16px;font-size:13px;color:#c1ded9}summary{cursor:pointer;font-weight:600}
+h2{font-size:21px;margin:0;letter-spacing:-.5px}#log{height:315px;overflow:auto;padding:18px 6px 8px 0;margin:14px 0;border-block:1px solid var(--edge)}
+.msg{white-space:pre-line;padding:14px 16px;background:var(--bg);width:fit-content;max-width:95%;border-radius:4px 17px 17px 17px;margin-bottom:12px;overflow-wrap:anywhere}
+.me{margin-left:auto;background:var(--pale);border-radius:17px 4px 17px 17px}.msg .row{margin-top:10px;gap:6px}.msg a{padding:7px 10px}
+#quick{gap:6px;margin:9px 0 16px}#quick button{border-radius:25px;padding:9px 12px;color:var(--green)}
+input{flex:1;min-width:0;width:100%;font-size:16px;padding:13px}form{flex-wrap:nowrap}form button{background:var(--ink);color:var(--panel);padding:14px 21px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}footer a{background:none;border:none}
+@media(max-width:760px){body{padding:0 12px}main{grid-template-columns:1fr;margin-top:12px;gap:12px}aside,article{padding:16px}header{padding:12px 0}.sub{display:none}#wave{min-height:65px;height:65px;transform:scale(.65)}h1{font-size:28px}#log{height:255px}h2{font-size:18px}button,select{padding:9px}aside details{margin-top:0}#status{min-height:36px}footer{flex-wrap:wrap}}
+#talk,#interrupt,#mic{font-weight:650;padding:12px;border:0;color:#083434;background:#acffd7}
+#interrupt,#mic{background:transparent;border:1px solid #70ab9f;color:#edfff9;margin-top:8px}
+#voiceInfo{font-size:13px;text-align:center}#wave{min-height:130px}
+@media(max-width:760px){#wave{min-height:52px}}
+#checkMic,#device{background:transparent;color:inherit;border-color:#70ab9f}
+#inputTools{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+#inputTools>*{min-width:0;padding:9px 3px;font-size:13px}
+#language{color:var(--ink)}
+#level{width:100%;margin-top:10px}
+#fallback{overflow-wrap:anywhere}
+#device{margin-top:6px}
+[hidden]{display:none!important}
+#tabs{margin:18px 0;gap:6px}
+#tabs button{flex:1;min-width:0;padding:11px 3px}
+#tabs button[aria-pressed=true],#agenda button[aria-pressed=true],#request:enabled{background:var(--ink);color:var(--panel)}
+#agenda{background:var(--panel);border:1px solid var(--edge);padding:clamp(14px,3vw,32px);border-radius:22px}
+#agenda select{max-width:100%}#subject{width:100%;display:block;margin-top:6px;font-size:16px}
+#agenda .row{gap:8px}
+#agenda button{min-height:42px}
+#agenda button:disabled{opacity:.6;cursor:default}
+#mode,#counts{font-size:14px;color:var(--soft)}
+#summary,.metric{border-radius:14px;padding:16px;background:var(--pale)}
+#summary{margin:18px 0}#review{flex:1 1 260px}
+#timeList{padding-top:18px}
+#notice{color:var(--green);font-weight:600}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.metric b{font-size:26px;display:block}
+.record{padding:16px 0;border-bottom:1px solid var(--edge)}
+.record div:first-child{flex:1 1 280px}
+.record small{display:block;overflow-wrap:anywhere}
+@media(max-width:600px){#cards{grid-template-columns:repeat(2,1fr)}#tabs button{font-size:12px}#tabs button:nth-child(2){flex:1.45}#agenda button{font-size:13px;padding:9px}}
+</style>
+<header><strong>ZENIK.AI</strong><span class="sub"> / &nbsp; Portfolio reception</span><select class="push" id="theme" aria-label="Appearance"><option>System</option><option>Light</option><option>Dark</option></select><button id="reset">Start over</button></header><nav class="row" id="tabs" aria-label="Workspace">
+<button aria-pressed="true" data-view="chat">Reception</button>
+<button aria-pressed="false" data-view="book">Appointments</button>
+<button aria-pressed="false" data-view="manage">Admin</button>
+</nav>
+<section id="agenda" hidden>
+<div class="row"><h2 id="caption">Appointments</h2><button class="push" id="reload">Refresh</button></div>
+<p id="mode"></p>
+<div id="planner">
+<label class="label" for="subject">Meeting topic</label>
+<select id="subject"><option value="-1">General enquiry</option></select>
+<p><b>Choose a 30-minute slot</b><br><small>Nairobi time (UTC+3) · Example weekday hours · Next 14 days</small></p>
+<div id="dayList" class="row"></div>
+<div id="timeList" class="row"></div>
+<div id="summary" class="row"><span id="review">Select a time to review your request.</span><button class="push" id="request" disabled>Request appointment</button></div>
+</div>
+<div id="dashboard" hidden><div id="cards"></div><p id="counts"></p><label>Show <select id="filter"><option value="">All records</option><option>pending</option><option>confirmed</option><option>cancelled</option><option>declined</option><option>expired</option></select></label></div>
+<p id="notice" role="status"></p>
+<h2 id="listLabel">Local requests</h2>
+<div id="records"></div>
+</section>
+<details id="lab" style="border:1px solid var(--edge);border-radius:16px;margin-top:16px;background:var(--panel)">
+<summary style="padding:16px;color:var(--green);font-weight:bold;cursor:pointer">Speech recognition trial · 12 guided prompts</summary>
+<div style="padding:0 16px 18px">
+<div id="support" role="status"></div>
+<p>Read only the displayed sentence. Your browser may send audio to its speech provider. The export excludes audio and transcripts. Closing this panel stops capture.</p>
+<div style="padding:16px;background:var(--pale);border-radius:12px">
+<div id="step" class="label"></div><progress aria-label="Prompts completed" style="width:100%;accent-color:var(--green)" id="meter" max="12" value="0"></progress>
+<h2 style="margin:10px 0" id="guide"></h2>
+<div class="row"><button style="background:var(--ink);color:var(--panel)" id="capture">Record one prompt</button><button id="export">Save results</button><button id="clear">Clear test</button></div></div>
+<p id="heard" role="status" style="overflow-wrap:anywhere"></p>
+<div id="result" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px"></div>
+<p id="failures"></p><small>Word errors cover recognised prompts only. All attempts include retries and cancellations. Save before resetting or leaving the page.</small>
+</div></details>
+
+<main><aside><div class="label">Voice receptionist</div><h1>Karibu, I’m Pumba.</h1><p>Ask about Amos’s work in data science and applied AI.</p>
+<select aria-label="Search mode" id="engine" style="margin-top:15px;color:var(--ink);width:100%"><option value="search">Catalogue search</option><option value="model">Catalogue + Ollama</option></select><p id="engineNote" style="font-size:13px"></p><div id="wave" aria-hidden="true"></div>
+<button id="talk">Start voice conversation</button>
+<button hidden id="interrupt">Interrupt and speak</button>
+<p id="voiceInfo" role="status">Auto-send · Up to 3 minutes · No phone call</p>
+<button id="mic">Dictate one message</button><div id="inputTools"><button id="checkMic">Check microphone</button><select id="language" aria-label="Speech recognition language"><option value="en-US">English (US)</option><option value="en-KE">English (Kenya)</option><option value="en-GB">English (UK)</option></select></div>
+<meter id="level" min="0" max="1" value="0" aria-label="Microphone input level" hidden></meter><div role="status" id="status">Voice is off. Type or choose a topic.</div>
+<details id="fallback"><summary>Use device dictation instead</summary>Focus the message box. Press Windows + H or tap your keyboard microphone. Review the text and press Send. Your device may process speech online.<br><button id="device">Focus message box</button></details>
+<details><summary>How voice and privacy work</summary>Check microphone measures sound locally for six seconds without saving audio. English speech recognition may send audio to your browser provider. Read-aloud may also use a remote voice. Use text for local search. Avoid sensitive details. Dictation lets you review the transcript. Conversation mode sends each final transcript automatically. This page keeps no recording or chat history after refresh.</details></aside>
+<article><div class="row"><h2>Conversation</h2><button class="push" aria-pressed="false" id="sound">Read aloud · Off</button></div>
+<div role="log" id="log" aria-label="Conversation history"></div>
+<div class="label">Try a topic</div><div class="row" id="quick"></div>
+<form><input aria-label="Message" placeholder="Ask about a project…" maxlength="400" required><button>Send</button></form></article></main>
+<footer><small>31 projects · Local search · Local scheduling demo</small><a href="https://mwauramos.github.io/zenik-ai/" target="_blank" rel="noopener noreferrer">Full portfolio</a></footer>
+<script>
+const docs=[{"name": "Enterprise Document Intelligence & RAG", "info": "The experimental Kenyan extension offers cited year comparisons and indicator charts. Live Demo opens the American public-domain archive.", "links": {"Live Demo": "https://zenik-document-intelligence.streamlit.app/", "Case Study": "https://mwauramos.github.io/zenik-ai/projects/enterprise-document-intelligence-rag/", "GitHub": "https://github.com/Mwauramos/enterprise-document-intelligence-rag"}}, {"name": "Invoice Document Intelligence & OCR Evaluation Platform", "info": "Benchmarks local OCR on photographed documents. The selected method recovered 105 of 109 expected values and matched 54 after field selection. All 28 final documents required review.", "links": {"Interactive Demo": "https://mwauramos.github.io/invoice-document-intelligence/", "Case Study": "https://mwauramos.github.io/zenik-ai/projects/invoice-document-intelligence/", "GitHub": "https://github.com/Mwauramos/invoice-document-intelligence"}}, {"name": "AI Evaluation & Observability Platform", "info": "Evaluates document RAG and USGS extraction against locked references. The frozen RAG adapter retrieved the correct source page in the top five for 47 of 51 answerable questions.", "links": {"Read-only Demo": "https://mwauramos.github.io/zenik-ai/projects/ai-evaluation-observability-platform/demo/", "Case Study": "https://mwauramos.github.io/zenik-ai/projects/ai-evaluation-observability-platform/", "GitHub": "https://github.com/Mwauramos/ai-evaluation-observability-platform"}}, {"name": "Kenya Health Data Lake", "info": "End-to-end ETL pipeline extracting, validating, transforming, and loading Kenya county health data. Orchestrated with Apache Airflow. Includes an interactive dashboard with county risk classification and disease burden scores.", "links": {"Live Demo": "https://kenya-health-datalake-hk3ymlytfnf9nmsypsasww.streamlit.app", "GitHub": "https://github.com/Mwauramos/kenya-health-datalake"}}, {"name": "Kenya Health Surveillance RAG", "info": "Deployed RAG prototype that answers natural language questions about Kenya health indicators and disease surveillance data. Every answer is grounded in source documents with citations and relevance scores via GPT-4o and Pinecone.", "links": {"Live Demo": "https://health-rag-data-pipeline-gjjxxgchk3pn3rjshropqd.streamlit.app", "GitHub": "https://github.com/Mwauramos/health-rag-data-pipeline"}}, {"name": "Outbreak Forecasting", "info": "Disease surveillance dashboard combining CUSUM anomaly detection, SEIR compartmental modelling, and Prophet and XGBoost forecasting. Built for Kenya MOH contexts with early outbreak warning and scenario planning.", "links": {"Live Demo": "https://outbreak-forecasting-tash4mpblkma4bmibxrevo.streamlit.app", "GitHub": "https://github.com/Mwauramos/outbreak-forecasting"}}, {"name": "AI Study Design Agent", "info": "Multi-agent LangGraph system that turns a research question into a complete epidemiological study protocol including study design, sample size, confounders, and a grant-ready protocol document.", "links": {"Live Demo": "https://study-design-agent-nxw7lx8xzv4yhjkm9mannj.streamlit.app", "GitHub": "https://github.com/Mwauramos/study-design-agent"}}, {"name": "Retail Sales Performance & Customer Analytics", "info": "A six-page Power BI report and reproducible analysis of real transactions from the UCI Online Retail dataset. The analysis reconciled \u00a310.64M in positive sales across 19,960 invoices and measured 23.65% weighted month-one retention among eligible cohorts.", "links": {"Interactive Report": "https://mwauramos.github.io/zenik-ai/projects/retail-sales/companion.html", "Project & Gallery": "https://mwauramos.github.io/zenik-ai/projects/retail-sales/", "GitHub": "https://github.com/Mwauramos/retail-sales-performance-real-data"}}, {"name": "Olist E-commerce Customer Analytics", "info": "Analysis of about 100,000 orders from the Olist Brazilian marketplace. Covers documented data quality and cleaning, RFM segmentation, monthly cohort retention with an observation cutoff, SQL checks on a SQLite database, and the link between late delivery and reviews. Finds that 96.9% of customers buy only once, and late orders average a 2.57 review score against 4.29.", "links": {"GitHub": "https://github.com/Mwauramos/ecommerce-customer-analytics"}}, {"name": "Finance Business Intelligence Dashboard", "info": "Three page Power BI report comparing Amazon, Apple, Coca-Cola, Microsoft, PepsiCo and Walmart on size, profitability and leverage, built from SEC annual filings (10-K). Covers Power Query cleaning and a CIK based merge, a data model, and DAX measures including a SUMX fix for combined totals. Finds Microsoft pairs the highest net margin (40.31%) with the lowest leverage (41.67%).", "links": {"Download .pbix": "https://github.com/Mwauramos/finance-bi-dashboard/releases/latest", "GitHub": "https://github.com/Mwauramos/finance-bi-dashboard"}}, {"name": "Olist E-commerce Data Engineering Pipeline", "info": "A reproducible pipeline that validates and ingests the Olist snapshot into PostgreSQL, transforms it with dbt, checks data quality, and orchestrates runs with Airflow. Its Power BI report presents monthly product revenue, state delivery performance, and the relationship between delivery timing and review scores. The source is a historical snapshot, not a live transaction feed.", "links": {"Report PDF": "https://github.com/Mwauramos/olist-data-engineering-pipeline/blob/main/powerbi/olist_ecommerce_analytics.pdf", "Power BI file": "https://github.com/Mwauramos/olist-data-engineering-pipeline/blob/main/powerbi/olist_ecommerce_analytics.pbix", "GitHub": "https://github.com/Mwauramos/olist-data-engineering-pipeline"}}, {"name": "Real-Time Health Metrics Dashboard", "info": "Live-streaming patient vitals dashboard simulating real-time data from 10 Kenya county hospitals. Auto-detects critical conditions including tachycardia, hypertensive crisis, and low SpO2 with a county-level alert feed.", "links": {"Live Demo": "https://zenik-realtime-dashboard.onrender.com", "GitHub": "https://github.com/Mwauramos/realtime-health-dashboard"}}, {"name": "Customer Churn Prediction & Revenue Risk Analytics", "info": "End-to-end analysis of the UCI Iranian Churn dataset, using customer information from the first nine months to predict churn recorded at month 12. Compares baseline and tree-based models, evaluates calibration and age-group performance, and explains risk scores with permutation importance and SHAP. A retention scenario uses customer-value proxies and explicit assumptions, not observed revenue or causal campaign effects.", "links": {"Live demo": "https://mwauramos-customer-churn.streamlit.app", "GitHub": "https://github.com/Mwauramos/customer-churn-prediction"}}, {"name": "Credit Default Risk Prediction & Portfolio Risk Analytics", "info": "End-to-end analysis of historical Taiwanese credit-card data, with data validation, repayment feature engineering, model comparison, calibration, SHAP explainability and subgroup diagnostics. The Streamlit demo includes hypothetical portfolio scenarios and profile scoring; it is educational and not a real lending decision tool.", "links": {"Live demo": "https://mwauramos-credit-default-risk.streamlit.app", "GitHub": "https://github.com/Mwauramos/credit-default-risk-prediction"}}, {"name": "NYC Flight Delay Statistical Analysis", "info": "Analysis of 336,776 flights departing New York City airports in 2013. Uses date-clustered logistic regression, paired date-cluster bootstrap intervals, and date-held-out validation to study departure delays. Findings apply to the three NYC airports and this year of data.", "links": {"GitHub": "https://github.com/Mwauramos/airline-delay-statistics"}}, {"name": "Malaria and TB Outcome Predictor", "info": "XGBoost clinical prediction prototype for severe malaria and TB treatment failure risk. Includes SHAP explainability for individual predictions and a demographic fairness audit identifying performance gaps across sex and age subgroups.", "links": {"Live Demo": "https://malaria-tb-prediction-kfor9qd9ucayu2zqvg7saj.streamlit.app", "GitHub": "https://github.com/Mwauramos/malaria-tb-prediction"}}, {"name": "Hospital Readmission Predictor", "info": "Predicts 30-day hospital readmission risk for chronic disease patients using structured clinical features with SHAP explainability to identify the patient-level factors driving each prediction.", "links": {"Live Demo": "https://hospital-readmission-ra8ibuwbegtmxypv76leik.streamlit.app/", "GitHub": "https://github.com/Mwauramos/hospital-readmission"}}, {"name": "Chest X-Ray Diagnostics", "info": "ResNet18 transfer learning prototype classifying chest X-rays as Normal, Pneumonia, or TB. Generates Grad-CAM heatmaps showing which lung regions drove the prediction, making the model auditable and reviewable.", "links": {"Live Demo": "https://chest-xray-diagnostics-flwaluxacc6sy5dygguaca.streamlit.app", "GitHub": "https://github.com/Mwauramos/chest-xray-diagnostics"}}, {"name": "LLMOps Pipeline", "info": "Production-oriented monitoring dashboard for the Kenya Health RAG system. Runs automated evaluation with GPT-4o-mini as judge, tracks faithfulness and relevancy, enforces deployment quality gates, and logs all runs to MLflow.", "links": {"Live Demo": "https://llmops-pipeline-kogiqm8rpednrxgwjciu7t.streamlit.app", "GitHub": "https://github.com/Mwauramos/llmops-pipeline"}}, {"name": "Model Drift Detection", "info": "Monitoring prototype detecting data drift in the Kenya malaria prediction model across seasonal shifts, bed net distribution campaigns, and outbreak events using Evidently AI with interactive distribution comparisons.", "links": {"Live Demo": "https://model-monitoring-ez8ldvctczi67gypzrj48n.streamlit.app", "GitHub": "https://github.com/Mwauramos/model-monitoring"}}, {"name": "Clinical NER Pipeline", "info": "Hybrid NER system combining rule-based matching and a biomedical transformer to extract diseases, study designs, populations, risk factors, locations, interventions, and statistics from East African epidemiology abstracts.", "links": {"Live Demo": "https://clinical-ner-pipeline-pua7w9ovmxrflqtcuungsn.streamlit.app", "GitHub": "https://github.com/Mwauramos/clinical-ner-pipeline"}}, {"name": "Clinical Workflow Agent", "info": "Four-agent LangGraph prototype for clinical decision support in East African health contexts. Agents handle retrieval from WHO protocols, differential diagnosis generation, safety validation, and clinical handover document production.", "links": {"Live Demo": "https://clinical-workflow-agent-rxzywwzktk23ebkbpnjscc.streamlit.app", "GitHub": "https://github.com/Mwauramos/clinical-workflow-agent"}}, {"name": "African Health LLM", "info": "LLaMA-3.2 3B fine-tuned on East African epidemiology and public health literature using QLoRA on Google Colab. Trained to improve response quality on African health system contexts where base models underperform.", "links": {"Hugging Face": "https://huggingface.co/mwauramos/african-health-llm"}}, {"name": "Kenya County Health Analytics Platform", "info": "Multi-tab Streamlit dashboard covering disease burden, epidemic trends, county comparison, and health system capacity across all 47 Kenyan counties (2015 to 2024). Includes a one-click PDF report generated with ReportLab covering KPIs, disease rankings, trend charts, and health system capacity gaps.", "links": {"Live Demo": "https://kenya-health-analytics-cwvysdra5syldcntwbnyry.streamlit.app", "GitHub": "https://github.com/Mwauramos/kenya-health-analytics"}}, {"name": "Africa Health Systems Comparative Analysis", "info": "Multi-tab Streamlit dashboard comparing health spending, outcomes, and system capacity across Kenya, Nigeria, and South Africa (2010 to 2024). Pulls real data live from the World Bank API across 15 indicators, with linear interpolation for data gaps, a normalised radar chart, WHO-threshold gauges, and a one-click ReportLab PDF report.", "links": {"Live Demo": "https://health-and-population-analysis-for-kenya-nigeria-and-south-afr.streamlit.app/", "GitHub": "https://github.com/Mwauramos/Health-and-Population-Analysis-for-Kenya-Nigeria-and-South-Africa"}}, {"name": "ART Survival Analysis", "info": "Retrospective cohort study estimating time-to-virological-failure among HIV patients on antiretroviral therapy in Nairobi. Kaplan-Meier survival curves by regimen, log-rank tests, and Cox proportional hazards regression with adherence, WHO stage, and baseline CD4 as predictors.", "links": {"GitHub": "https://github.com/Mwauramos/art-survival-analysis-kenya"}}, {"name": "Hypertension Risk Factors", "info": "Unmatched case-control study (400 cases / 400 controls) identifying modifiable and non-modifiable risk factors for hypertension in Kenyan adults. Multivariable logistic regression with bootstrap 95% CI, unadjusted vs adjusted OR comparison, PAF estimation, ROC/AUC, and Hosmer-Lemeshow calibration.", "links": {"GitHub": "https://github.com/Mwauramos/hypertension-risk-factors-kenya"}}, {"name": "Malaria Incidence by Region", "info": "Ecological panel study modelling malaria incidence across all 47 Kenyan counties over six years (2017 to 2022). Poisson GLM with log-population offset, incidence rate ratios by ecological zone, overdispersion testing, and Negative Binomial comparison. Lake Victoria basin IRR 80 to 120 times higher than highlands baseline.", "links": {"GitHub": "https://github.com/Mwauramos/malaria-incidence-kenya"}}, {"name": "TB and Anaemia Prevalence", "info": "KDHS-style cross-sectional survey (N=5,400, 47 counties) estimating TB and anaemia prevalence in Kenyan adults. Dual logistic regression identifies independent determinants for each outcome, with co-occurrence analysis, HIV stratification, and county-level ranked prevalence charts.", "links": {"GitHub": "https://github.com/Mwauramos/tb-anaemia-prevalence-kenya"}}, {"name": "HIV Oral Microbiome 16S rRNA", "info": "16S rRNA amplicon sequencing analysis (V3-V4) profiling the oral microbiome of HIV-positive and HIV-negative Kenyan adults across three groups: HIV-negative controls, HIV-positive on ART, and ART-naive. Alpha and beta diversity analysis, differential abundance testing with Benjamini-Hochberg FDR, and Spearman correlations with CD4 count and viral load.", "links": {"GitHub": "https://github.com/Mwauramos/hiv-oral-microbiome-16s"}}, {"name": "Geospatial Disease Burden", "info": "Interactive choropleth dashboard mapping disease burden across all 47 Kenya counties. Uses Global Moran's I and LISA cluster detection to identify spatial hotspots and cold spots for malaria, cholera, dengue, and measles.", "links": {"Live Demo": "https://geospatial-disease-burden-38x4qkos76gggyzhwza4zc.streamlit.app", "GitHub": "https://github.com/Mwauramos/geospatial-disease-burden"}}];
+const $=s=>document.querySelector(s), field=$('input'), synth=window.speechSynthesis;
+let last=null,rec=null,read=false;
+const system=matchMedia('(prefers-color-scheme: dark)');
+function paint(){document.documentElement.classList.toggle('dark',$('#theme').value==='Dark'||($('#theme').value==='System'&&system.matches))}
+$('#theme').onchange=paint;system.addListener(paint);paint();
+for(let i=-18;i<=18;i++){let bar=document.createElement('i');bar.style.height=6+Math.exp(-i*i/120)*(40+70*Math.cos(i*.58)**2)+'px';bar.style.animationDelay=-Math.abs(i)*.12+'s';$('#wave').append(bar)}
+function tokens(s){return [...new Set(s.toLowerCase().replace(/invoices/g,'invoice').replace(/\bevals?\b/g,'evaluation').replace(/\bflights\b/g,'flight').replace(/\bkenyan\b/g,'kenya').match(/[a-z0-9]+/g)||[])]}
+const index=docs.map(d=>tokens(d.name))
+function route(q){
+ const w=tokens(q),has=r=>w.some(t=>r.test(t))
+ if(has(/^(contact|email|human|person|call|hire|meeting|book|appointment|talk|callback)$/)){
+ return ['You can email Amos directly. The button opens a draft for you to review. Nothing has been sent or booked.',{'Draft email':'mailto:mwauramos.n@gmail.com?subject='+encodeURIComponent('Portfolio enquiry'+(last?' — '+last.name:''))}]}
+ if(has(/^(cost|rate|pricing|prices?|fees?|charge|hours|availability|schedule|available)$/))return ['I don’t have verified rates or availability. Choose Contact Amos to ask directly.']
+ if(has(/^rag$/)&&!has(/^(kenya|health|surveillance|enterprise|document|intelligence)$/))return ['Which one would you like?',null,['Kenya Health Surveillance RAG','Enterprise Document Intelligence']]
+ if(last&&w.every(x=>'its the this show me that link demo github repo case study source code please open live'.split(' ').includes(x))&&has(/^(demo|repo|github|case|link|code)$/))return [last.name+' · Available links',last.links]
+ if(w.includes("evaluation")&&w.includes("dashboard")&&!w.includes("invoice")&&!w.includes("ocr"))w.push("observability")
+ let ranked=index.map((title,i)=>({i,s:w.reduce((s,t)=>s+(title.includes(t)?Math.log(32/index.filter(a=>a.includes(t)).length):0),0)})).sort((a,b)=>b.s-a.s)
+ if(!ranked[0].s){last=null;return ['I couldn’t match that to a project. Try a title like “retail sales” or choose Contact Amos.']}
+ let top=ranked.filter(a=>a.s===ranked[0].s)
+ if(top.length>1){last=null;return ['Several projects match. Pick one or add a keyword.',null,top.slice(0,4).map(a=>docs[a.i].name)]}
+ last=docs[top[0].i];return [last.name+'. '+last.info,last.links]
+}
+let pending=[],recent=[],turn=0
+function resetChat(){last=null;pending=[];recent=[];turn++}
+function present(d,request=''){
+ pending=[];last=d;recent=[d,...recent.filter(x=>x!==d)].slice(0,3)
+ const test=/github|repo|code/i.test(request)?/github/i:/demo|live app/i.test(request)?/demo|interactive/i:/case study/i.test(request)?/case study|gallery/i:null
+ if(test){
+  const found=Object.entries(d.links).filter(([k])=>test.test(k))
+  if(found.length)return [d.name+' · '+found[0][0],Object.fromEntries(found)]
+  return ['That link isn’t listed for '+d.name+'. Here’s what I have.',d.links]
+ }
+ return [d.name+'. '+d.info,d.links]
+}
+function ask(ds){
+ last=null;pending=ds.slice(0,4)
+ return ['Which project did you mean? Choose a title or say its number.',null,pending.map(d=>d.name)]
+}
+function compare(a,b){
+ pending=[a,b];last=a;recent=[a,b,...recent.filter(x=>x!==a&&x!==b)].slice(0,3)
+ return ['1. '+a.name+' — '+a.info+'\n\n2. '+b.name+' — '+b.info,null,[a.name,b.name]]
+}
+function draft(d){
+ const subject='Portfolio enquiry'+(d?' — '+d.name:'')
+ const body='Hello Amos,\n\nI’d like to discuss '+(d?d.name:'your work')+'.\n\nMy question is '
+ return ['Review the draft in your email app. Nothing has been sent or booked.'+(d?' Topic: '+d.name+'.':''),{'Draft email':'mailto:mwauramos.n@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)}]
+}
+function lookup(q){
+ let prior=last;last=null
+ try{
+  let [text,links,opts]=route(expandIntent(q))
+  return last?[last]:(opts||[]).map(t=>docs.find(d=>d.name===t||d.name.startsWith(t))).filter(Boolean)
+ }finally{last=prior}
+}
+// Channels share these intent boundaries. A refusal never triggers a model call.
+function intentBoundary(text){
+ const q=text.toLowerCase().replace(/[’]/g,"'")
+ if(/\b(?:don'?t|do not|never|no|avoid|stop|without|not|cancel|decline)\b.{0,38}\b(?:contact|email|call|book|booking|schedule|scheduling|reschedule|transfer|send|dial|meeting|appointment|connect|forward|text|message|speak|talk)\b/.test(q))
+  return 'refuse'
+ // Requests for a transaction or current information are outside the catalogue.
+ if(/\b(?:buy|purchase|place an order|order (?:some |new |more )?(?:stock|products|goods)|model (?:airplanes?|planes?|cars?|trains?|kits?)|weather|traffic|opening hours|in stock|live scores|current prices|today.s prices)\b/.test(q)
+   || /\b(?:cost|price|rate)s? (?:of|for) (?!your\b|the project\b|a consultation\b|consulting\b|this\b|the demo\b)/.test(q)
+   || /\bmy (?:\w+ ){0,2}(?:bill|invoice|balance|order|ticket|prescription|credit card|account)\b/.test(q)
+   || /\b(?:current|latest|today.s) .{0,36}\b(?:figures|count|numbers|cases|statistics)\b/.test(q))return 'outside'
+ if(/\b(?:job[s]?|vacanc(?:y|ies)|hiring openings|sales tax|tax rate|balance|my account|performance review|prescription|password|my bank|my invoice|my credit score|track my|my order)\b/.test(q))
+  return 'outside'
+ return ''
+}
+function expandIntent(s){
+ return s.toLowerCase()
+ .replace(/\boptical character recognition\b/g,'ocr')
+ .replace(/\b(?:medical|clinical|healthcare) (?:named )?entit(?:y|ies)(?: recognition| extraction)?\b/g,'clinical ner')
+ .replace(/\bnamed entity recognition\b/g,'ner')
+ .replace(/\bdocument (?:retrieval|search|question answering)\b/g,'enterprise document')
+ .replace(/\bcustomer retention (?:model(?:ling|ing)?|prediction|risk)\b/g,'customer churn')
+ .replace(/\bnew york(?: city)?\b/g,'nyc')
+ .replace(/\b(delays|airports|readmissions|defaults|outbreaks)\b/g,m=>m.slice(0,-1))
+ .replace(/\b(?:airport|airline) delay\b/g,'flight delay')
+ .replace(/\b(?:receipt|invoice|bill) (?:scanning|scanner|reader|processing)\b/g,'invoice ocr')
+ .replace(/\b(?:customers?|clients?|subscribers?) (?:leaving|quitting|cancell?ing|attrition)\b/g,'customer churn')
+ .replace(/\b(?:photographed|scanned|paper) (?:bills?|receipts?)\b/g,'invoice ocr')
+ .replace(/\b(?:churn|attrition) prediction\b/g,'customer churn prediction')
+}
+function converse(input){
+ const boundary=intentBoundary(input)
+ if(boundary==='refuse')return ['No action taken.']
+ if(boundary==='outside'){last=null;pending=[];return ['I couldn’t match this to a portfolio enquiry. I can help you find a project.',null,null,'outside']}
+ let q=input.trim(),l=q.toLowerCase().replace(/[?.!]+$/,'')
+ const exact=docs.find(d=>d.name.toLowerCase()===l)
+ if(exact)return present(exact)
+ if(/^(cancel|never mind|nevermind|forget it|clear topic)$/.test(l)){resetChat();return ['Topic cleared. What would you like to explore?']}
+ if(/^(hi|hello|hey|jambo|habari|help)$/.test(l))return ['Karibu! Try “Show me RAG”, pick a project, then ask “Where’s the demo?”']
+ if(/^(thanks|thank you)$/.test(l))return ['You’re welcome.']
+ if(/\b(don.t|do not|no) (contact|email|call|book|send)\b/.test(l))return ['No action taken.']
+ if(/\b(rates?|costs?|pricing|prices?|fees?|availability|hours|how much)\b/.test(l)){
+  const matches=lookup(l.replace(/\b(rates?|costs?|pricing|prices?|fees?|availability|hours|how much)\b/g,''))
+  if(matches.length===1)present(matches[0])
+  return ['I don’t have verified rates or availability. You can ask Amos directly.',null,['Contact Amos']]
+ }
+ if(/\b(contact|email|human|person|call|hire|meeting|book|appointment|callback|speak to|talk to)\b/.test(l)){
+  const topic=l.split(/\b(?:about|regarding|for)\b/).pop()
+  if(topic!==l){
+   const hits=lookup(topic)
+   if(hits.length===1){present(hits[0]);return draft(hits[0])}
+   if(hits.length>1)return ask(hits)
+   return draft(null)
+  }
+  return draft(last)
+ }
+ const ordinal=l.match(/^(?:the |option |number )?(first|second|third|fourth|one|two|three|four|[1-4])(?: one| please)?$/)
+ if(ordinal){
+  const i=['first','second','third','fourth','one','two','three','four'].indexOf(ordinal[1])
+  const d=pending[i<0?Number(ordinal[1])-1:i%4]
+  return d?present(d):pending.length?ask(pending):['Please name the project first.']
+ }
+ if(/^(go back|previous project|the previous one)$/.test(l))return recent.length>1?present(recent[1]):['There isn’t an earlier project in this session.']
+ if(/^compare | vs | versus /.test(l)){
+  let pair=l.replace(/^compare /,'').split(/ and | with | vs | versus /)
+  if(pair.length===2){
+   let [a,b]=pair.map(x=>/^(it|this|that)$/.test(x)&&last?[last]:lookup(x))
+   if(a.length===1&&b.length===1&&a[0]!==b[0])return compare(a[0],b[0])
+  }else if(recent.length>=2&&/^(compare them|compare both|compare the two)$/.test(l))return compare(recent[0],recent[1])
+  return ['Please name two projects, for example “Compare retail sales and invoice OCR”.']
+ }
+ if(/^(tell me more|explain it|more|what does it do|how does it work|summari[sz]e it|what were the results|show results)$/.test(l))return last?present(last):pending.length?ask(pending):['Which project should I explain?']
+ let clean=expandIntent(l).replace(/\b(can|could|i|see|you|please|send|show|give|me|the|a|an|its|it|that|this|one|open|find|where|is|for|s|to|of|link|live|app|demo|github|repo|source|code|case study|project|about|tell|more)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim()
+ if(!clean&&/demo|link|code|github|repo|case study|live app/.test(l))return last?present(last,l):pending.length?ask(pending):['Which project do you want a link for?']
+ if(pending.length&&clean){
+  let options=pending.filter(d=>tokens(clean).every(t=>tokens(d.name).includes(t)))
+  if(options.length===1)return present(options[0],l)
+ }
+ let hits=lookup(clean||l)
+ if(hits.length===1)return present(hits[0],l)
+ if(hits.length>1)return ask(hits)
+ return ['I couldn’t match that confidently. Try a project title or choose Contact Amos.',null,['Contact Amos'],true]
+}
+function modelReply(ids){
+ if(!Array.isArray(ids)||!ids.length||ids.length>3||new Set(ids).size!==ids.length||!ids.every(i=>Number.isInteger(i)&&docs[i]))return null
+ return ids.length===1?present(docs[ids[0]]):ask(ids.map(i=>docs[i]))
+}
+
+function choices(parent,items){for(const t of items){let b=document.createElement('button');b.textContent=(parent.id==='quick'||!pending.length?'':(items.indexOf(t)+1)+'. ')+t;b.onclick=()=>{endCall();send(t)};parent.append(b)}}
+function add(text,links,opts,me=false){
+ let m=document.createElement('div');m.className='msg'+(me?' me':'');m.textContent=text;
+ let r=document.createElement('div');r.className='row';
+ for(const [label,url] of Object.entries(links||{})){let a=document.createElement('a');a.href=url;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';r.append(a)}
+ if(opts)choices(r,opts);if(r.children.length)m.append(r);$('#log').append(m);$('#log').scrollTop=me?$('#log').scrollHeight:m.offsetTop-$('#log').offsetTop-8
+ if(read&&!me){synth.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-KE';synth.speak(u)}
+}
+function stop(){if(listening)finish("cancelled");stopProbe();clearTimeout(dictationTimer);if(rec){let old=rec;rec=null;try{old.abort()}catch{}}if(synth)synth.cancel();$('#wave').classList.remove('active');$('#mic').textContent='Dictate one message'}
+const engine=$('#engine')
+engine.disabled=location.hostname!=='127.0.0.1'
+$('#engineNote').textContent=engine.disabled?'Open with launch.py to enable Ollama.':'Optional Ollama uses the current message and recent project IDs for unmatched requests.'
+engine.onchange=()=>{turn++;$('#status').textContent='Mode changed.'}
+async function send(t){
+ if(!t.trim())return
+ stop();field.value='';$('#status').textContent='Microphone off';add(t,null,null,true)
+ const n=++turn
+ let out=converse(t)
+ const scheduling=!intentBoundary(t)&&/\b(book|schedule|appointments?|meetings?|availability|reschedule|booking|slots?)\b/i.test(t)&&!out[0].includes('No action taken')&&typeof navigate==='function'
+ if(scheduling)out=['The local demo lets you request or cancel a time. For a real meeting, review the email draft and contact Amos directly.',draft(last)[1]]
+ if(out[3]===true&&engine.value==='model'){
+  $('#status').textContent='Checking the local model…'
+  try{
+   const response=await fetch('/match',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:t,context:recent.map(d=>docs.indexOf(d))})})
+   if(!response.ok)throw Error()
+   const data=await response.json()
+   if(n!==turn)return
+   const picked=modelReply(data.ids)
+   if(picked)out=picked
+   $('#status').textContent=picked?'Ollama suggestion · Catalogue sources':'No model match'
+  }catch(e){if(n!==turn)return;$('#status').textContent='Ollama unavailable · Catalogue search active'}
+ }
+ if(out[3]){pending=[];last=null}
+ if(typeof track==='function')track(out)
+ add(...out.slice(0,3))
+ if(scheduling){
+  const row=element($('#log').lastChild,'div','','row')
+  action(row,'Open local calendar',()=>navigate('book'))
+  $('#log').scrollTop=$('#log').scrollHeight
+ }
+ return out
+}
+
+$('form').onsubmit=e=>{e.preventDefault();send(field.value)}
+choices($('#quick'),['Invoice OCR','Book a meeting','Kenya health RAG','Retail sales','AI evaluation','Contact Amos'])
+$('#sound').onclick=()=>{if(!synth){$('#status').textContent='Read-aloud unavailable here.';return}read=!read;synth.cancel();$('#sound').textContent='Read aloud · '+(read?'On':'Off');$('#sound').setAttribute('aria-pressed',read)}
+$('#reset').onclick=()=>{$('#clear').click();stop();resetChat();if(read)$('#sound').click();last=null;field.value='';$('#log').textContent='';$('#status').textContent='Voice is off. Type or choose a topic.';add('Welcome! Ask for a demo or try “Compare invoice OCR and retail sales”. I can also prepare an email to Amos.')}
+
+// No microphone access on page load. The level check never records or transcribes.
+let probe=null,dictationTimer
+function language(){return $('#language').value||'en-US'}
+function speechIssue(e){
+ const key=e&&(e.error||e.name)||e
+ return ({
+ 'not-allowed':'Allow microphone access in site settings and your system privacy settings, then retry.',
+ NotAllowedError:'Microphone blocked. Allow this site and your browser in system microphone settings.',
+ NotFoundError:'No microphone found. Connect or select an input device.',
+ NotReadableError:'Microphone unavailable. Close other audio apps and check the default input.',
+ 'audio-capture':'Cannot open the microphone. Check your default input and run Check microphone.',
+ 'network':'Speech service unreachable. Try device dictation or a different browser.',
+ 'service-not-allowed':'This browser blocks speech recognition. Try device dictation.',
+ 'unsupported':'Speech recognition unavailable. Use device dictation below.',
+ 'language-not-supported':'Try a different English setting, then start again.',
+ 'no-speech':'No speech detected. Run Check microphone and speak after “Listening”.',
+ 'no-result':'No transcript received. Check the microphone or use device dictation.',
+ 'timeout':'Speech input timed out. Check microphone access and try again.'
+ })[key]||'Speech recognition failed. Try device dictation or typing.'
+}
+function issue(e){
+ $('#status').textContent=speechIssue(e)
+ $('#fallback').open=true
+}
+function stopProbe(){
+ const p=probe
+ if(!p)return
+ probe=null
+ clearInterval(p.tick);clearTimeout(p.timer)
+ if(p.stream)p.stream.getTracks().forEach(t=>t.stop())
+ if(p.ctx)p.ctx.close().catch(()=>{})
+ $('#level').hidden=true;$('#checkMic').textContent='Check microphone'
+}
+$('#checkMic').onclick=async()=>{
+ const status=$('#status')
+ if(probe){stopProbe();status.textContent='Microphone off';return}
+ endCall();stop()
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+ status.textContent='Microphone access unavailable. Open this page directly in a browser over HTTPS.';return}
+ const p=probe={peak:0}
+ $('#checkMic').textContent='Stop check'
+ status.textContent='Allow microphone access when prompted.'
+ p.timer=setTimeout(()=>{if(probe===p){stopProbe();issue('timeout')}},30000)
+ try{
+ const ctx=p.ctx=new (window.AudioContext||window.webkitAudioContext)()
+ await ctx.resume()
+ if(probe!==p)return
+ const stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false})
+ if(probe!==p){stream.getTracks().forEach(t=>t.stop());return}
+ p.stream=stream
+ const analyser=ctx.createAnalyser(),source=p.source=ctx.createMediaStreamSource(stream)
+ analyser.fftSize=1024;source.connect(analyser)
+ const data=new Float32Array(analyser.fftSize),level=$('#level')
+ level.value=0;level.hidden=false
+ status.textContent='Speak now for 6 seconds. Watch the input level.'
+ p.tick=setInterval(()=>{
+ analyser.getFloatTimeDomainData(data)
+ const rms=Math.sqrt(data.reduce((a,x)=>a+x*x,0)/data.length)
+ level.value=Math.min(1,rms*10);p.peak=Math.max(p.peak,rms)
+ },70)
+ clearTimeout(p.timer)
+ p.timer=setTimeout(()=>{
+ if(probe!==p)return
+ stopProbe()
+ status.textContent=p.peak>.005?'Sound detected. Now try Dictate one message.':'Very little sound. Check mute, input volume and the selected microphone.'
+ },6000)
+ }catch(e){if(probe===p){stopProbe();issue(e)}}
+}
+$('#device').onclick=()=>{endCall();stop();$('#status').textContent='Use your keyboard microphone or Windows + H, then Send.';field.focus()}
+$('#mic').onclick=()=>{
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition,status=$('#status')
+ if(rec){stop();status.textContent='Listening cancelled.';return}
+ if(!R){stop();issue('unsupported');return}
+ if(!confirm('Your browser may process audio online. Avoid sensitive details. Start listening for one message?'))return
+ stop()
+ try{
+ const r=rec=new R()
+ r.lang=language();r.interimResults=true;r.continuous=false
+ status.textContent='Starting microphone…';$('#mic').textContent='Cancel listening'
+ r.onaudiostart=()=>{if(rec===r){status.textContent='Listening… Speak now.';$('#wave').classList.add('active')}}
+ r.onspeechstart=()=>{if(rec===r)status.textContent='Speech detected…'}
+ r.onresult=e=>{
+ if(rec!==r)return
+ const row=e.results[e.resultIndex||0],text=row&&row[0]&&row[0].transcript.trim()
+ if(!text)return
+ if(row.isFinal===false){status.textContent='Hearing “'+text.slice(0,65)+'”';return}
+ stop();field.value=text.slice(0,400);status.textContent='Review your words and press Send.';field.focus()
+ }
+ function fail(e){if(rec===r){stop();issue(e)}}
+ r.onerror=fail;r.onend=()=>fail('no-result')
+ dictationTimer=setTimeout(()=>fail('timeout'),25000)
+ r.start()
+ }catch(e){stop();issue(e)}
+}
+
+const prompts=[
+ ['Show me the invoice demo','Invoice Document'],
+ ['I want to see retail sales','Retail Sales'],
+ ['Find Kenya health surveillance','Kenya Health Surveillance'],
+ ['Show me the Kenya data lake','Kenya Health Data Lake'],
+ ['Open the evaluation dashboard','AI Evaluation'],
+ ['Show me the enterprise document project','Enterprise Document'],
+ ['Tell me about credit default','Credit Default'],
+ ['Find the customer churn project','Customer Churn'],
+ ['Show me the flight delay analysis','NYC Flight'],
+ ['Show me the Olist pipeline','Olist E-commerce Data'],
+ ['Can I contact Amos','handoff'],
+ ['What is your hourly rate','unknown rates']
+]
+function classify(q){
+ const saved=[last,pending,recent,turn];last=null;pending=[];recent=[]
+ try{
+  let [answer,links,choices,miss]=converse(q)
+  if(miss)return 'unmatched'
+  if(answer.includes('verified rates'))return 'unknown rates'
+  if(choices)return 'clarify'
+  if(links&&links['Draft email'])return 'handoff'
+  if(last)return last.name
+  return answer.includes('verified rates')?'unknown rates':'unmatched'
+ }finally{[last,pending,recent,turn]=saved}
+}
+function words(s){return s.toLowerCase().match(/[a-z0-9]+/g)||[]}
+function distance(a,b){
+ let row=Array.from({length:b.length+1},(_,i)=>i)
+ for(const x of a){
+  let next=[row[0]+1]
+  b.forEach((y,j)=>next.push(Math.min(next[j]+1,row[j+1]+1,row[j]+Number(x!==y))))
+  row=next
+ }
+ return row[b.length]
+}
+let runs=[],attempts=[],listening=null,timer
+function total(){
+ const sum=k=>runs.reduce((v,r)=>v+r[k],0)
+ return {completed:runs.length,attempts:attempts.length,correct_routes:sum('correct'),reference_words:sum('count'),word_errors:sum('errors'),word_error_rate:runs.length?sum('errors')/sum('count'):null}
+}
+function trialID(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')}
+let trial=trialID()
+function exportData(){return {version:4,build:'pumba-8',session:trial,locale_requested:'en-KE',runs,attempts}}
+function refresh(){
+ let s=total(),n=s.completed
+ $('#guide').textContent=n===prompts.length?'Session complete':prompts[n][0]
+ $('#step').textContent=n===prompts.length?'All prompts complete':'Read aloud · '+(n+1)+' of '+prompts.length
+ $('#meter').value=n
+ const available=window.SpeechRecognition||window.webkitSpeechRecognition
+ $('#support').textContent=available?'Speech interface detected · English (Kenya) requested. Recognition depends on your device.':'No speech interface detected. Use a supported browser, or record this limitation below.'
+ $('#result').textContent=''
+ const ratio=(a,b)=>b?a+' / '+b:'—'
+ for(const [label,value] of [['Recognised',ratio(n,s.attempts)],['Correct routes',ratio(s.correct_routes,n)],['Correct / attempts',ratio(s.correct_routes,s.attempts)],['Word error rate',n?(100*s.word_error_rate).toFixed(1)+'%':'—']]){
+  const block=document.createElement('div');block.style.cssText='border:1px solid var(--edge);padding:10px;border-radius:10px'
+  const name=document.createElement('small');name.textContent=label
+  const number=document.createElement('strong');number.style.display='block';number.textContent=value
+  block.append(name,number);$('#result').append(block)
+ }
+ const failures={}
+ for(const a of attempts)if(a.kind!=='recognized')failures[a.kind]=(failures[a.kind]||0)+1
+ $('#failures').textContent=Object.entries(failures).map(([k,v])=>k+' × '+v).join(' · ')
+ $('#capture').textContent=available?'Record one prompt':'Log unsupported browser'
+ $('#capture').disabled=n===prompts.length
+ $('#export').disabled=!attempts.length
+}
+function closeLabMic(){
+ const old=listening;listening=null;clearTimeout(timer)
+ if(old)try{old.abort()}catch{}
+ $('#capture').textContent='Record one prompt'
+}
+function finish(kind,raw=''){
+ if(!listening)return
+ const n=runs.length,[reference,expected]=prompts[n],elapsed=Math.round(performance.now()-started)
+ closeLabMic()
+ if(kind==='recognized'&&!words(raw).length)kind='empty'
+ attempts.push({prompt:n+1,kind,elapsed_ms:elapsed})
+ if(kind==='recognized'){
+  let actual=classify(raw),correct=Number(actual.startsWith(expected))
+  let a=words(reference),errors=distance(a,words(raw))
+  runs.push({prompt:n+1,expected,actual,correct,count:a.length,errors})
+  $('#heard').textContent='Heard “'+raw+'” · '+errors+' word edits · '+(correct?'Correct route':'Expected '+expected)+' · '+actual
+ }else $('#heard').textContent=kind==='cancelled'?'Cancelled.':(typeof speechIssue==='function'?speechIssue(kind):kind)
+ refresh()
+}
+let started=0
+$('#capture').onclick=()=>{
+ if(listening){finish('cancelled');return}
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!R){attempts.push({prompt:runs.length+1,kind:'unsupported',elapsed_ms:0});refresh();$('#heard').textContent='Unsupported browser logged. Save results and try another browser.';return}
+ if(!confirm('Use the microphone for this prompt? Your browser may process audio online. Read only the displayed words.'))return
+ endCall();stop();$('#status').textContent='Chat microphone off'
+ started=performance.now()
+ try{
+ const r=listening=new R();r.lang='en-KE';r.interimResults=false;r.continuous=false
+ $('#export').disabled=true;$('#capture').textContent='Cancel';$('#heard').textContent='Starting microphone…';r.onaudiostart=()=>{if(r===listening)$('#heard').textContent='Listening…'}
+ r.onresult=e=>{if(r===listening){const row=e.results&&e.results[0];finish('recognized',row&&row[0]&&row[0].transcript||'')}}
+ r.onerror=e=>{if(r===listening)finish(['not-allowed','no-speech','network','audio-capture','language-not-supported'].includes(e.error)?e.error:'error')}
+ r.onend=()=>{if(r===listening)finish('no-result')}
+ timer=setTimeout(()=>{if(r===listening)finish('timeout')},20000)
+ r.start()
+ }catch{if(listening)finish('start-error');else $('#heard').textContent='Speech recognition could not start.'}
+}
+$('#lab').ontoggle=()=>{if(!$('#lab').open&&listening)finish('cancelled')}
+$('#clear').onclick=()=>{closeLabMic();trial=trialID();runs=[];attempts=[];$('#heard').textContent='';refresh()}
+$('#export').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(exportData(),null,2)],{type:'application/json'}))
+ a.download='pumba-session-'+trial.slice(0,8)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+refresh()
+
+if(location.hash==='#lab'){$('#lab').open=true;$('#lab').scrollIntoView()}
+
+$('#reset').click()
+const hosted=location.hostname==='127.0.0.1'&&location.protocol==='http:'
+const hour=3600000, eat=3*hour
+const dayKey=t=>new Date(t+eat).toISOString().slice(0,10)
+const clock=t=>new Date(t+eat).toISOString().slice(11,16)
+const dayName=t=>new Date(t+eat).toLocaleDateString('en-GB',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})
+const when=t=>dayName(t)+' · '+clock(t)+'–'+clock(t+hour/2)+' EAT'
+const topicName=i=>i===-1?'General enquiry':docs[i].name
+let preview=[],seq=0
+function localCalendar(data,now=Date.now()){
+ const first=Date.parse(dayKey(now)+'T00:00:00+03:00')
+ let free=[]
+ for(let d=0;d<14;d++){
+  const start=first+24*d*hour
+  if([0,6].includes(new Date(start+eat).getUTCDay()))continue
+  for(const h of [9,10,11,14,15,16]){
+   let t=start+h*hour
+   if(t>=now+hour&&!preview.some(r=>r.slot===t&&['pending','confirmed'].includes(r.state)))free.push(t)
+  }
+ }
+ preview.forEach(r=>{if(r.state==='pending'&&r.slot<=now)r.state='expired'})
+ if(data.op==='request'){
+  if(!free.includes(data.slot)||!Number.isInteger(data.topic)||data.topic< -1||data.topic>=docs.length)throw Error('Refresh and choose an available slot.')
+  preview.push({id:'preview-'+(++seq),slot:data.slot,topic:data.topic,state:'pending'})
+ }else if(data.op!=='list'){
+  const r=preview.find(x=>x.id===data.id)
+  if(!r||r.slot<=now||!(r.state==='pending'||r.state==='confirmed'&&data.op==='cancel')||!['confirm','cancel','decline'].includes(data.op))throw Error('Invalid appointment change.')
+  r.state={confirm:'confirmed',cancel:'cancelled',decline:'declined'}[data.op]
+ }
+ if(data.op!=='list')return localCalendar({op:'list'},now)
+ return {rows:preview.slice().sort((a,b)=>a.slot-b.slot),available:free,now}
+}
+function ics(r){
+ if(r.state!=='confirmed')throw Error('Only confirmed appointments can be exported.')
+ const stamp=t=>new Date(t).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pumba//Local demo//EN','BEGIN:VEVENT','UID:'+r.id+'@pumba.local','DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(r.slot),'DTEND:'+stamp(r.slot+hour/2),'SUMMARY:Pumba demo - portfolio discussion','DESCRIPTION:Local demo only. No invitation was sent.','STATUS:CONFIRMED','END:VEVENT','END:VCALENDAR',''].join('\r\n')
+}
+let view='chat',day='',slot=0,busy=false,state={rows:[],available:[],now:0}
+const counts={messages:0,clarifications:0,misses:0,handoffs:0}
+function track(answer){
+ counts.messages++
+ if(answer[3])counts.misses++
+ else if(answer[1]&&answer[1]['Draft email'])counts.handoffs++
+ else if(answer[0].startsWith('Which project did you mean'))counts.clarifications++
+}
+function element(target,tag,label,cls=''){
+ const el=document.createElement(tag);el.textContent=label;el.className=cls;target.append(el);return el
+}
+function action(target,label,fn,active){
+ const el=element(target,'button',label);el.onclick=fn;el.disabled=busy
+ if(active!==undefined)el.setAttribute('aria-pressed',String(active))
+ return el
+}
+function render(){
+ const days=$('#dayList'),times=$('#timeList'),records=$('#records'),cards=$('#cards')
+ for(const el of [days,times,records,cards])el.textContent=''
+ const seen=new Set()
+ if(!state.available.some(t=>dayKey(t)===day))day=state.available.length?dayKey(state.available[0]):''
+ for(const t of state.available){
+  const k=dayKey(t)
+  if(!seen.has(k))action(days,dayName(t),()=>{day=k;slot=0;render()},day===k)
+  seen.add(k)
+  if(day===k)action(times,clock(t),()=>{slot=t;render()},slot===t)
+ }
+ if(!seen.size&&!busy)days.textContent='No open slots in this window.'
+ $('#review').textContent=slot?when(slot)+' · '+topicName(+$('#subject').value):'Select a time to review your request.'
+ $('#request').disabled=busy||!slot
+ $('#reload').disabled=busy
+ $('#counts').textContent='This session · '+counts.messages+' messages · '+counts.clarifications+' clarification prompts · '+counts.misses+' unmatched · '+counts.handoffs+' draft offers'
+ for(const [label,n] of [['Pending',state.rows.filter(r=>r.state==='pending').length],['Upcoming',state.rows.filter(r=>r.state==='confirmed'&&r.slot>state.now).length],['Cancelled',state.rows.filter(r=>r.state==='cancelled').length],['Open slots',state.available.length]]){
+  const tile=element(cards,'div','','metric');element(tile,'small',label);element(tile,'b',n)
+ }
+ for(const r of state.rows){
+  if(view==='manage'&&$('#filter').value&&$('#filter').value!==r.state)continue
+  let row=element(records,'div','','record row'),title=element(row,'div','')
+  element(title,'b',when(r.slot));element(title,'small',topicName(r.topic)+' · '+r.state+' · '+r.id)
+  const change=(op,label)=>action(row,label,()=>{if(confirm(label+' · '+when(r.slot)+'? This changes only the local demo.'))syncCalendar({op,id:r.id})})
+  if(view==='manage'&&r.state==='pending'){change('confirm','Confirm');change('decline','Decline')}
+  if(r.state==='confirmed'&&r.slot>state.now)action(row,'Save .ics',()=>{
+   const a=document.createElement('a');a.download='Pumba-'+r.id+'.ics';a.href=URL.createObjectURL(new Blob([ics(r)],{type:'text/calendar'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+  })
+  if((view==='book'&&r.state==='pending'||r.state==='confirmed')&&r.slot>state.now)change('cancel','Cancel')
+ }
+ if(!records.children.length)records.textContent='No appointments to show.'
+}
+async function syncCalendar(data={op:'list'}){
+ if(busy)return
+ busy=true;slot=0;render();$('#notice').textContent='Checking calendar…'
+ try{
+  if(hosted){
+   const res=await fetch('/calendar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+   if(!res.ok)throw Error(res.status===409?(await res.json()).error:'Calendar unavailable. Run the included launcher.')
+   state=await res.json()
+  }else state=localCalendar(data)
+  $('#notice').textContent={list:'',request:'Request held locally. Open Admin to review it.',confirm:'Confirmed locally. Save the calendar file below.',decline:'Declined. The slot has been released.',cancel:'Cancelled locally. Remove any imported event separately.'}[data.op]
+ }catch(e){state={rows:[],available:[],now:0};$('#notice').textContent=e.message+' Use Refresh to retry.'}
+ finally{busy=false;render()}
+}
+function navigate(next){
+ if(typeof endCall==="function")endCall()
+ stop();turn++;$('#status').textContent='Microphone off';view=next
+ for(const btn of document.querySelectorAll('#tabs button'))btn.setAttribute('aria-pressed',String(btn.dataset.view===view))
+ $('main').hidden=$('#lab').hidden=view!=='chat'
+ $('#agenda').hidden=view==='chat';$('#dashboard').hidden=view!=='manage';$('#planner').hidden=view!=='book'
+ $('#caption').textContent=view==='manage'?'Admin overview':'Appointments'
+ $('#listLabel').textContent=view==='manage'?'Appointment history':'Local requests'
+ if(view==='book')$('#subject').value=String(docs.indexOf(last))
+ if(view!=='chat'){render();syncCalendar()}
+}
+for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>navigate(b.dataset.view)
+docs.forEach((d,i)=>element($('#subject'),'option',d.name).value=String(i))
+$('#subject').onchange=$('#filter').onchange=render
+$('#reload').onclick=()=>syncCalendar()
+$('#request').onclick=()=>syncCalendar({op:'request',slot,topic:Number($('#subject').value)})
+$('#mode').textContent=(hosted?'Local SQLite calendar · Records persist on this computer.':'Temporary preview · Refreshing the page clears these requests.')+' Example schedule only. Both views are for one operator. No invitations are sent.'
+$('#reset').addEventListener('click',()=>{
+ for(const k in counts)counts[k]=0
+ $('#filter').value='';day='';slot=0
+ navigate('chat')
+})
+// Browser calls are explicitly started, half-duplex and bounded.
+let session=null
+const callBtn=$('#talk'),interrupt=$('#interrupt'),voiceInfo=$('#voiceInfo')
+function displayCall(s,phase){
+ if(session!==s)return
+ s.phase=phase
+ $('#status').textContent=phase
+ interrupt.disabled=phase!=='Speaking'
+ $('#wave').classList.toggle('active',phase==='Speaking'||phase==='Listening')
+}
+function endCall(reason='Conversation ended'){
+ const s=session
+ if(!s)return
+ session=null;turn++;clearTimeout(s.deadline);clearTimeout(s.timer)
+ if(s.r)try{s.r.abort()}catch{}
+ synth.cancel()
+ callBtn.textContent='Start voice conversation';interrupt.hidden=true
+ $('#wave').classList.remove('active')
+ for(const b of s.controls)b.disabled=false
+ $('#status').textContent=reason
+ const mean=s.times.length?Math.round(s.times.reduce((a,b)=>a+b,0)/s.times.length)+' ms':'—'
+ voiceInfo.textContent=reason+' · '+s.n+' inputs · '+s.cut+' interruptions · Mean transcript to speech start '+mean
+}
+function guard(s,ms,callback){
+ clearTimeout(s.timer)
+ s.timer=setTimeout(()=>{if(session===s)callback()},ms)
+}
+function speakTurn(s,text,start=null){
+ if(session!==s)return
+ displayCall(s,'Speaking')
+ const utter=new SpeechSynthesisUtterance(text)
+ s.utter=utter;utter.lang='en-KE'
+ utter.onstart=()=>{if(session===s&&s.utter===utter&&start!==null)s.times.push(performance.now()-start)}
+ utter.onend=()=>{if(session===s&&s.utter===utter){s.utter=null;listenTurn(s)}}
+ utter.onerror=()=>{if(session===s&&s.utter===utter)endCall('Speech output failed. Use text chat.')}
+ guard(s,60000,()=>endCall('Speech timed out'))
+ try{synth.speak(utter)}catch{endCall('Speech output unavailable')}
+}
+function listenTurn(s){
+ if(session!==s)return
+ if(s.n>=10){endCall('Ten-turn limit reached');return}
+ displayCall(s,'Starting microphone…')
+ try{
+ const r=s.r=new s.R()
+ r.lang=language();r.continuous=false;r.interimResults=true
+ r.onaudiostart=()=>{if(session===s&&s.r===r){displayCall(s,'Listening');guard(s,22000,()=>fail('timeout'))}}
+ function fail(e){if(session===s&&s.r===r){endCall('Voice session ended');issue(e)}}
+ r.onerror=fail
+ r.onend=()=>fail('no-result')
+ r.onresult=async e=>{
+  if(session!==s||s.r!==r)return
+  const row=e.results[e.resultIndex||0]
+  if(!row||!row[0])return
+  const start=performance.now(),q=row[0].transcript.slice(0,400).trim()
+  if(row.isFinal===false){$('#status').textContent='Hearing “'+q.slice(0,65)+'”';return}
+  s.r=null;try{r.abort()}catch{}
+  if(!q||/^(stop|goodbye|hang up|end (the )?(call|conversation))[.!?]*$/i.test(q)){endCall();return}
+  s.n++
+  guard(s,24000,()=>endCall('Reply timed out'))
+  try{
+   const response=send(q)
+   displayCall(s,'Finding an answer')
+   const answer=await response
+   if(session!==s)return
+   if(!answer){endCall();return}
+   if(answer[1]&&answer[1]['Draft email']){endCall('Review the options in chat. Nothing was sent.');return}
+   const options=answer[2]?' '+answer[2].map((name,i)=>(i+1)+'. '+name).join('. '):''
+   speakTurn(s,answer[0]+options,start)
+  }catch{endCall('Unable to process the request')}
+ }
+ guard(s,30000,()=>fail('timeout'))
+ r.start()
+ }catch(e){endCall('Voice session ended');issue(e)}
+}
+interrupt.onclick=()=>{
+ const s=session
+ if(!s||s.phase!=='Speaking')return
+ s.cut++;s.utter=null;synth.cancel();listenTurn(s)
+}
+callBtn.onclick=()=>{
+ if(session){endCall();return}
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!R){stop();issue('unsupported');return}
+ if(!synth||!window.SpeechSynthesisUtterance){voiceInfo.textContent='Voice unavailable here. Use text or try a speech-enabled browser.';return}
+ if(!confirm('Start a voice session? Your browser may process audio online. Final transcripts go straight to chat without review. The microphone reopens after replies for up to 10 inputs or 3 minutes. Avoid private details.'))return
+ stop();turn++;if(read)$('#sound').click()
+ const controls=Array.from(document.querySelectorAll('#mic,#language,#checkMic,#engine,#sound,#capture,form input,form button,#quick button,#log button')).filter(x=>!x.disabled)
+ const s=session={R,controls,n:0,cut:0,times:[]}
+ controls.forEach(b=>b.disabled=true)
+ s.deadline=setTimeout(()=>{if(session===s)endCall('Three-minute limit reached')},180000)
+ callBtn.textContent='End conversation';interrupt.hidden=false
+ voiceInfo.textContent='Voice session active · Say “goodbye” while listening to stop.'
+ speakTurn(s,'Karibu. I’m Pumba, an automated portfolio assistant. Which project would you like to explore?')
+}
+$('#reset').addEventListener('click',()=>{endCall();voiceInfo.textContent='Auto-send · Up to 3 minutes · No phone call'})
+$('#lab').addEventListener('toggle',()=>{if($('#lab').open)endCall()})
+function silence(){
+ endCall('Ended when tab was hidden')
+ stop()
+ $('#status').textContent='Microphone off'
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()})
+window.addEventListener('pagehide',silence)
+</script></html>

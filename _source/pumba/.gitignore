@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.sqlite*
+.env*
+*.wav
+*.mp3
+*.ics
+pumba-session*.json
+Pumba-Static-Phase8.zip

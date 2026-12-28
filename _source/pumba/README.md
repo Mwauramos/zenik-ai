@@ -1,0 +1,53 @@
+# Pumba · AI Voice Receptionist
+A portfolio receptionist for Amos Mwaura. Uses the 31 public ZENIK.AI cards from commit 0cefefc1d929c5036abbc2447fab81c16a2a4bc8. No new project claims are generated.
+
+[**Live Demo**](https://mwauramos.github.io/zenik-ai/projects/pumba/) · [Case Study](https://mwauramos.github.io/zenik-ai/projects/pumba/case-study.html) · [Test the microphone](https://mwauramos.github.io/zenik-ai/projects/pumba/#lab) · [Results and limitations](RELEASE.md)
+
+On 40 new scripted text conversations, 34 reached the expected final route, up from 22 with Phase 6. The same developer wrote the tests and rules. Six misses are documented. No human speech or telephone accuracy has been measured. The code includes provider adapters and a temporary scheduling demonstration.
+
+[Microphone trial and deployment guide](TRIAL.md) · [Start the voice test](public/index.html#lab)
+
+## Run
+
+From the zenik-ai repository root, enter `_source/pumba`. Use Python 3.12 and Node 24. Only the two generated pages in public/ and a screenshot belong in projects/pumba/. The check.yml.example file is a template for standalone use.
+
+Run `python verify.py` to rebuild the demo, run tests and check all 128 text outcomes. Open public/case-study.html to inspect each new case and launch the demo.
+Open Pumba-Receptionist.html for the catalogue and temporary calendar. For the local model option, extract everything, open PowerShell in the package folder, and run **py launch.py** (Python 3.9+). The browser opens a loopback address. Ctrl+C stops the server. Only the Python standard library is required.
+
+Try this sequence
+1. Type RAG, then the second one, then Where is the demo?
+2. Type invoice OCR, then Can I see the code?
+3. Type Compare them. Select a title and type Contact Amos.
+4. Review the mail draft if you choose to open it. Start over clears the chat, topic memory and voice lab. It cannot retract a draft already opened in another app.
+
+The handoff prepares a message with a project title and fixed greeting only. No transcript is attached. Nothing is sent automatically. Booking requests stay in a demonstration calendar. No phone provider is connected. The chat stays in page memory. Three distinct project IDs supply recent context. Comparisons display the two saved descriptions side by side in reading order. Other questions can miss or misroute. Catalogue links may change.
+
+## Voice conversation
+Start with **Start voice conversation** in a speech-enabled browser. The app asks before automatically sending recognized words. Speak when Listening appears. Try “RAG”, then “second”, then “tell me more”. Use **Interrupt and speak** to stop playback and listen immediately. Say “goodbye” while listening or press End conversation. The conversation is turn-based, with manual interruption. It stops at ten inputs, three minutes, hidden tabs, navigation, recognition errors or a handoff. For manual transcript review use Dictate one message instead. Browser support varies. Use text if speech is unavailable.
+
+Voice session timing measures the mean interval from final transcript receipt to browser speech-start events. It excludes recognition time, does not measure phone-network delays and is unavailable if the engine omits the start event. The appointment button and contact draft stay under user control. The generated telephone adapter is separate. See TELEPHONE.md.
+
+## Local appointments
+1. Ask for Invoice OCR and then Book a meeting. Click Open local calendar. Alternatively, go straight to Appointments.
+2. Choose a topic, date and time. Review the displayed request and select Request appointment. This holds the slot immediately.
+3. Open Admin. Confirm or decline the request. Save .ics is available for upcoming confirmed appointments. The downloaded file is a local demo event. No invite or email is sent.
+4. Cancel to release the slot. If you imported a calendar file, remove that copy separately. Rescheduling requires cancellation and a new request. Refresh to pick up another tab’s changes.
+
+The preview uses tab memory only. The Python launcher serves the app on 127.0.0.1 and saves requests in ~/.pumba-receptionist/appointments.sqlite3 under your user profile. It stores random references, project indexes, slot times and status. Both views belong to a single local operator. There are no accounts, visitor identity checks, remote calendar sync or automated notifications. Do not expose this as a shared booking service. Start over resets conversation counters and chat while keeping appointments. Use the same catalogue order for existing records.
+
+This illustrative policy uses East Africa Time, a 14-day window starting today, Monday through Friday starts at 09, 10, 11, 14, 15 and 16, 30 minutes each and one hour of advance notice. Holidays and personal calendar conflicts are not checked. Pending requests expire at their start time on refresh. Counts show active pending requests, future confirmations, all cancellations and available starts. The conversation counters measure session messages and responses including draft offers, never email delivery.
+
+## Optional Ollama
+Use a running local Ollama service and an already installed local text model with structured output. Check the local model name with ollama list. Default example is qwen2.5:3b. To override it, run py launch.py --model MODEL_NAME with the installed tag. Select Catalogue + Ollama. Try “extract line amounts from a scan”. Only unmatched questions invoke the model. The server calls http://127.0.0.1:11434/api/chat with the current question, up to three recent project IDs, and public titles and descriptions. No audio or full conversation is passed. Use a verified local model and avoid sensitive content. No automatic download, remote API key or external provider is configured.
+
+The model proposes zero to three IDs. The server rejects malformed output and out-of-range IDs. The app ignores stale responses after reset. It uses stored descriptions and links. The model cannot invent a new URL, initiate handoff or send email. A valid ID can still be a poor match. On service failure the existing catalogue remains usable. This is constrained model-assisted routing, without free-form answer generation.
+
+## Speech and evaluation
+Use Check microphone to verify the input level locally. Dictation and conversation default to English (US), with Kenyan and UK English available. Voice Lab keeps its fixed en-KE setting for comparable trials. If the service fails, focus the message box and use keyboard voice typing. Voice capture and read-aloud may use browser-provider servers. Test my microphone offers 12 scripted prompts. The Voice Lab always uses isolated catalogue routing, even with Ollama selected. The JSON export omits transcripts and audio. Word error rate divides token edits by total reference words across recognized prompts. Failed attempts are tracked separately. Timings include speaking. No real accent or speech-quality claims.
+
+## Verification
+Run python build.py after source changes. Run node check.cjs, node dialogue.cjs, node integration.cjs, node calendar.cjs, node voice.cjs, node phone.cjs and python -m unittest. Tests use Node 18+ and Python. The server tests run with a stub provider on a loopback port. The optional command py verify_model.py MODEL_NAME checks three scripted requests against a real service and prints JSON. It probes the model directly, not end-to-end accuracy.
+
+Local review passed six Node scripts and 21 Python tests, including 31 exact titles, 12 scripted prompts, contextual links, comparisons, draft preparation, response validation, model failure and stale response handling. The local Qt WebEngine review at 320, 390 and 1280 pixels in both themes used simulated recognition and included dialogue, permission errors and reset. The model provider was simulated. Real Ollama inference, voice hardware, actual mail client opening, external link availability, and live phone transfers remain unverified. Only the static demo is intended for public hosting.
+
+The SQLite race test admitted one of eight simultaneous requests. Local browser integration verified project context, a pending request, confirmation, calendar text generation and cancellation against a temporary database. The calendar export check mapped 09:00 Nairobi to 06:00 UTC. Calendar client import is untested.

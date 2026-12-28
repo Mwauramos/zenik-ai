@@ -1,0 +1,123 @@
+first,second,dim
+Turkana,Marsabit,1
+Turkana,West Pokot,1
+Turkana,Samburu,1
+Turkana,Baringo,1
+Marsabit,Wajir,1
+Marsabit,Samburu,1
+Marsabit,Isiolo,1
+Mandera,Wajir,1
+Wajir,Isiolo,1
+Wajir,Garissa,1
+West Pokot,Baringo,1
+West Pokot,Elgeyo Marakwet,1
+West Pokot,Trans Nzoia,1
+Samburu,Isiolo,1
+Samburu,Baringo,1
+Samburu,Laikipia,1
+Isiolo,Garissa,1
+Isiolo,Laikipia,1
+Isiolo,Meru,1
+Isiolo,Tana River,1
+Isiolo,Kitui,1
+Baringo,Elgeyo Marakwet,1
+Baringo,Uasin Gishu,1
+Baringo,Laikipia,1
+Baringo,Nakuru,1
+Baringo,Kericho,1
+Elgeyo Marakwet,Trans Nzoia,1
+Elgeyo Marakwet,Uasin Gishu,1
+Trans Nzoia,Bungoma,1
+Trans Nzoia,Uasin Gishu,1
+Trans Nzoia,Kakamega,1
+Bungoma,Kakamega,1
+Bungoma,Busia,1
+Garissa,Tana River,1
+Garissa,Lamu,1
+Uasin Gishu,Kakamega,1
+Uasin Gishu,Nandi,1
+Uasin Gishu,Kericho,1
+Kakamega,Busia,1
+Kakamega,Nandi,1
+Kakamega,Siaya,1
+Kakamega,Vihiga,1
+Laikipia,Meru,1
+Laikipia,Nakuru,1
+Laikipia,Nyandarua,1
+Laikipia,Nyeri,1
+Busia,Siaya,1
+Meru,Tharaka Nithi,1
+Meru,Nyeri,1
+Meru,Kitui,1
+Meru,Kirinyaga,0
+Meru,Embu,0
+Nandi,Vihiga,1
+Nandi,Kericho,1
+Nandi,Kisumu,1
+Siaya,Vihiga,1
+Siaya,Kisumu,1
+Siaya,Homa Bay,1
+Nakuru,Nyandarua,1
+Nakuru,Kericho,1
+Nakuru,Bomet,1
+Nakuru,Narok,1
+Nakuru,Kiambu,1
+Nakuru,Kajiado,1
+Vihiga,Kisumu,1
+Nyandarua,Nyeri,1
+Nyandarua,Muranga,1
+Nyandarua,Kiambu,1
+Tharaka Nithi,Nyeri,0
+Tharaka Nithi,Kitui,1
+Tharaka Nithi,Kirinyaga,0
+Tharaka Nithi,Embu,1
+Kericho,Kisumu,1
+Kericho,Homa Bay,1
+Kericho,Bomet,1
+Kericho,Nyamira,1
+Kisumu,Homa Bay,1
+Nyeri,Kirinyaga,1
+Nyeri,Embu,0
+Nyeri,Muranga,1
+Tana River,Kitui,1
+Tana River,Lamu,1
+Tana River,Kilifi,1
+Tana River,Taita Taveta,1
+Kitui,Embu,1
+Kitui,Machakos,1
+Kitui,Makueni,1
+Kitui,Taita Taveta,1
+Kirinyaga,Embu,1
+Kirinyaga,Muranga,1
+Kirinyaga,Machakos,0
+Embu,Muranga,0
+Embu,Machakos,1
+Homa Bay,Nyamira,1
+Homa Bay,Kisii,1
+Homa Bay,Migori,1
+Bomet,Nyamira,1
+Bomet,Narok,1
+Bomet,Kisii,0
+Nyamira,Narok,0
+Nyamira,Kisii,1
+Narok,Kisii,1
+Narok,Migori,1
+Narok,Kajiado,1
+Kisii,Migori,1
+Muranga,Kiambu,1
+Muranga,Machakos,1
+Kiambu,Machakos,1
+Kiambu,Kajiado,1
+Kiambu,Nairobi,1
+Machakos,Kajiado,1
+Machakos,Nairobi,1
+Machakos,Makueni,1
+Kajiado,Nairobi,1
+Kajiado,Makueni,1
+Kajiado,Taita Taveta,1
+Makueni,Taita Taveta,1
+Kilifi,Taita Taveta,1
+Kilifi,Kwale,1
+Kilifi,Mombasa,1
+Taita Taveta,Kwale,1
+Kwale,Mombasa,1

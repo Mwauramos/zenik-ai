@@ -1,0 +1,36 @@
+name: County spatial study
+on:
+  push:
+    branches: [study/kenya-weekends]
+    paths: ['_source/weekend-study/**', '.github/workflows/weekend-study.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: _source/weekend-study
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y r-base-core r-cran-shiny r-cran-knitr r-cran-rmarkdown
+          Rscript analysis.R
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - run: |
+          if test -f tests.R; then Rscript tests.R; fi
+          if test -f report.qmd; then quarto render report.qmd; fi
+          Rscript -e 'sessionInfo()' > session.txt
+          quarto --version >> session.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spatial-results
+          path: |
+            _source/weekend-study/global.csv
+            _source/weekend-study/local.csv
+            _source/weekend-study/session.txt
+            _source/weekend-study/report.html

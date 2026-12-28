@@ -1,0 +1,401 @@
+{
+  "passed": 34,
+  "total": 40,
+  "summary": {
+    "project": [
+      13,
+      16
+    ],
+    "unsupported": [
+      10,
+      12
+    ],
+    "followup": [
+      4,
+      4
+    ],
+    "action": [
+      6,
+      6
+    ],
+    "clarification": [
+      1,
+      2
+    ]
+  },
+  "measurement": {
+    "unit": "milliseconds per scripted dialogue, stub DOM, no audio or network",
+    "node": "v24.24.0",
+    "samples": 2000,
+    "p50": 0.0175,
+    "p95": 0.0453
+  },
+  "results": [
+    {
+      "group": "project",
+      "messages": [
+        "Which project checks if patients return to hospital?"
+      ],
+      "actual": 16,
+      "expected": 16,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Tell me about late flights from JFK"
+      ],
+      "actual": 14,
+      "expected": 14,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Can I see the receipt scanner?"
+      ],
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Where is the work on extracting clinical entities?"
+      ],
+      "actual": 20,
+      "expected": 20,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Is there a tool for detecting shifts in model performance?"
+      ],
+      "actual": "clarify",
+      "expected": 19,
+      "pass": false
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Do you have a report on customer attrition?"
+      ],
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Show me the study protocol assistant"
+      ],
+      "actual": 6,
+      "expected": 6,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Where is the geographical disease burden map?"
+      ],
+      "actual": 30,
+      "expected": 30,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Which dashboard compares African health systems?"
+      ],
+      "actual": "clarify",
+      "expected": 24,
+      "pass": false
+    },
+    {
+      "group": "project",
+      "messages": [
+        "What about predicting credit defaults?"
+      ],
+      "actual": 13,
+      "expected": 13,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Do you have a project on X-rays of the chest?"
+      ],
+      "actual": 17,
+      "expected": 17,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Where is the work about hospital readmissions?"
+      ],
+      "actual": 16,
+      "expected": 16,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Open the county-level health analytics for Kenya"
+      ],
+      "actual": 23,
+      "expected": 23,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Do you have a demo about monitoring disease outbreaks?"
+      ],
+      "actual": "clarify",
+      "expected": 5,
+      "pass": false
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Can I see document search with citations?"
+      ],
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Take me to the online retail sales analysis"
+      ],
+      "actual": 7,
+      "expected": 7,
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Buy me a ticket for a flight to NYC"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "I need a model train set"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Does this shop have any sales today?"
+      ],
+      "actual": 7,
+      "expected": "miss",
+      "pass": false
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "What is the cost of diesel in Nairobi?"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Where can I purchase a new phone?"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Can you track my hospital appointment?"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "What are the opening hours of the bank?"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "What is the weather in Kenya?"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "I need help with my hospital bill"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Can I apply for a credit card?"
+      ],
+      "actual": 13,
+      "expected": "miss",
+      "pass": false
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Give me the latest malaria case numbers"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Find my lost invoice"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "RAG",
+        "option two",
+        "give me the code"
+      ],
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "retail sales",
+        "invoice OCR",
+        "previous project"
+      ],
+      "actual": 7,
+      "expected": 7,
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "clinical NER",
+        "show me its case study"
+      ],
+      "actual": 20,
+      "expected": 20,
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "Olist",
+        "the first one"
+      ],
+      "actual": 8,
+      "expected": 8,
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "Do not set up a call"
+      ],
+      "actual": "refuse",
+      "expected": "refuse",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "I would rather not book a meeting"
+      ],
+      "actual": "refuse",
+      "expected": "refuse",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "Please schedule a meeting with Amos"
+      ],
+      "actual": "calendar",
+      "expected": "calendar",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "I want to email Amos about clinical NER"
+      ],
+      "actual": "draft",
+      "expected": "draft",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "Can I see your consulting fees?"
+      ],
+      "actual": "rates",
+      "expected": "rates",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "Please don't email me anything"
+      ],
+      "actual": "refuse",
+      "expected": "refuse",
+      "pass": true
+    },
+    {
+      "group": "clarification",
+      "messages": [
+        "Which RAG projects are available in your portfolio?"
+      ],
+      "actual": "miss",
+      "expected": "clarify",
+      "pass": false
+    },
+    {
+      "group": "clarification",
+      "messages": [
+        "What are your Olist projects?"
+      ],
+      "actual": "clarify",
+      "expected": "clarify",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+ "project":[
+ ["I’m looking for credit risk prediction",13],
+ ["Show me customer retention modelling",12],
+ ["Which one looks at regional malaria incidence?",27],
+ ["I’m interested in the Kenya county analytics demo",23],
+ ["Where did you use optical character recognition?",1],
+ ["Is there an interactive shop sales report?",7],
+ ["I’m looking for document retrieval across archives",0],
+ ["Can you explain healthcare surveillance in Kenya?",4],
+ ["How do you track model drift?",19],
+ ["I want to investigate delays at New York airports",14],
+ ["What have you built for medical named entity recognition?",20],
+ ["Tell me about your data engineering work with Olist",10],
+ ["Show the finance business dashboard",9],
+ ["I need that outbreak prediction tool",5],
+ ["Can I browse the AI evaluation platform?",2],
+ ["Find the Africa health systems comparison",24]
+ ],
+ "followup":[
+ ["RAG","the Kenyan one",4],
+ ["Olist","second please",10],
+ ["invoice OCR","where is its case study?",1],
+ ["retail sales","Kenya health surveillance","go back",7],
+ ["credit default","what does it do?",13],
+ ["AI study design agent","give me the GitHub link please",6]
+ ],
+ "clarification":[["health","clarify"],["pipeline","clarify"],["Which RAG demo can I use?","clarify"],["Can I see the Olist work?","clarify"]],
+ "unsupported":[["Can you show me my account details?","miss"],["Is the Nairobi airport open?","miss"],["Please order new stock for my retail store","miss"],["Where can I buy a laptop in Kenya?","miss"],["Can you print my invoice?","miss"],["What is the price of petrol?","miss"],["Show me model airplanes","miss"],["I need the internet settings for my phone","miss"]],
+ "action":[["How do I contact the owner?","draft"],["Please don't arrange an appointment","refuse"],["I need to schedule a consultation","calendar"],["How much do you charge per hour?","rates"],["Please never call me","refuse"],["Can I email Amos about retail sales?","draft"]]
+}

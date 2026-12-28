@@ -1,0 +1,402 @@
+{
+  "passed": 40,
+  "total": 40,
+  "summary": {
+    "project": [
+      16,
+      16
+    ],
+    "followup": [
+      6,
+      6
+    ],
+    "clarification": [
+      4,
+      4
+    ],
+    "unsupported": [
+      8,
+      8
+    ],
+    "action": [
+      6,
+      6
+    ]
+  },
+  "measurement": {
+    "unit": "milliseconds per scripted dialogue, stub DOM, no audio or network",
+    "node": "v24.24.0",
+    "samples": 2000,
+    "p50": 0.0181,
+    "p95": 0.041
+  },
+  "results": [
+    {
+      "group": "project",
+      "messages": [
+        "I’m looking for credit risk prediction"
+      ],
+      "actual": 13,
+      "expected": 13,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Show me customer retention modelling"
+      ],
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Which one looks at regional malaria incidence?"
+      ],
+      "actual": 27,
+      "expected": 27,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "I’m interested in the Kenya county analytics demo"
+      ],
+      "actual": 23,
+      "expected": 23,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Where did you use optical character recognition?"
+      ],
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Is there an interactive shop sales report?"
+      ],
+      "actual": 7,
+      "expected": 7,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "I’m looking for document retrieval across archives"
+      ],
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Can you explain healthcare surveillance in Kenya?"
+      ],
+      "actual": 4,
+      "expected": 4,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "How do you track model drift?"
+      ],
+      "actual": 19,
+      "expected": 19,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "I want to investigate delays at New York airports"
+      ],
+      "actual": 14,
+      "expected": 14,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "What have you built for medical named entity recognition?"
+      ],
+      "actual": 20,
+      "expected": 20,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Tell me about your data engineering work with Olist"
+      ],
+      "actual": 10,
+      "expected": 10,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Show the finance business dashboard"
+      ],
+      "actual": 9,
+      "expected": 9,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "I need that outbreak prediction tool"
+      ],
+      "actual": 5,
+      "expected": 5,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Can I browse the AI evaluation platform?"
+      ],
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Find the Africa health systems comparison"
+      ],
+      "actual": 24,
+      "expected": 24,
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "RAG",
+        "the Kenyan one"
+      ],
+      "actual": 4,
+      "expected": 4,
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "Olist",
+        "second please"
+      ],
+      "actual": 10,
+      "expected": 10,
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "invoice OCR",
+        "where is its case study?"
+      ],
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "retail sales",
+        "Kenya health surveillance",
+        "go back"
+      ],
+      "actual": 7,
+      "expected": 7,
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "credit default",
+        "what does it do?"
+      ],
+      "actual": 13,
+      "expected": 13,
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "AI study design agent",
+        "give me the GitHub link please"
+      ],
+      "actual": 6,
+      "expected": 6,
+      "pass": true
+    },
+    {
+      "group": "clarification",
+      "messages": [
+        "health"
+      ],
+      "actual": "clarify",
+      "expected": "clarify",
+      "pass": true
+    },
+    {
+      "group": "clarification",
+      "messages": [
+        "pipeline"
+      ],
+      "actual": "clarify",
+      "expected": "clarify",
+      "pass": true
+    },
+    {
+      "group": "clarification",
+      "messages": [
+        "Which RAG demo can I use?"
+      ],
+      "actual": "clarify",
+      "expected": "clarify",
+      "pass": true
+    },
+    {
+      "group": "clarification",
+      "messages": [
+        "Can I see the Olist work?"
+      ],
+      "actual": "clarify",
+      "expected": "clarify",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Can you show me my account details?"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Is the Nairobi airport open?"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Please order new stock for my retail store"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Where can I buy a laptop in Kenya?"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Can you print my invoice?"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "What is the price of petrol?"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Show me model airplanes"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "I need the internet settings for my phone"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "How do I contact the owner?"
+      ],
+      "actual": "draft",
+      "expected": "draft",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "Please don't arrange an appointment"
+      ],
+      "actual": "refuse",
+      "expected": "refuse",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "I need to schedule a consultation"
+      ],
+      "actual": "calendar",
+      "expected": "calendar",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "How much do you charge per hour?"
+      ],
+      "actual": "rates",
+      "expected": "rates",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "Please never call me"
+      ],
+      "actual": "refuse",
+      "expected": "refuse",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "Can I email Amos about retail sales?"
+      ],
+      "actual": "draft",
+      "expected": "draft",
+      "pass": true
+    }
+  ]
+}

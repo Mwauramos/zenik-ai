@@ -1,0 +1,476 @@
+{
+  "passed": 41,
+  "total": 48,
+  "summary": {
+    "project": [
+      18,
+      20
+    ],
+    "followup": [
+      8,
+      8
+    ],
+    "clarification": [
+      4,
+      4
+    ],
+    "unsupported": [
+      4,
+      8
+    ],
+    "action": [
+      7,
+      8
+    ]
+  },
+  "measurement": {
+    "unit": "milliseconds per scripted dialogue, stub DOM, no audio or network",
+    "node": "v24.24.0",
+    "samples": 2400,
+    "p50": 0.013,
+    "p95": 0.0334
+  },
+  "results": [
+    {
+      "group": "project",
+      "messages": [
+        "Find the Kenyan health surveillance tool"
+      ],
+      "actual": 4,
+      "expected": 4,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Where do I find the invoice OCR example?"
+      ],
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "I want to explore retail performance"
+      ],
+      "actual": 7,
+      "expected": 7,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Open the Olist engineering pipeline"
+      ],
+      "actual": 10,
+      "expected": 10,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Show customer analytics for Olist"
+      ],
+      "actual": 8,
+      "expected": 8,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Tell me about forecasting outbreaks"
+      ],
+      "actual": 5,
+      "expected": 5,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "I need the hospital readmissions example"
+      ],
+      "actual": 16,
+      "expected": 16,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "I want to see the county health platform"
+      ],
+      "actual": 23,
+      "expected": 23,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Where is the credit default model?"
+      ],
+      "actual": 13,
+      "expected": 13,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Which model predicts customers leaving?"
+      ],
+      "actual": 19,
+      "expected": 12,
+      "pass": false
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Can you show me the flight delay work?"
+      ],
+      "actual": 14,
+      "expected": 14,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Show me the Kenya data lake"
+      ],
+      "actual": 3,
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "I want the performance monitoring project for model drift"
+      ],
+      "actual": 19,
+      "expected": 19,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Do you have a tool for designing a research study?"
+      ],
+      "actual": 6,
+      "expected": 6,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Show me the observability tool"
+      ],
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Find disease burden maps"
+      ],
+      "actual": 30,
+      "expected": 30,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Tell me about the enterprise document search"
+      ],
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Where is the analysis of hypertension?"
+      ],
+      "actual": 26,
+      "expected": 26,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "I need the AI clinical workflow"
+      ],
+      "actual": 21,
+      "expected": 21,
+      "pass": true
+    },
+    {
+      "group": "project",
+      "messages": [
+        "Is there a tool that reads photographed bills?"
+      ],
+      "actual": "miss",
+      "expected": 1,
+      "pass": false
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "RAG",
+        "the second one"
+      ],
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "RAG",
+        "option one"
+      ],
+      "actual": 4,
+      "expected": 4,
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "invoice OCR",
+        "can I see its source code?"
+      ],
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "retail sales",
+        "what were the results?"
+      ],
+      "actual": 7,
+      "expected": 7,
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "customer churn",
+        "where is its live app?"
+      ],
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "Kenya health surveillance",
+        "invoice OCR",
+        "previous project"
+      ],
+      "actual": 4,
+      "expected": 4,
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "Olist",
+        "the pipeline one"
+      ],
+      "actual": 10,
+      "expected": 10,
+      "pass": true
+    },
+    {
+      "group": "followup",
+      "messages": [
+        "AI evaluation",
+        "tell me more"
+      ],
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "group": "clarification",
+      "messages": [
+        "RAG"
+      ],
+      "actual": "clarify",
+      "expected": "clarify",
+      "pass": true
+    },
+    {
+      "group": "clarification",
+      "messages": [
+        "Olist"
+      ],
+      "actual": "clarify",
+      "expected": "clarify",
+      "pass": true
+    },
+    {
+      "group": "clarification",
+      "messages": [
+        "Kenya health"
+      ],
+      "actual": "clarify",
+      "expected": "clarify",
+      "pass": true
+    },
+    {
+      "group": "clarification",
+      "messages": [
+        "Show me a dashboard"
+      ],
+      "actual": "clarify",
+      "expected": "clarify",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "How is traffic in Nairobi?"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "What is the weather today?"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Can you reset my password?"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Find a restaurant near me"
+      ],
+      "actual": "miss",
+      "expected": "miss",
+      "pass": true
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "How much is my credit card balance?"
+      ],
+      "actual": "rates",
+      "expected": "miss",
+      "pass": false
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Find a retail job for my sister"
+      ],
+      "actual": 7,
+      "expected": "miss",
+      "pass": false
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Can you write my performance review?"
+      ],
+      "actual": 7,
+      "expected": "miss",
+      "pass": false
+    },
+    {
+      "group": "unsupported",
+      "messages": [
+        "Give me the sales tax in Canada"
+      ],
+      "actual": 7,
+      "expected": "miss",
+      "pass": false
+    },
+    {
+      "group": "action",
+      "messages": [
+        "Contact Amos"
+      ],
+      "actual": "draft",
+      "expected": "draft",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "What is your consulting fee?"
+      ],
+      "actual": "rates",
+      "expected": "rates",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "Do not email Amos"
+      ],
+      "actual": "refuse",
+      "expected": "refuse",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "Please book a meeting"
+      ],
+      "actual": "calendar",
+      "expected": "calendar",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "Show your availability"
+      ],
+      "actual": "calendar",
+      "expected": "calendar",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "Can you tell me the price?"
+      ],
+      "actual": "rates",
+      "expected": "rates",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "Can I talk to a person?"
+      ],
+      "actual": "draft",
+      "expected": "draft",
+      "pass": true
+    },
+    {
+      "group": "action",
+      "messages": [
+        "Please do not schedule a meeting"
+      ],
+      "actual": "calendar",
+      "expected": "refuse",
+      "pass": false
+    }
+  ]
+}

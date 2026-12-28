@@ -1,0 +1,7 @@
+{
+  "operation": "empty local calendar list over loopback, serial, new connection per request",
+  "warmups": 5,
+  "samples": 200,
+  "median_ms": 0.801,
+  "p95_ms": 0.983
+}

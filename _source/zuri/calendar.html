@@ -1,0 +1,21 @@
+<nav class="row" id="tabs" aria-label="Workspace">
+<button aria-pressed="true" data-view="chat">Reception</button>
+<button aria-pressed="false" data-view="book">Appointments</button>
+<button aria-pressed="false" data-view="manage">Admin</button>
+</nav>
+<section id="agenda" hidden>
+<div class="row"><h2 id="caption">Appointments</h2><button class="push" id="reload">Refresh</button></div>
+<p id="mode"></p>
+<div id="planner">
+<label class="label" for="subject">Meeting topic</label>
+<select id="subject"><option value="-1">General enquiry</option></select>
+<p><b>Choose a 30-minute slot</b><br><small>Nairobi time (UTC+3) · Example weekday hours · Next 14 days</small></p>
+<div id="dayList" class="row"></div>
+<div id="timeList" class="row"></div>
+<div id="summary" class="row"><span id="review">Select a time to review your request.</span><button class="push" id="request" disabled>Request appointment</button></div>
+</div>
+<div id="dashboard" hidden><div id="cards"></div><p id="counts"></p><label>Show <select id="filter"><option value="">All records</option><option>pending</option><option>confirmed</option><option>cancelled</option><option>declined</option><option>expired</option></select></label></div>
+<p id="notice" role="status"></p>
+<h2 id="listLabel">Local requests</h2>
+<div id="records"></div>
+</section>

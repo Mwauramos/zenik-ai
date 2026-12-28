@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.sqlite*
+.env*
+*.wav
+*.mp3
+*.ics
+zuri-session*.json
+Zuri-Static-Phase8.zip

@@ -1,0 +1,36 @@
+{
+ "project":[
+ ["Find the Kenyan health surveillance tool",4],
+ ["Where do I find the invoice OCR example?",1],
+ ["I want to explore retail performance",7],
+ ["Open the Olist engineering pipeline",10],
+ ["Show customer analytics for Olist",8],
+ ["Tell me about forecasting outbreaks",5],
+ ["I need the hospital readmissions example",16],
+ ["I want to see the county health platform",23],
+ ["Where is the credit default model?",13],
+ ["Which model predicts customers leaving?",12],
+ ["Can you show me the flight delay work?",14],
+ ["Show me the Kenya data lake",3],
+ ["I want the performance monitoring project for model drift",19],
+ ["Do you have a tool for designing a research study?",6],
+ ["Show me the observability tool",2],
+ ["Find disease burden maps",30],
+ ["Tell me about the enterprise document search",0],
+ ["Where is the analysis of hypertension?",26],
+ ["I need the AI clinical workflow",21],
+ ["Is there a tool that reads photographed bills?",1]
+ ],
+ "followup":[
+ ["RAG","the second one",0],["RAG","option one",4],
+ ["invoice OCR","can I see its source code?",1],
+ ["retail sales","what were the results?",7],
+ ["customer churn","where is its live app?",12],
+ ["Kenya health surveillance","invoice OCR","previous project",4],
+ ["Olist","the pipeline one",10],
+ ["AI evaluation","tell me more",2]
+ ],
+ "clarification":[["RAG","clarify"],["Olist","clarify"],["Kenya health","clarify"],["Show me a dashboard","clarify"]],
+ "unsupported":[["How is traffic in Nairobi?","miss"],["What is the weather today?","miss"],["Can you reset my password?","miss"],["Find a restaurant near me","miss"],["How much is my credit card balance?","miss"],["Find a retail job for my sister","miss"],["Can you write my performance review?","miss"],["Give me the sales tax in Canada","miss"]],
+ "action":[["Contact Amos","draft"],["What is your consulting fee?","rates"],["Do not email Amos","refuse"],["Please book a meeting","calendar"],["Show your availability","calendar"],["Can you tell me the price?","rates"],["Can I talk to a person?","draft"],["Please do not schedule a meeting","refuse"]]
+}

@@ -1,0 +1,20 @@
+[hidden]{display:none!important}
+#tabs{margin:18px 0;gap:6px}
+#tabs button{flex:1;min-width:0;padding:11px 3px}
+#tabs button[aria-pressed=true],#agenda button[aria-pressed=true],#request:enabled{background:var(--ink);color:var(--panel)}
+#agenda{background:var(--panel);border:1px solid var(--edge);padding:clamp(14px,3vw,32px);border-radius:22px}
+#agenda select{max-width:100%}#subject{width:100%;display:block;margin-top:6px;font-size:16px}
+#agenda .row{gap:8px}
+#agenda button{min-height:42px}
+#agenda button:disabled{opacity:.6;cursor:default}
+#mode,#counts{font-size:14px;color:var(--soft)}
+#summary,.metric{border-radius:14px;padding:16px;background:var(--pale)}
+#summary{margin:18px 0}#review{flex:1 1 260px}
+#timeList{padding-top:18px}
+#notice{color:var(--green);font-weight:600}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.metric b{font-size:26px;display:block}
+.record{padding:16px 0;border-bottom:1px solid var(--edge)}
+.record div:first-child{flex:1 1 280px}
+.record small{display:block;overflow-wrap:anywhere}
+@media(max-width:600px){#cards{grid-template-columns:repeat(2,1fr)}#tabs button{font-size:12px}#tabs button:nth-child(2){flex:1.45}#agenda button{font-size:13px;padding:9px}}

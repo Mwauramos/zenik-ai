@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kenya | Health facility atlas · ZENIK.AI</title>
+<script src="../../display.js"></script>
+<style>
+:root{color-scheme:light;--paper:#f7f5ec;--ink:#102f32;--line:#becac1;--sub:#455e5d;--pop:#ae3922;--map:#e9eee7;--card:#fffdf7;--sea:#c9e0e4;--soft:#dfeae1}
+[data-theme=dark]{color-scheme:dark;--paper:#101e24;--ink:#f1f1de;--line:#41575e;--sub:#bacaca;--pop:#ff9c7d;--map:#1a2f37;--card:#18292f;--sea:#284b58;--soft:#284347}
+*{box-sizing:border-box}body{margin:auto;max-width:1410px;background:var(--paper);color:var(--ink);font:15px/1.5 Arial,sans-serif;padding:0 clamp(14px,4vw,68px) 40px}header,nav,.line,.layers,.legend,.barname{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.line,.barname{justify-content:space-between}header{padding:17px 0;border-bottom:1px solid var(--line)}a{color:inherit;text-underline-offset:4px}nav a,header a{text-decoration:none}nav{gap:22px;font-size:14px}a:hover,button:hover{color:var(--pop)}button,select{cursor:pointer;color:inherit;background:var(--card);border:1px solid var(--line);padding:9px 12px;border-radius:6px;font:inherit}button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}:focus-visible{outline:3px solid #e46e3c;outline-offset:3px}.brand{font-size:18px;font-weight:bold;letter-spacing:-.5px}.mark{display:inline-block;background:var(--pop);height:16px;width:16px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.kicker,th,.tag{font:bold 12px/1.5 monospace;text-transform:uppercase;letter-spacing:1.3px;color:var(--pop)}h1,h2,h3,.big{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1.1;margin:5px 0}h1{font-size:clamp(36px,4vw,63px)}h2{font-size:34px}h3{font-size:25px}p{margin:7px 0;color:var(--sub)}.intro{padding:27px 0 20px}.tag{color:var(--sub);letter-spacing:.7px}.workspace{display:grid;grid-template-columns:1.9fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.plot{position:relative;background:var(--map);background-image:radial-gradient(var(--line) .7px,transparent .8px);background-size:16px 16px;min-width:0}.layers{padding:16px;font-size:14px;gap:5px}.layers button{margin-right:4px}#map{display:block;width:100%;height:clamp(400px,38vw,545px);touch-action:pan-y}path{cursor:pointer;stroke:#fbfbec;stroke-width:1.1;vector-effect:non-scaling-stroke}path:hover,path:focus{stroke:#fa5f2d;stroke-width:3}svg text{font:bold 13px Arial;pointer-events:none;fill:#162e34;paint-order:stroke;stroke:#fffdf7;stroke-width:3.6px;stroke-linejoin:round}.legend{background:var(--card);border-radius:7px;font-size:12px;margin:9px 14px 14px;padding:10px 14px;justify-content:space-between;gap:6px}.legend span{white-space:nowrap}.chip{display:inline-block;width:15px;height:12px;vertical-align:-1px;margin-right:5px;border:1px solid #6784}.detail{padding:clamp(16px,2.2vw,36px);border-left:1px solid var(--line);min-width:0}.detail select{display:block;width:100%;margin:6px 0 16px;background:var(--paper);font:26px Georgia}.big{display:block;font-size:64px;margin-top:14px}.measure{padding:16px 0;border-block:1px solid var(--line);margin:16px 0}.rail{background:var(--soft);height:9px;border-radius:4px;margin:4px 0 12px}.rail div{height:100%;border-radius:4px;background:#19867b}.rail .here{background:#ed7149}.barname{font-size:14px}#comparison{font-size:16px;width:100%;margin:5px 0}.note,small{font-size:13px;color:var(--sub)}.foot{padding:10px 0 20px}.tablewrap{overflow:auto;max-height:430px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:right}th,td{padding:10px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:var(--paper);color:var(--sub)}th:first-child,td:first-child{text-align:left}td button{padding:3px 0;border:0;text-decoration:underline;background:transparent}
+section{padding:26px 0;border-top:1px solid var(--line)}.columns{display:grid;grid-template-columns:1fr 1fr;gap:35px}section p{max-width:76ch}#tip{position:absolute;background:var(--ink);color:var(--paper);padding:6px 12px;font-size:14px;border-radius:6px;pointer-events:none;z-index:2}
+@media(max-width:840px){.workspace,.columns{grid-template-columns:1fr}.detail{border:0;border-top:1px solid var(--line)}nav{gap:12px}.layers{padding:10px}#map{height:auto;max-height:510px}.legend{justify-content:flex-start}.layers button{font-size:13px;padding:8px}#display-mode{padding:5px}.intro{padding:18px 0}.big{font-size:48px}.columns{gap:12px}th,td{padding:8px 5px}.tag{font-size:11px}header{padding:10px 0}nav a{margin-right:8px}}
+nav{gap:0}nav a{margin-right:17px}.legend>*{margin:2px 4px}.layers button{margin-bottom:3px}
+@media(max-width:610px){svg text{font-size:17px}.layers{gap:0}.legend{gap:3px}.legend>*{margin:3px 6px}nav a{margin:4px 10px 4px 0}}
+</style></head><body>
+<header><a class="brand" href="../../#projects"><span class="mark"></span>ZENIK.AI &nbsp; / &nbsp; Field maps</a>
+<nav><a href="#data">County data</a><a href="#study">Case study</a><a href="https://github.com/Mwauramos/zenik-ai/tree/main/_source/kenya-facilities">GitHub </a>
+<select id="display-mode" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></nav></header>
+<div class="intro"><div class="kicker">Kenya &nbsp; / &nbsp; May 2020 registry</div><h1>Health facility atlas</h1>
+<p>Explore reported hours and ownership across 12,394 entries in 47 counties. Historical data only.</p></div>
+<div class="workspace" id="explore"><div class="plot">
+<div class="layers" aria-label="Map layer"><button data-k="weekend">Open weekends</button><button data-k="allday">Open all day</button><button data-k="ministry">Ministry ownership</button></div>
+<svg id="map" viewBox="0 0 570 500" aria-label="County map of Kenya. Use the county selector for keyboard access."></svg><div id="tip" hidden></div>
+<div class="legend"><b>Share of entries</b></div></div>
+<div class="detail"><label class="kicker" for="county">Selected county</label><select id="county"></select>
+<div aria-live="polite"><div id="metric" class="tag"></div><span class="big" id="pct"></span><p id="counts"></p><div class="measure" id="bars"></div></div>
+<label class="tag" for="comparison">Compare with</label><select id="comparison"></select>
+<p id="gap" aria-live="polite"></p><p class="note" id="quality"></p>
+</div></div>
+<div class="line foot note"><span>Select a county on the map or use the menu. Boundaries simplified from <a href="https://www.geoboundaries.org/">geoBoundaries</a>.</span><a href="#study">How to read this map</a></div>
+<section id="data"><div class="line"><h2>County register</h2><nav><a download href="counties.csv">CSV</a><a download href="counties.geojson">GeoJSON</a></nav></div>
+<p>Each percentage uses all registry entries in that county. Select a name to return to the map.</p>
+<div class="tablewrap" tabindex="0"><table><thead><tr><th>County</th><th>Entries</th><th>Weekend</th><th>All day</th><th>Ministry</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="study"><div class="kicker">Case study &nbsp; / &nbsp; Amos Mwaura</div><h2>Where did facilities report weekend hours?</h2>
+<div class="columns"><div><p>In Mombasa, 155 of 308 entries reported weekend hours (50.3%). In neighbouring Kilifi, 110 of 348 did (31.6%). Across the register, the figure was 3,744 of 12,394 (30.2%).</p>
+<p>I joined registry county names to 47 boundary features, standardised spelling and reconciled every county total to the national register. I kept 46 records without codes. Their identity cannot be checked by code, so these are counts of entries.</p></div>
+<div><p>The weekend and whole-day fields are separate yes/no flags. The register gives no specific time intervals. Ministry ownership means the owner type is Ministry of Health. Other ownership types include private practices, faith-based organisations and NGOs.</p><p>These data cannot establish current opening times, quality of care, travel time or population access. This snapshot has no facility coordinates. The map uses county boundaries only.</p></div></div></section>
+<section><div class="kicker">Spatial validation</div><h2>Does the pattern hold across regions?</h2><div class="columns"><div>
+<p>I tested whether ownership type, facility category and KEPH level could predict the weekend flag in unseen counties. I grouped county centroids into five geographic blocks and held each block out once. The model never saw the other opening-hours fields.</p>
+<p id="score"></p><p>Lower Brier scores mean better probability estimates. This is a historical classification exercise. Nearby counties can still share a border across folds.</p><a href="validation.json">View validation results </a></div>
+<div><table><thead><tr><th>Block</th><th>Rows</th><th>Baseline</th><th>Logistic</th></tr></thead><tbody id="folds"></tbody></table></div></div></section>
+<section class="note"><b>Sources &amp; attribution</b><p>Kenya Ministry of Health, <a href="https://open.africa/dataset/kenya-master-health-facility-list-2020">Kenya Master Health Facility List, 2020</a> via <a href="https://github.com/MrLoU1s/afya-atlas/tree/132e2b76c9a107fd2568fcd06e7b0031087a18b0/data/raw">archived CSV</a>. Adapted county aggregates. Simplified <a href="https://www.geoboundaries.org/">geoBoundaries</a> Kenya ADM1 polygons via <a href="https://github.com/Mwauramos/geospatial-disease-burden/tree/f578dff9b9a4324b7591bd05742e9d47a4646097/data">cached GeoPackage</a>. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Map for statistical display only.</p><a href="../../#projects">← All projects</a></section>
+<script>
+const mapData=@@MAP@@,results=@@REPORT@@
+const $=s=>document.querySelector(s), features=mapData.features, rows=features.map(f=>f.properties), keys=['weekend','allday','ministry'],palette=['#d5e7cd','#98cdbc','#51aa9f','#247c82','#11455c']
+let key='weekend'
+const nameOf=r=>r.county,share=(r,k=key)=>100*r[k]/r.entries,fmt=v=>v.toFixed(1)+'%',num=v=>v.toLocaleString('en-US')
+const national={county:'Kenya',entries:0,weekend:0,allday:0,ministry:0}
+rows.forEach(r=>{for(const k of ['entries',...keys])national[k]+=r[k]})
+function svg(tag,attrs,txt=''){
+ const n=document.createElementNS('http://www.w3.org/2000/svg',tag)
+ for(const k in attrs)n.setAttribute(k,attrs[k])
+ n.textContent=txt;$('#map').append(n);return n
+}
+const xy=([x,y])=>[Math.round((x-33.91)*47+90),Math.round((5.43-y)*47+12)]
+const paths=features.map(f=>{
+ let geom=f.geometry,polys=geom.type==='Polygon'?[geom.coordinates]:geom.coordinates
+ const d=polys.map(poly=>poly.map(ring=>'M'+ring.map(xy).join('L')+'Z').join('')).join('')
+ const path=svg('path',{d,'fill-rule':'evenodd'})
+ const r=f.properties
+ path.onclick=()=>{$('#county').value=r.county;paint();if(innerWidth<=840)$('.detail').scrollIntoView({block:'start'})}
+ path.onmousemove=e=>{const tip=$('#tip'),b=$('.plot').getBoundingClientRect();tip.textContent=r.county+' · '+fmt(share(r));tip.hidden=false;tip.style.left=Math.max(3,Math.min(e.clientX-b.left+10,b.width-tip.offsetWidth-3))+'px';tip.style.top=(e.clientY-b.top-36)+'px'}
+ path.onmouseleave=()=>$('#tip').hidden=true
+ return path
+})
+for(const [name,x,y,offset] of [['Turkana',162,107,0],['Marsabit',262,127,0],['Wajir',378,182,0],['Garissa',385,290,0],['Nairobi',229,328,49],['Mombasa',360,456,65],['Kisumu',133,275,-62],['Mandera',411,106,0],['Kilifi',361,416,54],['Narok',168,326,0]]){
+ if(offset){
+ svg('line',{x1:x,y1:y,x2:x+offset,y2:y,stroke:'#344442','pointer-events':'none'})
+ svg('circle',{cx:x,cy:y,r:3,'data-place':name,fill:'#233b3b',stroke:'white','pointer-events':'none'})
+ }
+ svg('text',{x:x+offset,y:y+4,'text-anchor':'middle'},name)
+}
+svg('text',{x:43,y:60},'N')
+for(const r of rows){
+ $('#county').add(new Option(r.county,r.county));$('#comparison').add(new Option(r.county,r.county))
+ const tr=$('#rows').insertRow(),a=document.createElement('button');a.textContent=r.county
+ a.onclick=()=>{$('#county').value=r.county;paint();$('#explore').scrollIntoView()}
+ tr.insertCell().append(a);tr.insertCell().textContent=num(r.entries)
+ keys.forEach(k=>tr.insertCell().textContent=fmt(share(r,k)))
+}
+$('#comparison').add(new Option('Kenya','Kenya'),0)
+$('#county').value='Mombasa';$('#comparison').value='Kenya'
+for(const sel of ['#county','#comparison'])$(sel).onchange=paint
+function paint(){
+ const r=rows.find(x=>x.county===$('#county').value)
+ for(const o of $('#comparison').options)o.disabled=o.value===r.county
+ if($('#comparison').value===r.county)$('#comparison').value='Kenya'
+ const c=rows.find(x=>x.county===$('#comparison').value)||national
+ const cuts=key==='ministry'?[25,40,55,70]:key==='allday'?[10,15,20,30]:[15,25,35,45]
+ $('.legend').innerHTML='<b>Share</b><span><i class="chip" style="background:#ed7149"></i>Selected</span>'
+ palette.forEach((color,i)=>{const el=document.createElement('span');el.innerHTML='<i class="chip" style="background:'+color+'"></i>'+(i===0?'&lt;'+cuts[0]:i===4?'≥'+cuts[3]:cuts[i-1]+'–&lt;'+cuts[i])+'%';$('.legend').append(el)})
+ paths.forEach((p,i)=>{const v=share(rows[i]);p.setAttribute('fill',rows[i]===r?'#ed7149':palette[cuts.filter(x=>v>=x).length])})
+ $('#map').append(paths[rows.indexOf(r)])
+ $('#map').querySelectorAll('line,circle,text').forEach(t=>$('#map').append(t))
+ $('#map').querySelectorAll('circle').forEach(node=>{
+ const active=node.getAttribute('data-place')===r.county
+ node.setAttribute('r',active?7:2.5)
+ node.setAttribute('fill',active?'#ed7149':'#233b3b')
+ })
+ $('#pct').textContent=fmt(share(r));$('#counts').textContent=num(r[key])+' of '+num(r.entries)+' registry entries'
+ $('#quality').textContent='Entries without a facility code in '+r.county+' · '+r.uncoded
+ $('#bars').textContent=''
+ for(const a of [r,c]){
+ const line=document.createElement('div');line.className='barname';line.textContent=a.county
+ const b=document.createElement('b');b.textContent=fmt(share(a));line.append(b)
+ const rail=document.createElement('div');rail.className='rail'
+ const bar=document.createElement('div');bar.style.width=share(a)+'%';if(a===r)bar.className='here'
+ rail.append(bar);$('#bars').append(line,rail)
+ }
+ const delta=share(r)-share(c)
+ $('#gap').textContent=Math.abs(delta)<.05?'Equal at displayed precision.':Math.abs(delta).toFixed(1)+' percentage points '+(delta>0?'above ':'below ')+c.county+'.'
+ document.querySelectorAll('.layers button').forEach(b=>{
+ b.setAttribute('aria-pressed',b.dataset.k===key)
+ if(b.dataset.k===key)$('#metric').textContent=b.textContent
+ b.onclick=()=>{key=b.dataset.k;paint()}
+ })
+}
+paint()
+for(const f of results.folds){
+ const tr=$('#folds').insertRow()
+ for(const x of [f.block,num(f.rows),f.baseline.toFixed(3),f.model.toFixed(3)])tr.insertCell().textContent=x
+}
+$('#score').textContent='The logistic model scored '+results.model.brier.toFixed(3)+' across all held-out entries. Using the training share for every prediction scored '+results.baseline.brier.toFixed(3)+'.'
+</script></body></html>

@@ -1,0 +1,42 @@
+{
+  "folds": [
+    {
+      "block": 1,
+      "rows": 5516,
+      "baseline": 0.2122,
+      "model": 0.17838
+    },
+    {
+      "block": 2,
+      "rows": 4619,
+      "baseline": 0.2026,
+      "model": 0.14829
+    },
+    {
+      "block": 3,
+      "rows": 1073,
+      "baseline": 0.22162,
+      "model": 0.1765
+    },
+    {
+      "block": 4,
+      "rows": 545,
+      "baseline": 0.28534,
+      "model": 0.24041
+    },
+    {
+      "block": 5,
+      "rows": 641,
+      "baseline": 0.18619,
+      "model": 0.14804
+    }
+  ],
+  "baseline": {
+    "brier": 0.21131,
+    "auc": 0.4665
+  },
+  "model": {
+    "brier": 0.16816,
+    "auc": 0.768
+  }
+}

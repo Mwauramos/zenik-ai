@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekend opening in Kenya | A county study</title><script src="../../display.js"></script>
+<style>
+:root{color-scheme:light;--bg:#f5f4fa;--fg:#20203b;--fine:#595971;--line:#d4d3e6;--paper:#fff;--iris:#5b37b4;--accent:#e45c28;--wash:#e6e1fa;--dot:#8884aa}
+[data-theme=dark]{color-scheme:dark;--bg:#141423;--fg:#faf9ff;--fine:#c1bfd7;--line:#43435e;--paper:#1f2037;--iris:#c4acff;--accent:#ff895e;--wash:#353057;--dot:#aaa6c5}
+*{box-sizing:border-box}body{max-width:1360px;padding:0 5% 48px;margin:auto;background:var(--bg);color:var(--fg);font:16px/1.55 Arial,sans-serif}header,nav,.row,.key{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}header{padding:18px 0;border-bottom:1px solid var(--line)}a{color:var(--iris);text-underline-offset:4px}nav a{margin-right:20px;font-size:14px}header a{text-decoration:none}.brand{font-size:18px;letter-spacing:-.5px;color:var(--fg);font-weight:bold}.brand span{color:var(--iris)}select,.action{padding:11px 15px;border-radius:7px;color:var(--fg);border:1px solid var(--line);background:var(--paper);font:inherit;cursor:pointer}#display-mode{padding:6px 10px;font-size:14px}.action{display:inline-block;text-decoration:none;margin:4px 7px 4px 0;font-weight:bold;font-size:14px}.primary{background:var(--iris);color:var(--paper);border-color:var(--iris)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.eyebrow,label{font:bold 12px/1.6 monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--iris)}h1,h2,h3,.num{font-family:Georgia,serif;line-height:1.05;letter-spacing:-.035em;font-weight:normal;margin:10px 0}h1{font-size:clamp(37px,4.3vw,64px)}h2{font-size:32px}h3{font-size:24px}.intro{padding:32px 0 22px}.intro p{max-width:760px;font-size:18px;margin:12px 0 16px}p{color:var(--fine)}.layout{display:grid;grid-template-columns:1.85fr 1fr;gap:16px}.panel{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:clamp(15px,2vw,28px);min-width:0}.panel h3{margin-top:0}.aside{background:var(--wash);border-color:transparent}.aside select{width:100%;margin:8px 0 14px;font-size:18px}svg{display:block;width:100%;max-height:380px;overflow:visible}svg text{fill:var(--fine);font:14px Arial}circle{cursor:pointer;stroke:var(--paper);stroke-width:1.4}circle:hover{stroke:var(--fg);stroke-width:2}.key{justify-content:flex-start;font-size:13px;color:var(--fine)}.key span{margin-right:14px}.key i{display:inline-block;width:10px;height:10px;border-radius:100%;margin-right:6px}.num{font-size:clamp(38px,4.4vw,65px)}.aside p{margin:5px 0 12px}.aside hr{margin:20px 0;border:0;border-top:1px solid var(--line)}small{color:var(--fine);font-size:13px}.notes{margin-top:26px;padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:28px}.notes p{max-width:70ch}.links a{display:inline-block;margin:4px 18px 4px 0}footer{padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:820px){.layout,.notes{grid-template-columns:1fr}.intro{padding:20px 0}header nav{margin-top:9px}.notes{gap:6px}nav a{margin:6px 12px 6px 0}.intro p{font-size:16px}svg text{font-size:19px}.panel h3{font-size:21px}.key{font-size:12px}}
+</style></head><body>
+<header><a class="brand" href="../../#projects">ZENIK.AI <span> / Research notes</span></a><nav><a href="#methods">Methods</a><a href="../kenya-facilities/">County map</a><a href="https://github.com/Mwauramos/zenik-ai/tree/main/_source/weekend-study">GitHub</a><select id="display-mode" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></nav></header>
+<div class="intro"><div class="eyebrow">Spatial statistics &nbsp; / &nbsp; Kenya &nbsp; / &nbsp; May 2020</div>
+<h1>Weekend opening across Kenya</h1>
+<p>Neighbouring counties tended to report similar weekend opening rates. After accounting for 47 comparisons, no single county stood out at the 5% threshold.</p>
+<a href="https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAGwEsAjAJykYE8AKAZwAtaJWAlAB0InIgFdGBOOyEpo1Vp1qdsc3NSIEo1ALwAVLAFUAosIjjaAAgA8AWisAzapYAmABSgBzGSKtXSb04AEm44KFd2QK8QzlJWahkACX0AWQAZWTA-K3oiV1YQeigCAGsvRgkIV0QAYkcANkcAVkd6AG5iTUY6gCYARl6AZgAWIfbHElJEfobUAA8Aen6MBqsAQUZaHVxOKFE7TjgtxwBfHIxiMig+Y7tnNxAYKHm7AHdaV1JuGf6RgAYFu1UBFXHwvIheiMFucIP5uP1cNxekihiBJmR7rBaIpEABxOBERheba7Y60RwTKbvOC0LzcaYQInPaiw+H9dHU5QALzgiAI1FgqHYvQAnAtcCMAG5vSUAdgWAnaz2JfBmvQWVn+bKsGEF9Dg1FIRFQIC6RLqDShI3oHQx0zy1FcVn6Q01MBIRE4IOk7USpHIjEOPvBkJhFx4cDgpCKJXKlXE1UQb145HaeUYrmOM01YjoztqrgiAA44A1gaDQ71AfNlSwSRA7MbUDM5rWM1mg8wweJODMazqMFLjmCCDH7ZDmgtlhgRs0rASiSSoGSTp0iN06iM4EM5aKOiqGzMp-MtYOoMos5zMTy+X8geaerVmkMXw0oDq5AJv7gcmCpewAoXpwuhyPqhrNuocgANImAAcgAmus-iLP4ADCADyRhwfoCFWAAyvoRgACJ4f4-j-P0X6-nCVgIlkxFEFYEC0vSeSSOCVjEImpC0HAnBWIwcCoESpBWMoMA4iwdESIwnAAPzUTkwpyGh3BEF6cBWFAXFVPEARMbw9J0PSYm0GJ+zOuZAksXS3DsXJGBWCYJTcFYIl8GJQmoEJRxkAJJBadxZCsFYfABGEVipFAoXVtWTglDi5mhUJJJxMcGBKbRDyfFgRBvIBG7iDAEDsCMuD-oBgqcCBciRtGUG0f4RyJGOACSECoOIpBZMF8RQWAABiWi9rpPGsOorjBH1rC-mAqREDAxR7OoLVwGOtC8rog3rOk+FmDR5GCREtBEAAQt1xqiFkjDiIkA1oXp2k2ax9myZw6gEOptDSCBBBZPh3AsHAzodsccigWAIM+ANZ1Ep2VhEu5RCeRDcg6NQX4CId5Fre1nXdVkfCjlAxqMANWBwGlpBsE4fFOp932-bo-1yBhqAUFYbxRqUFCuB9YCQ9zcC89UA3s5zGNWEWE2C+j1BOjF1F47xW07XtB05P4lVATVkPDpmP2kOo5DzKQGHdV1PVyGEER0CxWO4Kb5uW4TcgsSwWVHdEITcIw7DYzr1W1Sgl5wANxEXmEzr2-x4nqW8EVaYm3N2eQzozVY8D7E5GHMBAPhZywpQCawsljSF2nVFYUqnf6ReMCXYWkC9dkOaoVj6LwAkqHRKhkz9OiCcJongrgzFEBZ4nHLX0jS7QQljkSrCZWA37Y1rukuCV7DFhVtAAbrIf1cbeDcEMWSPeN8fAzXrdseX2cQF7R3uZoLukFbWScNoAbg2fr1SCQ13DWT6dAyiQ1QD9Uo1FnYW0-m7MAXhNDFExmvdeOMg7AUhifdQ58shwVeg5XSMAQRbDEM-NeTsoD0ESPAr+7siHvUdspKq2D0ZhwGvhWS0hEBWGghQVgOlUh8H7rTIgjgrBJHCEabg48BH8GEReQMUiZHfCsINRKdB9LpH7uPOK-wrDsBNBQdYg0sBtTQusAQTl1iuAAFYlAoAQUKnYD4gycJUGAVgfDnSqEWLY-EnKNSOlALIlMIhJyztGdS-M8FCUcJDBkn8+yLEWDAN4UBJCwC9BgEk3xxD0AwKdRYvIIC0FKHYG4iwfJEHsetFuixhai1cIcUg4gCiLFqPAb4+QBbUOJNGSGAB9Wh+wYHoPMEcRgBtbAOEcImDaJB2B8CtrgCQCDSBkhqqdCAAgQA5AIJIISZA5nDxKLxYc7ADlNWHgARxWQTUg009KzVWd1YIt1Ei4Hec84mg8ybmCOgAdTOanUynBHlW0+XdOAuhIYYy-JvU89hpbAGAL84I-zf5EgALq4sWFNCgNM+IfVudYVFzxSBfShR8maFUXnjSBeROgcR2DzF0PMXArBdCuEqMKYFABSAAVIK+Y2NaC6FoLgCA9BdAph+twdgwKMW4FxQAPn+NjH+RI4Uenzuy3AwLvw5FOMyjZ0LbauFjmck5nZ9BwDNtcqA9gjmMBOT1JU3othkEcFkQVAlBUYH6I4QVgr1CYvpf0f4-xhVQGCPMYA8baC4oEGanIFqPke0YLavmxwHVOpAC6uwbqPUB3aN6zyfq5CpHCHCCRVhBXOlsg-SQgbg2hvDXgRIBdvjsHjbK7G0bY3xtYEmrFqb020Uzc85BRBUG5uqPmx1PUQCVt9VkPEKCh4LXzoATAIBJtSsLoRtGAhiSJKJUGqVgRhygrrxIJVg0LgNKNpZGnkDJOBGgFOE5lV64FLcSgOwQdVCTTea+g0zhwmGHGQWlzyoFlFwDc0JrrjlAeZfCcy9hs3uBRv5dgRZAgYEcMweA7LdDxq5Ty0dAHXm8sZSFCVTzgiIdKLgeYUoWCQ3mOoVgXHGCQ1lrgZ48wPL+V0P0TDYU-UQEqAVVM35xCoCI3AfChoGkdS-kcHZJA5ozVWhpscINdCpkY-EYA-RU2mvNa7Z5P9SYqNRXa447h37XM3sWwDcGlTzHsMOuNCb2isH8zGwLE1blkPYCqFmZUMDNElLOXAiIpO4EcF4SGtQxgjF6A0KieAugYBeCoTL2Xcv5ek6gdz1GnasA5pDShHH9SQyvpXdggrhB4ASDQyGhC26PzrUYjr6h5h0BgLF-4uAGhau5WNibU2tXSZobHdg3BdBP3ZdjKU6262bbo3oOQtQoCOCgOtZo6gjQ8t6Et2htx2DUBgOwVgAA-cV+3MvND+GKc73a3iuF0Ndze4mW6GtmqgL6APERdCFqmcOeB6AZcO6KZHcB6Cik+o6yT8XKv4ZB4mgd9BcXcvHbKon4O1sDHe3IBV5B1AI8yw0BoQxiz0DlBjjlKxRQ488pC-HE7ifJrJxDyn9PDvhEZ0MBon0Nww-MnDgDmPehnuk87dl46U0C-55G15uARIgQpGrwX6qhhat6FYQ0Rwb0K45RgLnprcC+V0KKBotnNnBBbW9Nti77XLZkCh8iXn0M+faPY11-asW4AJ9JojUASNkZkK1+IDGZrAHsUTkwZBAkgSJZn0lqeieDUFF4Hw-3XDosxdi0meLcX59wIDYGuh12kGrWAINIaw3qAC1R-PJraKnF2CSjm-3DCmHMLCHgfBWDrHQOwSwq4DbmDAP38A0B4BUH2DoJQKhsB4EIFMYlVBnTOfCK4S4nAAJyD6qSs-Up1DiRJQXTg6xOCaKXnJbau19rmGhnHY-EQb9ZA-6qAEDn535xA+oxDP6v5kwgTqxf4iBxAmgUhMg9Ryb5SEYCDwq3rjwACE+wrAxEym4CpMIMhG5mgg48nAxUZBxKWemBkmwwoo5Um8r84k1BU0zSfM9Bu4Iw5U2kCsZBnB1Q6qughiAAZNLMEEIa4DYAxrQaShvLcqwRjDQbnvxJqtjMxPJuwEAfQYMCiGwY9kAcEGCONpJnoa6OYOCgyAJKigshAEsqVMDh-hrPsjkFpKikAcAMDlYAAD7m6uA+AhCmHwqIhWC4o5CgqUqkxbDzDsCTZoEFSuDYyJEYH7wlSwD8S6Cso9RTT0p5GvK97+AqoED0DEw6HBCOALxxC4BwAgbrQkDJG4pnJUS0RREODAoADUPUxqOQiBUCjgKB-aAhYI3gyq9BM2RccRxqoRlB1BMxAOwqqRcAmhkkpU8m+ExUkKxqAgGhkRiwGxWx4xIgsIzA5AZyHBPMfMhKwQ8h-EIg+q+wZy9hjhhqxq-u3IZyrwG24qfR1B3IwqyqIqgq3I34iwVBj23IAAeoDhAKcYmMMnEB0qFHYYsrxMsmdE7sjqKOkG4bREcKQBgEcKQXFHlr0L0MWMyhzIwDALYQ4N5MQeQOwGdLsEKIkMUnBqkckUUSQmQh4fMmibsm8RoDQoaHiUdPOnSVnESPsG8dJlKGcmgFVhwNSbSbgCiC8eiaVLQAII8aVImhrjsZvDHnHpkf2goFviBOBNQLgG1LoJKbrroOwP0J0RCewFKCIZKWCcyZ0alhYArMMk-DtrKVKIoaweGf4JoG8LoImKvjIHcuIPsLxIkO6bgBgP8L0M0D+EZGtrGWaQmUmTiDIFKGmaKHKFmTyTqO0VzIApCsyh6FmNQGcsgo9qUeUdIbUWoZwDSCLFwc9m1NFqIuAawIsHcZwIHKTFALymltiIoLoAWcoGUUyJJDoAHMyr5HdC3LakuZEMQKQsDOwGcXAEanNPXkJKDPDP-NjHuXyYeSQbgNYSDiPprGAHDJmMcIjDmsDi-BGb+TeQeb5J8ImdQJCg2YaLVvVnIBzCwBQtRMCnNBhG8CxHJLwKgMPJeMBQLDyZ8aiheBgBYPAFsP9A5imUeTyUXhcfykCaKqCTkJoNoE2aigCUXspGcnsOgIoFwHAHcsMjoCQF4OwKCWloKcsjqf7v4K+qim6SqtKhqlqpvJPGEHJGctyMAHYCmpvBJLmlVgCjICyapSmsKhtnsKQimYpccJwLgKUOvJvNIJnvyVYHYAZbijCYsD2l4H2uZXJNJs6a6dQTQpChJCWrQSsSIQFfdloDoBirisFfZevIsD6VJjZjkPQKwMMpnKiiaaRmaTNMnjrkeTKkwpILylRUKqKmRTjL+VVa-FmBUFGLoIcbScqhoRoJFdQMMnafRTsKgLgHcroJgBEPYr2D1D1XIGdEkFjDkG8FsOQAARuUaJZXIHOqgjfuoPJvhZkbAZ-mYFNTNXAAAalelTrmBG1atXgOtXGVta4cpD6j1PNS3FSbdVwNQYdTNMEHcjYOmRWScSIBSEYpwEoPhdleRhMQIIJAiUiQUAHCIEvshpAJkVQFfkEiAVKLvlcOQJQMgPSmOQ+VcdUJHgrDLCJkOTTLNIsvkCDLgLQloDAhAGdCwOCEQOqZ9rgJLqzZNtWOVIiL0CIHDD0slsWHvEMNzQln8OVBzbzYmF4ItCuNaLgHKJNs0HKMlrwbgBLXTb2KSP0ErbgM0KKJKJNsWOLeqSICYNQD4GXFFCwFAKUNzFsq6FzXvMMMltWGrSbRACYEtOIOqf0HvC+OqXvNGkMMlsliIHiAzTVCuL7eVEwZKDHdzZKCIEkDLVYPTbNEMBSfLfrXKClsWPrdzSIG1MoBuEzQ0PrblirZKMHZNiMCINBFAPYtsK4EzaMA0MlrMFNqLf8MrZNq0fXaUJkV4CuEMBnclt3VnQLSiAXRAAIkRepOqaMLrdzYHf7erdBNsF7VNozuqeWclibu3XvMrX3UlFUazSMIHdGrrfnSMPnazXXQvJPt4LLQ0OVHKCiHOPLcHUfffcoNKsMJNm-VfXvdXe7evRCd7RSfnRmZ-XvcbTzTPeZHPrwW3Q0MrXlqzYvb3XXZkt8v0LvaPXg+3cbUMCIOkDcKULQFArLdA7uD7bgILSHa0WQzAN7c0G3f0IiELQlpNiQxANFF9DbV6JKJfRw8HefQLb3aHXwzbeIBQNKqMF-eVOI8MIHVI9FEuswMls0CiLvXKG3cWCA7XdI3JDQuZC7cHcLeqeVAY27ednw8cKw2KHvXvB-XgyA60SItLVsOqaKJNmXfLb3c0Bze7QtEtBeMPf8CvQlqKH7aLXfXw9kgXMPSPZ3cltfT3VI3BDcJUGUWPf8Alp9uVCo3vfrVgxAFk6UJIKw1aOqVCGPaLWWW7fA1k9UH-aPdvS-Srbfc0ywEQOxv0I080OVK+O3VPe7XBEIpJJo241XazSltA+rRM5ZCwImclqg5KFPfoylpk6wOSBs8HUbezc43vVI-hLAPQFU2PfrZY5fQ0HvIrSIPhNsEIlYyiNo7raLSMG3erfoDcIEJ3FAMOIEGPW3RXR3TUzwyIL89AFYFgO4owPQ73fncrc0HE7w13NbQPVYHBOZLwGs8M6LQlsWBk60foPnAJHBNyCjFHcWIiNveSfQ3A1C5IAPdAMzSgwljc3uLYyIEYBeOFHiCoNwBAwCLrTw1zSM+rQAGq0BGRR3a3CMYNTZc3u3AoN0Lwq1+N7zrPRq31GPAr8RiR4alCTxaPB0V352u0PMQCw0r4I3IBAE35o376Y1gBVFyRbJHBXCuDpHMuNwb64DRQmNlH21+ussrgGtxBWDGumuksssBtnNe23RSP6Dxtsv00QFM0eMwWmNbJquN0IvZvBtmOJsXPJtFt7Ahu2nF2aBqOWTHARvquFsiD5satF11xZsttNu4Dh3kJ7BSORtGt9OmsZuM0DuGvRvDtbJm0W1MRBs2123jtRsxtbJkv7AUtUta2PPnOXPtsl2nM7vJujsFydsQCluXNkMVKUNbsQB7u1u9sqD9utF3tM2XsUNUNSMvuBsOOfs1tM3Qs6RwsGy-sdu4Dr3tLSqtHHvS24AztwCW3zu23RhSPQdM18vKBwiCs8De1QcM0nu4BvvXtR2814cwcVOXO4eZtgfkhfSntwcIeYuLtruiDYubvEce3m3wdzuMfIfocCtCs4dQvkusfUu4AXQnvPApvCeUuid8eYcCdSfrsiekj92D3sfifS2SeqfwBD0odS0y1iea3scPuR24AAewvwtSMmf9vMOCcQBycLgKfadUzscOdYfCu4AtNghSNudOc0fz19021qeGfKDsfOe6deeQd11Bc6crhPMxRhcxcue4AytytSOEcfu1rlukPkNEeecyPZcQAZekhLPVArPsfFcrgTN7NQdGd17PPsdZfe0YvMBYs4vfBRf2PJvVfeMeM-vgdz59fJvr0+pCK6f-AiBNeweb0TflOWTSqpd0jseRfUdz2nsrdgPFR2fxcvOLe6etE7cribcsOnMNe4DJ3PCp0xSZMFfe2lcBKrOtHkfDf+fre3dieLTIdPfvdZOVD9MiDPfe3r07s3eVPDfqsRCnt7dHcqBbc7PLO3RVe7O9cA9CJleI+BuJP7eo8I+rPA+b2ktAytc6Ttd4s9fSqzctdBfYu4vSoDeddU9te09gcP2KLjdQtE-U+k-Sqe0XNSOz2KpM3Hd2cC+0fncp1p38+vcff8193S9LNTNhew8ncXc6SS9PfI90+s9jfLea-Td8+zfk+Y-5zY8QDmdAfHAs8Qcpsb4WfAe2c28wsW8Ivr10Cn2ku2-O9md-M6S-NAtK-W+88i+IPSr8NAwmuWXH3W-RSVNyP88h-e-mS++AvRhK+jdP36-B-p+6epBY9p+P05+uSCOWWzdB-G-7Ds8e2b1h-F9SOq9XezQK8Lzsf1+S9gO0Cdet-XeeNEidd83IdN-TO82fdbK-d9Mocj8s+-1q04+K-5d-cz-lOTPN9T8d83cL-t+ddj-sY98o9zcb8Q-N3x-T+7+de58m8w8g8eN5+BtF8R-x8g81-3-H0g-12N2Q8P+b1ZMLzzpn939CNv8m6p7J-kI2-45M-+Aje-jH1kblJ+eh-JmmAN-5wD3+R-aAXH0C4oD-2PvAFv7zrax9YBvzJPjgNT7x83e0qQgf8z94kDj6ZAsDjg2PI0CKQofRaMtHY4UDk+uA6CPQP57cDQmrAqRkvlxRAA" class="action primary" target="_blank" rel="noopener">Launch R Shiny ↗</a><a class="action" href="report.html">Read the Quarto report</a><a class="action" href="report.pdf">PDF</a>
+<div><small>Shiny runs in a new tab using webR. The first load downloads the R runtime.</small></div></div>
+<div class="layout"><div class="panel"><div class="row"><h3>County share vs neighbour mean</h3><b style="color:var(--iris)">Moran’s I = 0.243</b></div>
+<svg viewBox="0 0 600 350" role="img" aria-label="County percentages versus the average among counties sharing a border. Choose a county using the menu."></svg>
+<div class="key"><span><i style="background:var(--accent)"></i>Selected county</span><span><i style="background:var(--dot)"></i>Other counties</span><span>Dashed lines mark the county mean</span></div></div>
+<div class="panel aside"><label for="county">Inspect a county</label><select id="county"></select><div aria-live="polite" id="readout"></div></div></div>
+<div class="notes" id="methods"><div><div class="eyebrow">01 &nbsp; / &nbsp; Methods</div><h2>How close is a neighbour?</h2><p>The primary analysis used 113 pairs sharing a border. Including nine pairs that meet only at a point changed Moran’s I from 0.243 to 0.240. I tested positive association by randomly reassigning county shares 9,999 times. The primary one-sided p-value was 0.0054.</p></div>
+<div><div class="eyebrow">02 &nbsp; / &nbsp; Interpretation</div><h2>A national pattern, local uncertainty</h2><p>Local tests ask which counties stand out relative to their own neighbours. The smallest Benjamini–Hochberg adjusted p-value was 0.3384. The 12,394 register entries describe historical weekend flags. They cannot establish travel time, access to care or current hours.</p></div></div>
+<footer><div class="links"><a href="global.csv">Global results CSV</a><a href="local.csv">Local results CSV</a><a href="../../#projects">Portfolio</a></div><p>Analysis by Amos Mwaura · <a href="https://open.africa/dataset/kenya-master-health-facility-list-2020">Kenya Ministry of Health, 2020</a> · <a href="https://www.geoboundaries.org/">geoBoundaries</a> · <a href="../kenya-facilities/#study">Data preparation</a></p></footer>
+<script>
+const rows=`"county","rate","neighbour","degree","local_I","p","q"
+"Baringo",0.143426294820717,0.231324974878232,8,0.72614212339489,0.0794,0.59878
+"Bomet",0.164893617021277,0.284797954706484,4,-0.00414323990666461,0.9655,0.9655
+"Bungoma",0.286885245901639,0.354242072982785,3,0.0165441008713774,0.2288,0.59878
+"Busia",0.375796178343949,0.274683478528666,3,-0.0864149892879515,0.9037,0.944597826086957
+"Elgeyo Marakwet",0.134328358208955,0.221583788163707,4,0.914755057326078,0.166,0.59878
+"Embu",0.243119266055046,0.227993969554453,4,0.226124476748853,0.2484,0.59878
+"Garissa",0.510869565217391,0.324113612836439,4,0.87089660440402,0.3419,0.611174074074074
+"Homa Bay",0.240853658536585,0.264215892252597,6,0.0854618077945655,0.595,0.902096774193548
+"Isiolo",0.376811594202899,0.29559776728467,8,0.0999155691335352,0.6995,0.92462972972973
+"Kajiado",0.335260115606936,0.333382871680529,7,0.241131914827148,0.1645,0.59878
+"Kakamega",0.322289156626506,0.298790881766543,7,0.0526566345259322,0.6838,0.92462972972973
+"Kericho",0.217948717948718,0.255257783069188,8,0.188118116239667,0.3511,0.611174074074074
+"Kiambu",0.412912912912913,0.327930228568814,6,0.541669948724631,0.2324,0.59878
+"Kilifi",0.316091954022989,0.292221728742955,4,0.0238771238102536,0.8718,0.944597826086957
+"Kirinyaga",0.272727272727273,0.212298673844643,3,0.0819218697194853,0.2074,0.59878
+"Kisii",0.31304347826087,0.250362820360261,4,-0.0944972231907746,0.5129,0.803543333333333
+"Kisumu",0.352941176470588,0.262936581458856,5,-0.142807054484547,0.6618,0.92462972972973
+"Kitui",0.150224215246637,0.25854390935255,8,0.336964989989939,0.3932,0.660014285714286
+"Kwale",0.182857142857143,0.354873908712555,3,-0.693647817265499,0.2346,0.59878
+"Laikipia",0.183168316831683,0.273452314670429,7,0.107882816672583,0.7236,0.92462972972973
+"Lamu",0.196428571428571,0.374184782608696,2,-0.765748249570031,0.2117,0.59878
+"Machakos",0.275609756097561,0.294842561617088,7,-0.00890541444875621,0.7873,0.944597826086957
+"Makueni",0.215743440233236,0.251594276454765,4,0.218756308700986,0.5028,0.803543333333333
+"Mandera",0.493421052631579,0.485714285714286,1,4.07784700379227,0.0891,0.59878
+"Marsabit",0.252032520325203,0.350208949910489,4,-0.206636487163701,0.187,0.59878
+"Meru",0.260869565217391,0.22444006414225,5,0.137109638615677,0.1645,0.59878
+"Migori",0.237931034482759,0.276002937308119,3,0.0380446755743534,0.878,0.944597826086957
+"Mombasa",0.503246753246753,0.249474548440066,2,-0.741724112902027,0.6716,0.92462972972973
+"Muranga",0.195195195195195,0.282265701601892,5,0.0188163242436069,0.9245,0.944597826086957
+"Nairobi",0.511442786069652,0.341260928205803,3,1.25046851569982,0.2548,0.59878
+"Nakuru",0.398576512455516,0.247902332032146,8,-0.404302907126566,0.2994,0.611174074074074
+"Nandi",0.28448275862069,0.291606824701916,5,2.93844327964607e-05,0.8764,0.944597826086957
+"Narok",0.274111675126904,0.289940951565471,5,-0.00550792807994532,0.9048,0.944597826086957
+"Nyamira",0.248554913294798,0.234184867941862,4,0.174840379420992,0.3233,0.611174074074074
+"Nyandarua",0.251497005988024,0.277686899535799,5,0.0215694938204472,0.8681,0.944597826086957
+"Nyeri",0.198581560283688,0.232691471191913,5,0.430749650844168,0.2085,0.59878
+"Samburu",0.284403669724771,0.2418689952361,5,0.000151859284412973,0.3367,0.611174074074074
+"Siaya",0.214876033057851,0.329680381821613,5,-0.305103177782498,0.3175,0.611174074074074
+"Taita Taveta",0.245283018867925,0.239612811327823,6,0.17017589486236,0.2528,0.59878
+"Tana River",0.2375,0.299284819831068,6,-0.0675532759272839,0.7279,0.92462972972973
+"Tharaka Nithi",0.213414634146341,0.218071015506358,3,0.45700633343899,0.2361,0.59878
+"Trans Nzoia",0.364640883977901,0.224354146918662,5,-0.467186104112869,0.1719,0.59878
+"Turkana",0.25390625,0.212449281348392,4,0.213109960961448,0.136,0.59878
+"Uasin Gishu",0.208333333333333,0.244519361700581,6,0.294554436411933,0.2905,0.611174074074074
+"Vihiga",0.356521739130435,0.293647281193909,4,0.0643383098019812,0.84,0.944597826086957
+"Wajir",0.485714285714286,0.408283683094268,4,2.41655793276805,0.0072,0.3384
+"West Pokot",0.169934640522876,0.224075446751893,4,0.670116939057248,0.1929,0.59878`.split('\n').slice(1).map(line=>{let [name,...a]=line.split(',');return [name.replace(/"/g,''),...a.map(Number)]})
+const picker=document.querySelector('#county'),chart=document.querySelector('svg')
+rows.forEach(r=>picker.add(new Option(r[0],r[0])))
+function draw(tag,attrs,txt=''){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag)
+ for(const k in attrs)el.setAttribute(k,attrs[k])
+ el.textContent=txt;chart.append(el);return el
+}
+const x=n=>65+(n-10)*11.25,y=n=>295-(n-10)*6,mean=rows.reduce((a,r)=>a+r[1],0)*100/47
+function line(x1,y1,x2,y2,stroke='var(--line)',dash=''){draw('line',{x1,y1,x2,y2,stroke,'stroke-dasharray':dash})}
+for(let i=10;i<=50;i+=10){
+ line(x(i),y(10),x(i),y(55));line(x(10),y(i),x(55),y(i))
+ draw('text',{x:x(i),y:318,'text-anchor':'middle'},i+'%')
+ draw('text',{x:53,y:y(i)+5,'text-anchor':'end'},i+'%')
+}
+draw('text',{x:65,y:16},'Neighbour mean');draw('text',{x:570,y:345,'text-anchor':'end'},'County share')
+line(x(mean),y(10),x(mean),y(55),'var(--fine)','4 5')
+line(x(10),y(mean),x(55),y(mean),'var(--fine)','4 5')
+const fit=t=>mean+.24291583075*(t-mean)
+line(x(10),y(fit(10)),x(55),y(fit(55)),'var(--iris)')
+const dots=rows.map(r=>{
+ const c=draw('circle',{cx:x(100*r[1]),cy:y(100*r[2]),r:6})
+ const tip=document.createElementNS('http://www.w3.org/2000/svg','title');tip.textContent=r[0];c.append(tip)
+ c.onclick=()=>{picker.value=r[0];show()};return c
+})
+function show(){
+ const i=picker.selectedIndex,[n,a,b,k,l,p,q]=rows[i]
+ dots.forEach((c,j)=>{c.setAttribute('fill',j===i?'var(--accent)':'var(--dot)');c.setAttribute('r',j===i?9:6)})
+ chart.append(dots[i])
+ const fmt=v=>(100*v).toFixed(1)+'%'
+ document.querySelector('#readout').innerHTML='<div class="num">'+fmt(a)+'</div><p>of '+n+' entries reported weekend opening.</p><hr><h3>'+fmt(b)+' nearby</h3><p>Average of '+k+' bordering '+(k===1?'county':'counties')+', each weighted equally.</p><hr><b>Local Moran’s I &nbsp; '+l.toFixed(3)+'</b><p>Adjusted p-value &nbsp; '+q.toFixed(3)+'</p>'
+}
+picker.value='Mombasa';picker.onchange=show;show()
+</script></body></html>

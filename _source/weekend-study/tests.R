@@ -1,0 +1,10 @@
+source("app.R")
+stopifnot(abs(moran(rate,weights())-.24291583075)<1e-8,
+          abs(moran(rate,weights(TRUE))-.23988762609)<1e-8,
+          all(abs(rowSums(weights())-1)<1e-12))
+testServer(server,{
+ session$setInputs(county="Mombasa",rule="edge",indicator="weekend")
+ stopifnot(grepl("50.3%",output$headline),length(current()$nb)==2)
+ session$setInputs(county="Nairobi",rule="all",indicator="allday")
+ stopifnot(grepl("23.7%",output$headline),length(current()$nb)>0)
+})

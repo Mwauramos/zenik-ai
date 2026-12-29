@@ -20,6 +20,7 @@ testServer(server,{
       max(abs(pts$y-drop(weights(rule=="all")%*%expected))) < 1e-10)
     i <- match("Mombasa", pts$county)
     click <- list(x=pts$x[i], y=pts$y[i],
+                  coords_img=list(x=pts$x[i]*10,y=600-pts$y[i]*10),
                   domain=list(left=0,right=60,bottom=0,top=60),
                   range=list(left=0,right=600,bottom=600,top=0),
                   mapping=list(x="x",y="y"), log=list(x=NULL,y=NULL),

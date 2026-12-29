@@ -1,0 +1,9 @@
+{
+  "counties": 47,
+  "crs": 6933,
+  "metres": 1000,
+  "width": 772,
+  "height": 1292,
+  "source_sha256": "ecbeb9d923a1de96b77ccf288b8e484bcaa1db53861e72a05e87f364cee49b4e",
+  "cog_sha256": "c8df517d88544b8595ec312c9a6de871b1e687295e853ac32663254149185e5e"
+}

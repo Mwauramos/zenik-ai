@@ -1,7 +1,7 @@
 name: County spatial study
 on:
   push:
-    branches: [main, qa/spatial-validation]
+    branches: [main, qa/portfolio-depth]
     paths: ['_source/weekend-study/**', 'projects/kenya-facilities/counties.csv', '.github/workflows/weekend-study.yml']
 permissions:
   contents: read
@@ -26,6 +26,8 @@ jobs:
       - run: |
           Rscript tests.R
           quarto render report.qmd
+          Rscript spatial-error.R
+          quarto render spatial-model.qmd
           Rscript -e 'sessionInfo()' > session.txt
           quarto --version >> session.txt
       - uses: actions/upload-artifact@v4
@@ -36,3 +38,5 @@ jobs:
             _source/weekend-study/local.csv
             _source/weekend-study/session.txt
             _source/weekend-study/report.html
+            _source/weekend-study/spatial-model.csv
+            _source/weekend-study/spatial-model.html

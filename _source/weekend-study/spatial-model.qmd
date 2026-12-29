@@ -1,0 +1,48 @@
+---
+title: "Do adjacent counties still resemble one another after accounting for ownership?"
+subtitle: "Kenya facility register · May 2020 · 47 counties"
+author: Amos Mwaura
+format:
+  html:
+    embed-resources: true
+    theme: cosmo
+    toc: false
+execute:
+  echo: false
+---
+```{r}
+#| output: false
+source("spatial-error.R")
+```
+
+## What is being compared?
+
+Each observation is a county. The outcome is the log of the ratio of weekend to other entries after adding 0.5 to each count. The predictor is the county's Ministry of Health ownership share, centred and expressed in ten percentage point steps. All counties receive equal weight.
+
+## Model comparison
+
+```{r}
+knitr::kable(out,digits=3,col.names=c("Neighbours","Model","λ","Slope","Log likelihood","AICc","Innovation I"))
+```
+
+With shared borders, the spatial model changes AICc by `r round(out$AICc[2]-out$AICc[1],2)` relative to ordinary least squares. A negative difference favours the spatial model on this outcome. Compare the second pair of rows to see how including point contacts changes the result.
+
+```{r}
+#| fig-alt: "County empirical logits by ownership share and fitted trend lines"
+par(mar=c(4.4,4.4,1,1))
+plot(100*d$ministry/d$entries,y,pch=19,col="#147D77",xlab="Ministry ownership (%)",ylab="Weekend flag (empirical logit)")
+for(i in 1:2) {
+  A <- diag(47)-out$lambda[i]*weights()
+  b <- lm.fit(A%*%X,drop(A%*%y))$coefficients
+  abline(b[1]-b[2]*mean(d$ministry/d$entries)*10,b[2]/10,col=c("#A94919","#41308A")[i],lwd=2,lty=i)
+}
+legend("topright",legend=c("OLS","Spatial error"),lty=1:2,col=c("#A94919","#41308A"),lwd=2,bty="n")
+```
+
+## How to read the results
+
+The spatial error model estimates a dependence parameter λ for residuals connected by a row-standardised county adjacency matrix W. The fit maximises the Gaussian profile likelihood after transforming both the response and predictors by I − λW and including the log determinant. AICc counts both regression coefficients, the variance and, for the spatial fit, λ. Innovation I is the descriptive Moran statistic after filtering the errors.
+
+This is an exploratory ecological comparison. Unequal registry counts can create unequal precision. The Gaussian model does not propagate that uncertainty. Shared borders approximate proximity. Neither model identifies a causal ownership effect or predicts current service availability.
+
+[Register and boundary attribution](https://github.com/Mwauramos/zenik-ai/tree/main/_source/kenya-facilities) · [Analysis code](https://github.com/Mwauramos/zenik-ai/blob/main/_source/weekend-study/spatial-error.R) · [Interactive study](https://mwauramos.github.io/zenik-ai/projects/weekend-study/)

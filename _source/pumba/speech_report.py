@@ -11,15 +11,21 @@ def check(ok):
     if not ok: raise ValueError('Invalid or incompatible Voice Lab export')
 def fields(row,names):
     check(isinstance(row,dict) and set(row)==set(names.split()))
-def combine(sessions):
+def combine(sessions,manifest=None):
+    if manifest is None and sessions and isinstance(sessions[0],dict) and sessions[0].get('build')!='pumba-8':
+        manifest=json.loads((ROOT/'current-trial.json').read_text(encoding='utf8'))
+    prompts=manifest['prompts'] if manifest else PROMPTS
+    routes=set(manifest['titles'])|{'unmatched','handoff','unknown rates','clarify'} if manifest else ROUTES
+    build=manifest['build'] if manifest else 'pumba-8'
+
     seen=set()
     totals=Counter(dict.fromkeys('sessions completed recognized correct attempts words errors'.split(),0))
     failures=Counter()
     durations=[]
-    by_prompt=[dict(prompt=i+1,attempts=0,recognized=0,correct=0) for i in range(len(PROMPTS))]
+    by_prompt=[dict(prompt=i+1,attempts=0,recognized=0,correct=0) for i in range(len(prompts))]
     for s in sessions:
         fields(s,'version build session locale_requested runs attempts')
-        check(s['version']==4 and s['build']=='pumba-8' and s['locale_requested']=='en-KE')
+        check(s['version']==4 and s['build']==build and s['locale_requested']=='en-KE')
         check(isinstance(s['session'],str) and re.fullmatch('[0-9a-f]{32}',s['session']))
         if s['session'] in seen:raise ValueError('Repeated session. Keep only its most complete export.')
         seen.add(s['session'])
@@ -28,7 +34,7 @@ def combine(sessions):
         i=0
         for a in attempts:
             fields(a,'prompt kind elapsed_ms')
-            check(i<len(PROMPTS) and type(a['prompt']) is int and a['prompt']==i+1)
+            check(i<len(prompts) and type(a['prompt']) is int and a['prompt']==i+1)
             check(type(a['elapsed_ms']) is int and a['elapsed_ms']>=0 and isinstance(a['kind'],str))
             item=by_prompt[i]
             item['attempts']+=1
@@ -39,9 +45,9 @@ def combine(sessions):
             check(i<len(runs))
             r=runs[i]
             fields(r,'prompt expected actual correct count errors')
-            text,target=PROMPTS[i]
+            text,target=prompts[i]
             check(all(type(r[k]) is int for k in ('prompt','count','errors','correct')))
-            check(r['prompt']==i+1 and r['expected']==target and isinstance(r['actual'],str) and r['actual'] in ROUTES)
+            check(r['prompt']==i+1 and r['expected']==target and isinstance(r['actual'],str) and r['actual'] in routes)
             check(r['count']==len(text.split()) and r['errors']>=0 and r['correct']==int(r['actual'].startswith(target)))
             item['recognized']+=1
             item['correct']+=r['correct']
@@ -49,7 +55,7 @@ def combine(sessions):
             durations.append(a['elapsed_ms'])
             i+=1
         check(i==len(runs))
-        totals.update(sessions=1,completed=int(i==len(PROMPTS)),recognized=i,attempts=len(attempts))
+        totals.update(sessions=1,completed=int(i==len(prompts)),recognized=i,attempts=len(attempts))
     check(seen)
     def ratio(a,b):return totals[a]/totals[b] if totals[b] else None
     return dict(totals=totals,unrecognized=failures,wer=ratio('errors','words'),routing=ratio('correct','recognized'),

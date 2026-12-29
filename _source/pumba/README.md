@@ -1,11 +1,19 @@
 # Pumba · AI Voice Receptionist
-A portfolio receptionist for Amos Mwaura. Uses the 31 public ZENIK.AI cards from commit 0cefefc1d929c5036abbc2447fab81c16a2a4bc8. No new project claims are generated.
+A portfolio receptionist for Amos Mwaura. The public demo reads a snapshot of the 27 current portfolio cards. Links and descriptions come from the homepage.
 
 [**Live Demo**](https://mwauramos.github.io/zenik-ai/projects/pumba/) · [Case Study](https://mwauramos.github.io/zenik-ai/projects/pumba/case-study.html) · [Test the microphone](https://mwauramos.github.io/zenik-ai/projects/pumba/#lab) · [Results and limitations](RELEASE.md)
 
-On 40 new scripted text conversations, 34 reached the expected final route, up from 22 with Phase 6. The same developer wrote the tests and rules. Six misses are documented. No human speech or telephone accuracy has been measured. The code includes provider adapters and a temporary scheduling demonstration.
+The historical evaluation used the 31-card catalogue from commit `0cefefc1d929c5036abbc2447fab81c16a2a4bc8`. On 40 scripted text conversations, 34 reached the expected final route, up from 22 with Phase 6. The same developer wrote the tests and rules. Six misses are documented. No human speech or telephone accuracy has been measured. The code includes provider adapters and a temporary scheduling demonstration.
 
 [Microphone trial and deployment guide](TRIAL.md) · [Start the voice test](public/index.html#lab)
+
+## Rebuild the public catalogue
+
+From this folder in a full checkout run `python publish_catalogue.py` with Python 3.12 and Node 22. It reads the homepage and generates the public demo and case study in `../../projects/pumba/`. It checks exact titles, repository follow-ups, topic requests, the 12 scripted microphone prompts, the export format and the static script hash. These are regression checks, not measured human speech performance.
+
+Use `python speech_report.py session.json` for a local export. The prompt set and titles are versioned in `current-trial.json`. Do not pool sessions across versions. Keep audio and exports private.
+
+The separate `python verify.py` command rebuilds the original local and telephone demos and checks the frozen catalogue scores. The original `public/` directory is a replay fixture. Deploy the current files in `projects/pumba/` from the portfolio root.
 
 ## Speaking to Pumba
 

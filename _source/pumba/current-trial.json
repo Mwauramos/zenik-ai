@@ -1,0 +1,82 @@
+{
+  "prompts": [
+    [
+      "Show me the invoice demo",
+      "Invoice Intelligence"
+    ],
+    [
+      "I want to see retail sales",
+      "Retail Sales"
+    ],
+    [
+      "Show me the facility map",
+      "Kenya Health Facility Atlas"
+    ],
+    [
+      "Show me the Kenya data lake",
+      "Kenya Health Data Lake"
+    ],
+    [
+      "Open the evaluation dashboard",
+      "AI Evaluation"
+    ],
+    [
+      "Show me the enterprise document project",
+      "Document Intelligence"
+    ],
+    [
+      "Tell me about credit default",
+      "Credit Default"
+    ],
+    [
+      "Find the customer churn project",
+      "Customer Churn"
+    ],
+    [
+      "Show me the flight delay analysis",
+      "NYC Flight"
+    ],
+    [
+      "Show me the Olist pipeline",
+      "Olist Data"
+    ],
+    [
+      "Can I contact Amos",
+      "handoff"
+    ],
+    [
+      "What is your hourly rate",
+      "unknown rates"
+    ]
+  ],
+  "titles": [
+    "Retail Sales & Customer Analytics",
+    "Olist Data Engineering Pipeline",
+    "Customer Churn Prediction",
+    "Document Intelligence & RAG",
+    "Kenya Health Facility Atlas",
+    "AI Evaluation & Observability",
+    "Atlas \u00b7 Health Research Assistant",
+    "Invoice Intelligence & OCR",
+    "Pumba \u00b7 Voice Receptionist",
+    "Olist Customer Analytics",
+    "Financial Performance in Power BI",
+    "Credit Default Risk Analysis",
+    "Kenya Health Data Lake",
+    "Streaming Health Metrics",
+    "Model Drift Detection",
+    "Hospital Readmission Model",
+    "Weekend Opening Across Kenya",
+    "NYC Flight Delay Analysis",
+    "AI Study Design Agent",
+    "County Water & Sanitation",
+    "Africa Health Systems",
+    "ACTG 175 \u00b7 Event-free Survival",
+    "Reported Hypertension in Kenya",
+    "Malaria Incidence Modelling",
+    "TB and Anaemia Trends",
+    "Oral Microbiome Study Designs",
+    "Kenya Diagnosis Map"
+  ],
+  "build": "catalogue-6d9d8b9bc7e3"
+}

@@ -1,0 +1,25 @@
+name: Portfolio evidence
+on:
+  push:
+    branches: [main, qa/spatial-validation]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 _source/verify_portfolio.py
+      - run: node --test test.cjs
+        working-directory: _source/atlas
+      - run: |
+          python3 _source/pumba/publish_catalogue.py
+          git diff --exit-code -- projects/pumba/ _source/pumba/current-trial.json

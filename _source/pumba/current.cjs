@@ -1,0 +1,21 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path'),crypto=require('node:crypto')
+const dir=process.argv[2], read=f=>fs.readFileSync(path.join(dir,f),'utf8')
+const html=read('public/index.html'),s=html.split('<script>')[1].split('</script>')[0],lab=read('lab.js')
+assert.ok(html.includes('sha256-'+crypto.createHash('sha256').update(s).digest('base64')))
+assert.ok(!html.includes('fetch('))
+new vm.Script(s)
+vm.runInNewContext(s.slice(0,s.indexOf('const $='))+'let last=null;'+s.slice(s.indexOf('function tokens'),s.indexOf('function choices'))+lab.slice(0,lab.indexOf('function refresh'))+`
+for (const d of docs){
+ resetChat()
+ assert.equal(converse(d.name)[1],d.links,d.name)
+ assert.equal(converse('where is the github repo?')[1].GitHub,d.links.GitHub)
+}
+for(const [q,label] of prompts)assert.ok(classify(q).startsWith(label),q+' -> '+classify(q))
+for(const [q,expected] of [['RAG','Document Intelligence'],['weekend study','Weekend'],['Atlas','Atlas'],['show me the facility atlas','Kenya Health Facility'],['Kenya health surveillance','unmatched'],['invoice OCR','Invoice'],['chest x-ray','unmatched'],['Pumba','Pumba'],['R Shiny','Weekend'],['health research assistant','Atlas']])assert.ok(classify(q).startsWith(expected),q+' -> '+classify(q))
+resetChat()
+converse('document RAG')
+assert.ok(Object.values(converse('where is the demo?')[1])[0].includes('zenik-document-intelligence.streamlit.app'))
+resetChat()
+assert.ok(converse('Compare invoice OCR and retail sales')[2].length===2)
+console.log(docs.length,'titles and repository follow-ups,',prompts.length,'prompts and 12 routing checks passed')
+`,{assert,console,crypto:crypto.webcrypto})

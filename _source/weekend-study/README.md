@@ -10,7 +10,7 @@ The primary global Moran’s I was 0.243 with one-sided Monte Carlo p = 0.0054. 
 
 - [Global results](global.csv) include the 2.5% and 97.5% null quantiles. Pearson residuals from a quasi-binomial ownership model provide an exploratory diagnostic. The residual p-value assumes exchangeability and is not a formal adjusted test.
 - [Local results](local.csv) contain proportions, the equally weighted neighbour mean, degree, local statistic, simulated two-sided p and BH-adjusted q. Each county's contribution uses the sample standard deviation. The local null fixes its share and samples adjacent values without replacement.
-- [R server checks and Quarto build](https://github.com/Mwauramos/zenik-ai/actions/runs/52339278591). The study branch contains the validation workflow. [Session details](session.txt).
+- [R server checks and Quarto build](https://github.com/Mwauramos/zenik-ai/actions/runs/52339278591). The [validation workflow](../../.github/workflows/weekend-study.yml) compares county inputs with the atlas, reruns the analysis, checks published estimates, tests all four Shiny control combinations and renders the report. Plotting and click selection now use the same percentage units. [Session details](session.txt).
 
 ## Reproduce
 

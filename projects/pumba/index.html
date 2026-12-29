@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JFES/QdUZJtCCkd4GhPNnILhvCdIwNMucWOW/q1pblM='; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Pumba · ZENIK.AI Voice Receptionist</title>
+<link rel="icon" href="data:,"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MZHVogCBU3GScOetTnLsIirxT49yv7wXpgszdbEWIv8='; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Pumba · ZENIK.AI Voice Receptionist</title>
 <style>
 :root{--bg:#f3f5f0;--panel:#fff;--ink:#132f30;--soft:#546866;--edge:#d7e0db;--green:#006151;--pale:#e0f4ec;color-scheme:light}
 :root.dark{--bg:#0b191b;--panel:#132629;--ink:#eef8f4;--soft:#b2c9c5;--edge:#344c4b;--green:#7fe6c3;--pale:#203e39;color-scheme:dark}
@@ -109,7 +109,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 <p id="voiceInfo" role="status">Auto-send · Up to 3 minutes · No phone call</p>
 <button id="mic">Dictate one message</button><div id="inputTools"><button id="checkMic">Check microphone</button><select id="language" aria-label="Speech recognition language"><option value="en-US">English (US)</option><option value="en-KE">English (Kenya)</option><option value="en-GB">English (UK)</option></select></div>
 <meter id="level" min="0" max="1" value="0" aria-label="Microphone input level" hidden></meter><div role="status" id="status">Voice is off. Type or choose a topic.</div>
-<details id="fallback"><summary>Use device dictation instead</summary>Focus the message box. Press Windows + H or tap your keyboard microphone. Review the text and press Send. Your device may process speech online.<br><button id="device">Focus message box</button></details>
+<button hidden id="retryLocal">Try on-device recognition</button><details id="fallback"><summary>Use device dictation instead</summary>Focus the message box. Press Windows + H or tap your keyboard microphone. Review the text and press Send. Your device may process speech online.<br><button id="device">Focus message box</button></details>
 <details><summary>How voice and privacy work</summary>Check microphone measures sound locally for six seconds without saving audio. English speech recognition may send audio to your browser provider. Read-aloud may also use a remote voice. Use text for local search. Avoid sensitive details. Dictation lets you review the transcript. Conversation mode sends each final transcript automatically. This page keeps no recording or chat history after refresh.</details></aside>
 <article><div class="row"><h2>Conversation</h2><button class="push" aria-pressed="false" id="sound">Read aloud · Off</button></div>
 <div role="log" id="log" aria-label="Conversation history"></div>
@@ -276,7 +276,7 @@ function add(text,links,opts,me=false){
  if(opts)choices(r,opts);if(r.children.length)m.append(r);$('#log').append(m);$('#log').scrollTop=me?$('#log').scrollHeight:m.offsetTop-$('#log').offsetTop-8
  if(read&&!me){synth.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-KE';synth.speak(u)}
 }
-function stop(){if(listening)finish("cancelled");stopProbe();clearTimeout(dictationTimer);$('#finishVoice').hidden=true;$('#sendVoice').hidden=true;if(rec){let old=rec;rec=null;try{old.abort()}catch{}}if(synth)synth.cancel();$('#wave').classList.remove('active');$('#mic').textContent='Dictate one message'}
+function stop(){if(listening)finish("cancelled");$('#retryLocal').hidden=true;stopProbe();clearTimeout(dictationTimer);$('#finishVoice').hidden=true;$('#sendVoice').hidden=true;if(rec){let old=rec;rec=null;try{old.abort()}catch{}}if(synth)synth.cancel();$('#wave').classList.remove('active');$('#mic').textContent='Dictate one message'}
 const engine=$('#engine')
 engine.disabled=true
 $('#engineNote').textContent=engine.disabled?'Public preview · Session-only calendar · Catalogue routing.':'Optional Ollama uses the current message and recent project IDs for unmatched requests.'
@@ -312,7 +312,7 @@ function resetDecoder(note){
  if(decoder)decoder.terminate()
  decoder=null;localReady=false;localJob=null
  localButton.textContent='Enable local voice'
- localNote.textContent=note
+ localNote.textContent=note;$('#status').textContent=note
  $('#language').hidden=false
 }
 localButton.onclick=()=>{
@@ -323,6 +323,8 @@ localButton.onclick=()=>{
  if(location.protocol==='file:'){localNote.textContent='Use the hosted demo or launch.py for local voice.';return}
  if(!confirm('Download the English Whisper model and runtime from Hugging Face and jsDelivr (about 60 MB)? Speech input is processed on this device. Spoken replies may use your browser’s online voice.'))return
  endCall();stop()
+ $('#fallback').open=false
+ $('#status').textContent='Preparing on-device recognition…'
  localNote.textContent='Loading Whisper… No microphone access yet.'
  localButton.textContent='Cancel download'
  const failure='Could not load Whisper. Check your connection or use device dictation below.'
@@ -343,7 +345,7 @@ localButton.onclick=()=>{
    localButton.textContent='Switch to browser recognition'
    localNote.textContent='Whisper ready · English. Start a conversation or dictate one message.'
    $('#language').hidden=true;$('#voiceResult').textContent=''
-   $('#status').textContent='Local voice ready.';return
+   $('#status').textContent='Ready. Choose Dictate one message or Start voice conversation.';return
   }
   if(!data.id){resetDecoder(failure);return}
   const job=localJob
@@ -438,8 +440,12 @@ function speechIssue(e){
  'timeout':'Speech input timed out. Check microphone access and try again.'
  })[key]||'Speech recognition failed. Try device dictation or typing.'
 }
+const retryLocal=$('#retryLocal')
+retryLocal.onclick=()=>{if(!decoder)localButton.click()}
 function issue(e){
- $('#status').textContent=speechIssue(e)
+ const key=e&&(e.error||e.name)||e
+ retryLocal.hidden=!!decoder||!['no-result','network','service-not-allowed','unsupported','language-not-supported','timeout','no-speech'].includes(key)
+ $('#status').textContent=retryLocal.hidden?speechIssue(e):'No transcript from the browser. Try on-device recognition or use device dictation below.'
  $('#fallback').open=true
 }
 function stopProbe(){

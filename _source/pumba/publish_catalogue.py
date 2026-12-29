@@ -57,6 +57,19 @@ def build():
         ("let prior=last;last=null","if(expandIntent(q).includes('archivedproject'))return []\n let prior=last;last=null"),
         ("/demo|interactive/i","/demo|interactive|live report|report pdf|read report/i"),
         ('pick a project, then ask','then ask'))
+        replace(desk, ('<details id="fallback">', '<button hidden id="retryLocal">Try on-device recognition</button><details id="fallback">'),
+                ('function stop(){stopProbe();', "function stop(){$('#retryLocal').hidden=true;stopProbe();"))
+        replace(d/'input.js', ('function issue(e){', """const retryLocal=$('#retryLocal')
+retryLocal.onclick=()=>{if(!decoder)localButton.click()}
+function issue(e){
+ const key=e&&(e.error||e.name)||e
+ retryLocal.hidden=!!decoder||!['no-result','network','service-not-allowed','unsupported','language-not-supported','timeout','no-speech'].includes(key)"""),
+                ("$('#status').textContent=speechIssue(e)", """$('#status').textContent=retryLocal.hidden?speechIssue(e):'No transcript from the browser. Try on-device recognition or use device dictation below.'"""))
+        replace(d/'local-voice.js', ("localNote.textContent='Loading Whisper… No microphone access yet.'", """$('#fallback').open=false
+ $('#status').textContent='Preparing on-device recognition…'
+ localNote.textContent='Loading Whisper… No microphone access yet.'"""),
+                ("localNote.textContent=note", "localNote.textContent=note;$('#status').textContent=note"),
+                ("$('#status').textContent='Local voice ready.'", "$('#status').textContent='Ready. Choose Dictate one message or Start voice conversation.'"))
         replace(d/'lab.js',('Invoice Document','Invoice Intelligence'),
                 ('Find Kenya health surveillance','Show me the facility map'),
                 ('Kenya Health Surveillance','Kenya Health Facility Atlas'),
@@ -77,7 +90,7 @@ def build():
         shutil.copyfile(d/'public/index.html',OUT/'index.html')
         study=OUT/'case-study.html'
         shutil.copyfile(HERE/'public/case-study.html',study)
-        replace(study,('Real speech accuracy remains unmeasured.', 'A separate replay through the browser transcription worker recorded 149 word edits across 1,150 words (13.0% word error rate). Twenty of 73 clips matched exactly. These LibriSpeech clips feature one reader. Microphone capture, accents and project names still need live testing. <a href="https://github.com/Mwauramos/zenik-ai/tree/main/_source/pumba#speech-replay">Replay method</a>'),('for 31 portfolio projects',f'for {len(docs)} portfolio projects'),
+        replace(study,('Real speech accuracy remains unmeasured.', 'A separate replay through the browser transcription worker recorded 149 word edits across 1,150 words (13.0% word error rate). Twenty of 73 clips matched exactly. These LibriSpeech clips feature one reader. In a separate virtual microphone check, all three clips reached review and send. Two transcripts matched after normalization. Physical devices, accents and project names still need live testing. <a href="https://github.com/Mwauramos/zenik-ai/tree/main/_source/pumba#speech-replay">Replay method</a>'),('for 31 portfolio projects',f'for {len(docs)} portfolio projects'),
                 ('Scripted conversations reached','On the earlier 31-project catalogue, scripted conversations reached'),
                 ('Where context helped','How to try it'),
                 ('Ask for “RAG” and Pumba offers two projects. Choose “the second one”, then ask for its demo.', 'Ask for “document RAG”, then ask “Where is the demo?”'),

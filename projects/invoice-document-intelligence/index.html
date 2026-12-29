@@ -56,6 +56,11 @@
       </figure>
       <ul class="tags" aria-label="Technology stack"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Tesseract</li><li>RapidOCR</li><li>ONNX Runtime</li><li>Docker</li></ul>
     </section>
+    <section aria-labelledby="receipts">
+      <h2 id="receipts">Does the position of an amount help?</h2>
+      <p>On 94 Indonesian receipts, RapidOCR with spatial matching recovered 67 of 92 labelled totals and 26 of 42 tax amounts. Tesseract with text rules recovered 28 totals and five tax amounts on the same receipts.</p>
+      <p>Both the reader and the matching rules changed. This separate experiment cannot establish performance across invoice suppliers. <a href="https://github.com/Mwauramos/invoice-document-intelligence/blob/main/docs/cord-validation.md">See the receipt comparison and scoring rules</a></p>
+    </section>
     <section aria-labelledby="review">
       <h2 id="review">Human review and limitations</h2>
       <p>Reviewers inspect evidence boxes and OCR confidence, correct or reject fields, and record a decision before export. The original extraction remains available beside its revisions.</p>

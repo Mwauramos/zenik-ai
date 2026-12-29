@@ -1,0 +1,23 @@
+[
+  {
+    "row": 23,
+    "chromium": "158.0.8127.0",
+    "review_and_send": true,
+    "normalized_match": false,
+    "input_sha256": "bc3c6a74fccbe7a7c86f9f59ed4589d8be65dc84d00a3d413b58d4722a341570"
+  },
+  {
+    "row": 24,
+    "chromium": "158.0.8127.0",
+    "review_and_send": true,
+    "normalized_match": true,
+    "input_sha256": "d23fc0e9c9ccb35f6ec9223954c921e1c9daa0cc9d8e8ad10b3b9cb4b14b6617"
+  },
+  {
+    "row": 27,
+    "chromium": "158.0.8127.0",
+    "review_and_send": true,
+    "normalized_match": true,
+    "input_sha256": "2da8a3d5a915be58a29cae9520c94e96395619f1dd3a0968486c9d5154b77b12"
+  }
+]

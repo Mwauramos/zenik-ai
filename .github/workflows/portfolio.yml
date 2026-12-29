@@ -1,7 +1,7 @@
 name: Portfolio evidence
 on:
   push:
-    branches: [main, qa/spatial-validation]
+    branches: [main, qa/spatial-validation, qa/portfolio-depth]
   pull_request:
     branches: [main]
 permissions:

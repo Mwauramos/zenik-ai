@@ -77,7 +77,7 @@ def build():
         shutil.copyfile(d/'public/index.html',OUT/'index.html')
         study=OUT/'case-study.html'
         shutil.copyfile(HERE/'public/case-study.html',study)
-        replace(study,('for 31 portfolio projects',f'for {len(docs)} portfolio projects'),
+        replace(study,('Real speech accuracy remains unmeasured.', 'A separate replay through the browser transcription worker recorded 149 word edits across 1,150 words (13.0% word error rate). Twenty of 73 clips matched exactly. These LibriSpeech clips feature one reader. Microphone capture, accents and project names still need live testing. <a href="https://github.com/Mwauramos/zenik-ai/tree/main/_source/pumba#speech-replay">Replay method</a>'),('for 31 portfolio projects',f'for {len(docs)} portfolio projects'),
                 ('Scripted conversations reached','On the earlier 31-project catalogue, scripted conversations reached'),
                 ('Where context helped','How to try it'),
                 ('Ask for “RAG” and Pumba offers two projects. Choose “the second one”, then ask for its demo.', 'Ask for “document RAG”, then ask “Where is the demo?”'),

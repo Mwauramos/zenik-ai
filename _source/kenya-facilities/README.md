@@ -33,3 +33,9 @@ A one-hot logistic regression used owner type, facility category and KEPH level 
 
 - [Kenya Ministry of Health, Kenya Master Health Facility List, 2020](https://open.africa/dataset/kenya-master-health-facility-list-2020), Creative Commons Attribution, via [MrLoU1s/afya-atlas CSV mirror](https://github.com/MrLoU1s/afya-atlas/blob/132e2b76c9a107fd2568fcd06e7b0031087a18b0/data/raw/kmhfl-facilities-2020.csv). County aggregates derived from the mirrored register. The mirror identifies the May 2020 snapshot. Source currency beyond that date is unknown.
 - [geoBoundaries](https://www.geoboundaries.org/) gbOpen KEN ADM1 via [cached county GeoPackage](https://github.com/Mwauramos/geospatial-disease-burden/blob/f578dff9b9a4324b7591bd05742e9d47a4646097/data/kenya_counties.gpkg), simplified and joined here. The cache does not document an exact boundary release date. The earlier project's simulated disease records are excluded.
+
+## Spatial delivery
+
+[Download the Cloud Optimized GeoTIFF](../../projects/kenya-facilities/county-weekend.tif). Every 1 km EPSG:6933 cell inherits its county's percentage of May 2020 register entries flagged for weekends. NoData is −9999. Simplified borders and cell centres make this a display layer only. It cannot locate facilities or measure service access. Use the county CSV for analysis.
+
+[Pipeline](spatial/pipeline.py) and [isolated database tests](spatial/test_refresh.py) run in the [workflow](../../.github/workflows/geospatial.yml). The temporary PostGIS database tests repeated refreshes and rollback. No live database is exposed.

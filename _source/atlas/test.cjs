@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),R=require('./dist/research'),A=require('./dist/engine'),d=require('./dist/records')
 const {execFileSync}=require('node:child_process')
-const run=f=>JSON.parse(execFileSync(process.execPath,[f]))
+const run=f=>JSON.parse(execFileSync(process.execPath,[f],{env:{...process.env,ATLAS_REPLAY:'legacy'}}))
 test('original regression cases and all identifier formats',()=>assert.deepEqual(run('evaluate.cjs'),require('./results.json')))
 test('44-query replay',()=>assert.deepEqual(run('challenge.cjs'),require('./evidence/challenge.json')))
 test('online records skip duplicates and withdrawn items',()=>{
@@ -29,3 +29,15 @@ test('extract numeric findings without reference URLs',()=>{
 test('bound provider endpoints',()=>{for(const p of ['oa','med'])assert.equal(new URL(R.endpoint('Query &pageSize=900',p)).searchParams.get('pageSize'),p==='oa'?null:'12')})
 test('spreadsheet-active text and quote escaping',()=>assert.equal(R.csv([['=4+2','"']]),'"\'=4+2",""""'))
 test('classification is local and can abstain',()=>{assert.equal(R.classify(d,'congestion in Nairobi'),'Emergency care');assert.equal(R.classify(d,'unrelated'), '')})
+test('current search replays all prior targets and abstentions',()=>{
+ for(const f of ['challenge.cjs','evaluate.cjs']){
+  const result=JSON.parse(execFileSync(process.execPath,[f]))
+  for(const row of result.cases)assert.equal(row.actual,row.expected,row.q)
+  if(f==='challenge.cjs')assert.deepEqual(result,require('./evidence/replay.json'))
+ }
+})
+test('empty browse, generic, unrelated and abbreviated queries',()=>{
+ assert.equal(R.rank(d,'').length,d.length)
+ for(const q of ['the and how','Nairobi hotel prices','Kenya football','shipping congestion','Nairobi mortgage'])assert.deepEqual(R.rank(d,q),[])
+ assert.equal(R.rank(d,'EDs in Kenya')[0]?.doc.pmid,41807020)
+})

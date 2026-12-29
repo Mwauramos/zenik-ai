@@ -1,0 +1,323 @@
+{
+  "stats": {
+    "baseline": {
+      "first": 29,
+      "declined": 6
+    },
+    "actual": {
+      "first": 32,
+      "declined": 12
+    },
+    "top3": 32
+  },
+  "cases": [
+    {
+      "q": "Which research compared walking and optimistic vaccination scenarios?",
+      "expected": 32933501,
+      "baseline": 32933501,
+      "actual": 32933501,
+      "rank": 1
+    },
+    {
+      "q": "Joseph childhood shots",
+      "expected": 32933501,
+      "baseline": 32933501,
+      "actual": 32933501,
+      "rank": 1
+    },
+    {
+      "q": "immunising sites for children",
+      "expected": 32933501,
+      "baseline": 35468754,
+      "actual": 32933501,
+      "rank": 1
+    },
+    {
+      "q": "one hour on foot to vaccine services",
+      "expected": 32933501,
+      "baseline": 32933501,
+      "actual": 32933501,
+      "rank": 1
+    },
+    {
+      "q": "Ogero county vaccine coverage",
+      "expected": 35468754,
+      "baseline": 35468754,
+      "actual": 35468754,
+      "rank": 1
+    },
+    {
+      "q": "five-in-one vaccine in Kilifi",
+      "expected": 35468754,
+      "baseline": 35468754,
+      "actual": 35468754,
+      "rank": 1
+    },
+    {
+      "q": "immunisations in the Kilifi surveillance system",
+      "expected": 35468754,
+      "baseline": 35468754,
+      "actual": 35468754,
+      "rank": 1
+    },
+    {
+      "q": "pentavalent jab",
+      "expected": 35468754,
+      "baseline": 35468754,
+      "actual": 35468754,
+      "rank": 1
+    },
+    {
+      "q": "How large was the 2021 facility database?",
+      "expected": 36407994,
+      "baseline": 36407994,
+      "actual": 36407994,
+      "rank": 1
+    },
+    {
+      "q": "Moturi sector coverage",
+      "expected": 36407994,
+      "baseline": 36407994,
+      "actual": 36407994,
+      "rank": 1
+    },
+    {
+      "q": "comparing public with privately owned healthcare",
+      "expected": 36407994,
+      "baseline": 41807020,
+      "actual": 36407994,
+      "rank": 1
+    },
+    {
+      "q": "private providers versus government facilities",
+      "expected": 36407994,
+      "baseline": 36407994,
+      "actual": 36407994,
+      "rank": 1
+    },
+    {
+      "q": "which clinics take insurance",
+      "expected": 38637821,
+      "baseline": 38637821,
+      "actual": 38637821,
+      "rank": 1
+    },
+    {
+      "q": "Kazungu facilities",
+      "expected": 38637821,
+      "baseline": 38637821,
+      "actual": 38637821,
+      "rank": 1
+    },
+    {
+      "q": "availability of contracted services",
+      "expected": 38637821,
+      "baseline": 38637821,
+      "actual": 38637821,
+      "rank": 1
+    },
+    {
+      "q": "how much of the population lives near NHIF providers",
+      "expected": 38637821,
+      "baseline": 38637821,
+      "actual": 38637821,
+      "rank": 1
+    },
+    {
+      "q": "access to emergency departments nationally",
+      "expected": 41807020,
+      "baseline": 41807020,
+      "actual": 41807020,
+      "rank": 1
+    },
+    {
+      "q": "the emergency department within sixty minutes",
+      "expected": 41807020,
+      "baseline": 41807020,
+      "actual": 41807020,
+      "rank": 1
+    },
+    {
+      "q": "Surapaneni emergency reach",
+      "expected": 41807020,
+      "baseline": 41807020,
+      "actual": 41807020,
+      "rank": 1
+    },
+    {
+      "q": "public ED services in Kenya",
+      "expected": 41807020,
+      "baseline": 41807020,
+      "actual": 41807020,
+      "rank": 1
+    },
+    {
+      "q": "What did traffic add to an urban journey?",
+      "expected": 32161711,
+      "baseline": 32161711,
+      "actual": 32161711,
+      "rank": 1
+    },
+    {
+      "q": "Nairobi congestion at peak hours",
+      "expected": 32161711,
+      "baseline": 32161711,
+      "actual": 32161711,
+      "rank": 1
+    },
+    {
+      "q": "Fraser emergency hospitals",
+      "expected": 32161711,
+      "baseline": 32161711,
+      "actual": 32161711,
+      "rank": 1
+    },
+    {
+      "q": "road delays in the capital",
+      "expected": 32161711,
+      "baseline": 32161711,
+      "actual": 32161711,
+      "rank": 1
+    },
+    {
+      "q": "Moisi severe disease",
+      "expected": 21346921,
+      "baseline": 21346921,
+      "actual": 21346921,
+      "rank": 1
+    },
+    {
+      "q": "Did hospital admissions decline with distance?",
+      "expected": 21346921,
+      "baseline": 21346921,
+      "actual": 21346921,
+      "rank": 1
+    },
+    {
+      "q": "children admitted to hospital in Kilifi",
+      "expected": 21346921,
+      "baseline": 35468754,
+      "actual": 21346921,
+      "rank": 1
+    },
+    {
+      "q": "severe disease surveillance by vehicle",
+      "expected": 21346921,
+      "baseline": 21346921,
+      "actual": 21346921,
+      "rank": 1
+    },
+    {
+      "q": "Malawi Tanzania Nigeria and Kenya",
+      "expected": 31992319,
+      "baseline": 31992319,
+      "actual": 31992319,
+      "rank": 1
+    },
+    {
+      "q": "do poor families deliver at hospital",
+      "expected": 31992319,
+      "baseline": 31992319,
+      "actual": 31992319,
+      "rank": 1
+    },
+    {
+      "q": "birth and poverty research",
+      "expected": 31992319,
+      "baseline": 31992319,
+      "actual": 31992319,
+      "rank": 1
+    },
+    {
+      "q": "Where does wealth affect childbirth?",
+      "expected": 31992319,
+      "baseline": 31992319,
+      "actual": 31992319,
+      "rank": 1
+    },
+    {
+      "q": "cancer screening rates",
+      "expected": null,
+      "baseline": null,
+      "actual": null,
+      "rank": null
+    },
+    {
+      "q": "private banking in Nairobi",
+      "expected": null,
+      "baseline": 32161711,
+      "actual": null,
+      "rank": null
+    },
+    {
+      "q": "NHIF monthly subscription price",
+      "expected": null,
+      "baseline": 38637821,
+      "actual": null,
+      "rank": null
+    },
+    {
+      "q": "walking to secondary school",
+      "expected": null,
+      "baseline": 32933501,
+      "actual": null,
+      "rank": null
+    },
+    {
+      "q": "vaccine side effects",
+      "expected": null,
+      "baseline": 32933501,
+      "actual": null,
+      "rank": null
+    },
+    {
+      "q": "nutrition among infants",
+      "expected": null,
+      "baseline": null,
+      "actual": null,
+      "rank": null
+    },
+    {
+      "q": "hospital electricity consumption",
+      "expected": null,
+      "baseline": null,
+      "actual": null,
+      "rank": null
+    },
+    {
+      "q": "latest stock prices",
+      "expected": null,
+      "baseline": null,
+      "actual": null,
+      "rank": null
+    },
+    {
+      "q": "mortality from malaria",
+      "expected": null,
+      "baseline": null,
+      "actual": null,
+      "rank": null
+    },
+    {
+      "q": "HIV treatment outcomes",
+      "expected": null,
+      "baseline": null,
+      "actual": null,
+      "rank": null
+    },
+    {
+      "q": "public transport fares",
+      "expected": null,
+      "baseline": 32933501,
+      "actual": null,
+      "rank": null
+    },
+    {
+      "q": "congestion in Mombasa ports",
+      "expected": null,
+      "baseline": 32161711,
+      "actual": null,
+      "rank": null
+    }
+  ]
+}

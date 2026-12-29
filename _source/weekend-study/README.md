@@ -30,3 +30,7 @@ For the web edition, install lz-string 1.4.4 in Node and run node share.cjs. The
 ## Data
 
 The 47 county rows are copied from the [atlas aggregates](../../projects/kenya-facilities/counties.csv). Adapted from the [Kenya Ministry of Health register via openAFRICA](https://open.africa/dataset/kenya-master-health-facility-list-2020) and [geoBoundaries](https://www.geoboundaries.org/) Kenya ADM1, with source snapshots and attribution in the [pipeline notes](../kenya-facilities/README.md). No patient records. Boundary vintage is uncertain. Counts represent registry entries, including 46 without a code.
+
+## Spatial regression
+
+[Rendered analysis](../../projects/weekend-study/spatial-model.html) · [Model estimates](../../projects/weekend-study/spatial-model.csv). Run Quarto on spatial-model.qmd from this directory for the complete regression report. The portfolio version uses the rendered report body with a lightweight responsive stylesheet. Source and checks are in spatial-error.R and the weekend-study workflow. This is an ecological analysis of register flags in May 2020.

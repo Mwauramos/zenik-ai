@@ -22,3 +22,7 @@ The two-page Atlas evidence brief yielded text on both pages. The second page re
 ## Scope
 
 The ten Node test groups cover both replay sets, malformed or withdrawn records, duplicate URLs, inverted index reconstruction, claim and identifier checks, synthesis references, sentence extraction, request construction, CSV safety and topic classification. Provider parsing includes fixtures. No hosted CI, paid model, accuracy guarantee, independent clinical assessment or external peer review is claimed.
+
+## Search regression replay
+
+[Current replay](evidence/replay.json) ranks all 32 known studies' queries correctly across eight records and declines 12/12 unrelated searches. The search now expands ED, clarifies childhood vaccine sites and rejects selected out-of-scope terms. Rules were developed after inspecting these queries. This is regression evidence only. Lexical exclusions can suppress valid mixed-topic searches. External provider search is separate. Run node --test test.cjs to replay both historical and current versions.

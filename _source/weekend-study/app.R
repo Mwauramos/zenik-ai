@@ -1,5 +1,10 @@
 library(shiny)
 source("analysis.R",local=TRUE)
+# Share one coordinate system between base graphics and Shiny's hit test.
+plot_data <- function(x, y) {
+  stopifnot(length(x) == nrow(d), length(y) == nrow(d))
+  data.frame(x=100*x, y=100*y, county=d$county)
+}
 ui <- fluidPage(
   tags$head(tags$style(HTML("
   body{background:#f6f5fb;color:#212343;font:16px/1.6 Arial,sans-serif}
@@ -10,6 +15,17 @@ ui <- fluidPage(
   .sheet{background:white;border:1px solid #dad8e6;padding:20px;margin-top:16px;border-radius:10px}
   .verdict{font:25px/1.45 Georgia,serif;color:#4e379b;margin:15px 0}
   .aside{font-size:14px;color:#53536a}
+  .shiny-plot-output{background:white;border-radius:6px}
+  .sheet{min-width:0;overflow-x:auto}
+  input[type=radio]{accent-color:#6244bb}
+  @media(max-width:650px){.container-fluid{padding:14px}.sheet{padding:12px}.verdict{font-size:21px}}
+  @media(prefers-color-scheme:dark){
+   body{background:#161625;color:#f2f0ff}
+   .sheet,.form-control{background:#23233a;color:#f2f0ff;border-color:#535371}
+   .aside{color:#cbcbe2}.labeltop,.verdict,a,a:hover{color:#c7b8ff}
+   .table-striped>tbody>tr:nth-of-type(odd){background:#30304c}
+   .table>tbody>tr>td,.table>thead>tr>th{border-color:#535371}
+  }
   "))),
   div(class="labeltop","KENYA  /  COUNTY STUDY     01"),
   h1("Do neighbouring counties report similar hours?"),
@@ -31,26 +47,28 @@ server <- function(input,output,session){
     W <- weights(input$rule=="all")
     x <- d[[input$indicator]]/d$entries
     i <- match(input$county,d$county)
-    list(x=x,y=drop(W%*%x),i=i,nb=which(W[i,]>0),score=moran(x,W))
+    y <- drop(W%*%x)
+    list(x=x,y=y,points=plot_data(x,y),i=i,nb=which(W[i,]>0),score=moran(x,W))
   })
   output$headline <- renderText({a<-current();sprintf("%s %.1f%%",input$county,100*a$x[a$i])})
   output$near <- renderText({a<-current();sprintf("Mean of %d neighbours %.1f%%",length(a$nb),100*a$y[a$i])})
   output$global <- renderText({sprintf("Global Moran’s I = %.3f across 47 counties. Click a point to focus on it.",current()$score)})
   observeEvent(input$pick,{
     a<-current()
-    hit<-nearPoints(data.frame(x=a$x,y=a$y,county=d$county),input$pick,xvar="x",yvar="y",maxpoints=1)
+    hit<-nearPoints(a$points,input$pick,xvar="x",yvar="y",maxpoints=1)
     if(nrow(hit))updateSelectInput(session,"county",selected=hit$county[1])
   })
   output$scatter <- renderPlot({
-    a<-current();x<-100*a$x;y<-100*a$y
-    par(mar=c(4.5,4.4,1,1),fg="#434261",col.axis="#434261")
-    plot(x,y,type="n",xlab="County (%)",ylab="Neighbour mean (%)",xlim=c(0,60),ylim=c(0,60))
+    a<-current();x<-a$points$x;y<-a$points$y
+    par(bg="white",mar=c(4.5,4.4,1,1),fg="#434261",col.axis="#434261")
+    upper <- max(60,10*ceiling(max(x,y)/10))
+    plot(x,y,type="n",xlab="County (%)",ylab="Neighbour mean (%)",xlim=c(0,upper),ylim=c(0,upper))
     abline(h=mean(x),v=mean(x),col="#afaec5",lty=2)
     abline(lm(y~x),col="#514295",lwd=2)
     points(x,y,pch=21,col="white",bg="#999eb9",cex=1.5)
     points(x[a$nb],y[a$nb],pch=21,col="white",bg="#6638b7",cex=1.9)
     points(x[a$i],y[a$i],pch=21,bg="#ea6636",col="white",cex=2.3)
-    text(x[a$i],y[a$i],input$county,pos=if(x[a$i]>30)2 else 4,cex=.9)
+    text(x[a$i],y[a$i],input$county,pos=if(x[a$i]>upper/2)2 else 4,cex=.9)
   },res=96)
   output$neighbours <- renderTable({
     a<-current();j<-c(a$i,a$nb)

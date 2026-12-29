@@ -25,3 +25,11 @@ class Trial(unittest.TestCase):
     with self.assertRaises(ValueError):combine([dict(self.data,transcript='unexpected')])
  def test_wrong_build(self):
     with self.assertRaises(ValueError):combine([dict(self.data,build='other')])
+
+ def test_new_engines(self):
+    w=dict(self.data,version=5,engine="whisper-tiny.en",locale_requested="en")
+    self.assertEqual(combine([w])['engine'],"whisper-tiny.en")
+    self.assertEqual(combine([self.data])['engine'],"browser")
+    with self.assertRaises(ValueError): combine([w,dict(self.data,session='1'*32)])
+    with self.assertRaises(ValueError): combine([dict(w,locale_requested="en-KE")])
+    with self.assertRaises(ValueError): combine([dict(w,engine="unknown")])

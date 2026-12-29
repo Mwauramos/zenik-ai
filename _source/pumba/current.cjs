@@ -4,7 +4,7 @@ const html=read('public/index.html'),s=html.split('<script>')[1].split('</script
 assert.ok(html.includes('sha256-'+crypto.createHash('sha256').update(s).digest('base64')))
 assert.ok(!html.includes('fetch('))
 new vm.Script(s)
-vm.runInNewContext(s.slice(0,s.indexOf('const $='))+'let last=null;'+s.slice(s.indexOf('function tokens'),s.indexOf('function choices'))+lab.slice(0,lab.indexOf('function refresh'))+`
+vm.runInNewContext(s.slice(0,s.indexOf('const $='))+'let last=null;'+s.slice(s.indexOf('function tokens'),s.indexOf('function choices'))+lab.slice(0,lab.indexOf('let labLocal'))+`
 for (const d of docs){
  resetChat()
  assert.equal(converse(d.name)[1],d.links,d.name)

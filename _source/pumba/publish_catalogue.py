@@ -70,6 +70,13 @@ function issue(e){
  localNote.textContent='Loading Whisper… No microphone access yet.'"""),
                 ("localNote.textContent=note", "localNote.textContent=note;$('#status').textContent=note"),
                 ("$('#status').textContent='Local voice ready.'", "$('#status').textContent='Ready. Choose Dictate one message or Start voice conversation.'"))
+        shutil.copyfile(d/'catalogue-lab.js',d/'lab.js')
+        replace(d/'panel.html', ('<div id="support"', '<div class="row"><button id="trialLocal">Use on-device Whisper</button><button id="trialLoad" hidden>Load Whisper on this device</button></div><div id="support"'),
+            ('Your browser may send audio to its speech provider.', 'Browser recognition may send speech to a provider. Whisper processes speech locally after download. Save and clear the test before switching methods.'))
+        replace(d/'local-voice.js',("resetDecoder('Browser recognition selected.');return","resetDecoder('Browser recognition selected.');refresh();return"),
+            ("localNote.textContent=note;","localNote.textContent=note;refresh();"),
+            ("w.postMessage({})","w.postMessage({});refresh()"),
+            ("localReady=true","localReady=true;if(!attempts.length&&!listening)labLocal=true;refresh()"))
         replace(d/'lab.js',('Invoice Document','Invoice Intelligence'),
                 ('Find Kenya health surveillance','Show me the facility map'),
                 ('Kenya Health Surveillance','Kenya Health Facility Atlas'),

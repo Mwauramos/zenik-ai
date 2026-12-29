@@ -19,13 +19,20 @@ def combine(sessions,manifest=None):
     build=manifest['build'] if manifest else 'pumba-8'
 
     seen=set()
+    methods=set()
     totals=Counter(dict.fromkeys('sessions completed recognized correct attempts words errors'.split(),0))
     failures=Counter()
     durations=[]
     by_prompt=[dict(prompt=i+1,attempts=0,recognized=0,correct=0) for i in range(len(prompts))]
     for s in sessions:
-        fields(s,'version build session locale_requested runs attempts')
-        check(s['version']==4 and s['build']==build and s['locale_requested']=='en-KE')
+        check(isinstance(s,dict))
+        modern=s.get('version')==5
+        fields(s,'version build session locale_requested runs attempts'+(' engine' if modern else ''))
+        method=s.get('engine','browser')
+        check(method in ('browser','whisper-tiny.en'))
+        methods.add(method)
+        if len(methods)>1:raise ValueError('Analyse browser and Whisper sessions separately.')
+        check(s['version'] in (4,5) and s['build']==build and s['locale_requested']==('en' if method=='whisper-tiny.en' else 'en-KE'))
         check(isinstance(s['session'],str) and re.fullmatch('[0-9a-f]{32}',s['session']))
         if s['session'] in seen:raise ValueError('Repeated session. Keep only its most complete export.')
         seen.add(s['session'])
@@ -58,7 +65,7 @@ def combine(sessions,manifest=None):
         totals.update(sessions=1,completed=int(i==len(prompts)),recognized=i,attempts=len(attempts))
     check(seen)
     def ratio(a,b):return totals[a]/totals[b] if totals[b] else None
-    return dict(totals=totals,unrecognized=failures,wer=ratio('errors','words'),routing=ratio('correct','recognized'),
+    return dict(engine=next(iter(methods)),totals=totals,unrecognized=failures,wer=ratio('errors','words'),routing=ratio('correct','recognized'),
                 correct_per_attempt=ratio('correct','attempts'),median_recognized_capture_ms=median(durations) if durations else None,by_prompt=by_prompt)
 if __name__=='__main__':
     try:print(json.dumps(combine([json.loads(Path(p).read_text(encoding='utf-8-sig')) for p in sys.argv[1:]]),indent=2))

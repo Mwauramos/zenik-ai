@@ -1,4 +1,15 @@
-# Phase 8 | Voice trial
+# Guided microphone trial
+
+[Open the 12 prompts](https://mwauramos.github.io/zenik-ai/projects/pumba/#lab). Participation is voluntary. Speak only the displayed prompts and keep results private.
+
+1. Choose browser recognition or on-device Whisper in the trial panel. Browser recognition requests Kenyan English and may send audio to the browser provider. For local recognition choose **Use on-device Whisper** then **Load Whisper on this device**. Allow the model download and wait for Ready.
+2. Tap **Record one prompt** and read the sentence once. Retry failed prompts without resetting. Each attempt counts, including cancellation. Stop at any time by closing the panel.
+3. **Save results** downloads an anonymous JSON session. It contains timing, counts and route labels. Audio and transcript text are excluded. Save before clearing. A new method requires a separate session. Clear test before handing the device to another participant.
+4. Run `python speech_report.py file1.json file2.json` locally on exports from the same build and recognition method. Configuration changes, mixed methods and repeated session IDs are rejected. Only the most complete export of each session should be used. A session is not a unique speaker.
+
+Version 5 distinguishes browser recognition from local English Whisper. Version 4 is read as browser recognition. Avoid drawing conclusions about accents or noise from scripted replays. The historical instructions below refer to the original browser-only release.
+
+## Historical Phase 8 trial
 
 No live speaker measurements have been collected. This is a scripted usability check. Each speaker should participate voluntarily on their own device. Do not record personal information. The browser may send sound to its speech service. The receptionist has no audio upload endpoint.
 

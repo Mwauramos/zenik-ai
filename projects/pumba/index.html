@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MZHVogCBU3GScOetTnLsIirxT49yv7wXpgszdbEWIv8='; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Pumba · ZENIK.AI Voice Receptionist</title>
+<link rel="icon" href="data:,"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vY4vAGCDsSsKG01XNzuRAm1GxO/bK0uE6hBDQ/4b9ms='; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Pumba · ZENIK.AI Voice Receptionist</title>
 <style>
 :root{--bg:#f3f5f0;--panel:#fff;--ink:#132f30;--soft:#546866;--edge:#d7e0db;--green:#006151;--pale:#e0f4ec;color-scheme:light}
 :root.dark{--bg:#0b191b;--panel:#132629;--ink:#eef8f4;--soft:#b2c9c5;--edge:#344c4b;--green:#7fe6c3;--pale:#203e39;color-scheme:dark}
@@ -86,8 +86,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 <details id="lab" style="border:1px solid var(--edge);border-radius:16px;margin-top:16px;background:var(--panel)">
 <summary style="padding:16px;color:var(--green);font-weight:bold;cursor:pointer">Speech recognition trial · 12 guided prompts</summary>
 <div style="padding:0 16px 18px">
-<div id="support" role="status"></div>
-<p>Read only the displayed sentence. Your browser may send audio to its speech provider. The export excludes audio and transcripts. Closing this panel stops capture.</p>
+<div class="row"><button id="trialLocal">Use on-device Whisper</button><button id="trialLoad" hidden>Load Whisper on this device</button></div><div id="support" role="status"></div>
+<p>Read only the displayed sentence. Browser recognition may send speech to a provider. Whisper processes speech locally after download. Save and clear the test before switching methods. The export excludes audio and transcripts. Closing this panel stops capture.</p>
 <div style="padding:16px;background:var(--pale);border-radius:12px">
 <div id="step" class="label"></div><progress aria-label="Prompts completed" style="width:100%;accent-color:var(--green)" id="meter" max="12" value="0"></progress>
 <h2 style="margin:10px 0" id="guide"></h2>
@@ -312,13 +312,13 @@ function resetDecoder(note){
  if(decoder)decoder.terminate()
  decoder=null;localReady=false;localJob=null
  localButton.textContent='Enable local voice'
- localNote.textContent=note;$('#status').textContent=note
+ localNote.textContent=note;refresh();$('#status').textContent=note
  $('#language').hidden=false
 }
 localButton.onclick=()=>{
  if(decoder){
   endCall();stop()
-  resetDecoder('Browser recognition selected.');return
+  resetDecoder('Browser recognition selected.');refresh();return
  }
  if(location.protocol==='file:'){localNote.textContent='Use the hosted demo or launch.py for local voice.';return}
  if(!confirm('Download the English Whisper model and runtime from Hugging Face and jsDelivr (about 60 MB)? Speech input is processed on this device. Spoken replies may use your browser’s online voice.'))return
@@ -341,7 +341,7 @@ localButton.onclick=()=>{
   if(w!==decoder)return
   if(data.progress!=null){localNote.textContent='Loading '+data.file+' · '+data.progress+'%';return}
   if(data.ready){
-   clearTimeout(loadTimer);localReady=true
+   clearTimeout(loadTimer);localReady=true;if(!attempts.length&&!listening)labLocal=true;refresh()
    localButton.textContent='Switch to browser recognition'
    localNote.textContent='Whisper ready · English. Start a conversation or dictate one message.'
    $('#language').hidden=true;$('#voiceResult').textContent=''
@@ -354,7 +354,7 @@ localButton.onclick=()=>{
   if(data.error||!data.text){job.onerror(data.error?'decoder':'no-result');return}
   job.onresult({resultIndex:0,results:[Object.assign([{transcript:data.text}],{isFinal:true})]})
  }
- w.postMessage({})
+ w.postMessage({});refresh()
  }catch{resetDecoder(failure)}
 }
 function voiceEngine(){
@@ -590,14 +590,31 @@ function total(){
 }
 function trialID(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')}
 let trial=trialID()
-function exportData(){return {version:4,build:'catalogue-6d9d8b9bc7e3',session:trial,locale_requested:'en-KE',runs,attempts}}
+let labLocal=false
+const chooseLocal=$('#trialLocal')
+function trialEngine(){return labLocal?(typeof localReady!=='undefined'&&localReady?LocalSpeech:null):window.SpeechRecognition||window.webkitSpeechRecognition}
+chooseLocal.onclick=()=>{
+ if(attempts.length||listening)return
+ labLocal=!labLocal
+ refresh()
+}
+$('#trialLoad').onclick=()=>{
+ if(!listening&&!decoder)localButton.click()
+}
+function exportData(){return {version:5,engine:labLocal?'whisper-tiny.en':'browser',build:'catalogue-6d9d8b9bc7e3',session:trial,locale_requested:labLocal?'en':'en-KE',runs,attempts}}
 function refresh(){
  let s=total(),n=s.completed
  $('#guide').textContent=n===prompts.length?'Session complete':prompts[n][0]
  $('#step').textContent=n===prompts.length?'All prompts complete':'Read aloud · '+(n+1)+' of '+prompts.length
  $('#meter').value=n
- const available=window.SpeechRecognition||window.webkitSpeechRecognition
+ const available=trialEngine()
+ chooseLocal.textContent=labLocal?'Use browser recognition':'Use on-device Whisper'
+ chooseLocal.disabled=!!attempts.length||!!listening
+ $('#trialLoad').hidden=!labLocal||!!available
+ $('#trialLoad').disabled=typeof decoder!=='undefined'&&!!decoder
+ $('#trialLoad').textContent=$('#trialLoad').disabled?'Preparing Whisper…':'Load Whisper on this device'
  $('#support').textContent=available?'Speech interface detected · English (Kenya) requested. Recognition depends on your device.':'No speech interface detected. Use a supported browser, or record this limitation below.'
+ if(labLocal)$('#support').textContent=available?'On-device Whisper · English · Ready':'On-device Whisper · Load the model before recording.'
  $('#result').textContent=''
  const ratio=(a,b)=>b?a+' / '+b:'—'
  for(const [label,value] of [['Recognised',ratio(n,s.attempts)],['Correct routes',ratio(s.correct_routes,n)],['Correct / attempts',ratio(s.correct_routes,s.attempts)],['Word error rate',n?(100*s.word_error_rate).toFixed(1)+'%':'—']]){
@@ -610,7 +627,8 @@ function refresh(){
  for(const a of attempts)if(a.kind!=='recognized')failures[a.kind]=(failures[a.kind]||0)+1
  $('#failures').textContent=Object.entries(failures).map(([k,v])=>k+' × '+v).join(' · ')
  $('#capture').textContent=available?'Record one prompt':'Log unsupported browser'
- $('#capture').disabled=n===prompts.length
+ if(labLocal)$('#capture').textContent='Record one prompt'
+ $('#capture').disabled=n===prompts.length||(labLocal&&!available)
  $('#export').disabled=!attempts.length
 }
 function closeLabMic(){
@@ -635,16 +653,24 @@ function finish(kind,raw=''){
 let started=0
 $('#capture').onclick=()=>{
  if(listening){finish('cancelled');return}
- const R=window.SpeechRecognition||window.webkitSpeechRecognition
+ const R=trialEngine()
+ if(labLocal&&!R){refresh();return}
  if(!R){attempts.push({prompt:runs.length+1,kind:'unsupported',elapsed_ms:0});refresh();$('#heard').textContent='Unsupported browser logged. Save results and try another browser.';return}
- if(!confirm('Use the microphone for this prompt? Your browser may process audio online. Read only the displayed words.'))return
+ if(!confirm(labLocal?'Record this one prompt using on-device Whisper? Read only the displayed sentence.':'Use the microphone for this prompt? Your browser may process audio online. Read only the displayed words.'))return
  endCall();stop();$('#status').textContent='Chat microphone off'
  started=performance.now()
  try{
- const r=listening=new R();r.lang='en-KE';r.interimResults=false;r.continuous=false
- $('#export').disabled=true;$('#capture').textContent='Cancel';$('#heard').textContent='Starting microphone…';r.onaudiostart=()=>{if(r===listening)$('#heard').textContent='Listening…'}
+ const r=listening=new R();r.lang=labLocal?'en':'en-KE';r.interimResults=false;r.continuous=false
+ chooseLocal.disabled=true;$('#export').disabled=true;$('#capture').textContent='Cancel';$('#heard').textContent='Starting microphone…';r.onaudiostart=()=>{if(r===listening)$('#heard').textContent='Listening…'}
+ r.onspeechstart=()=>{if(r===listening)$('#heard').textContent='Speech detected…'}
+ r.processing=()=>{
+   if(r!==listening)return
+   $('#heard').textContent='Transcribing on device…'
+   clearTimeout(timer)
+   timer=setTimeout(()=>{if(r===listening)finish('timeout')},45000)
+ }
  r.onresult=e=>{if(r===listening){const row=e.results&&e.results[0];finish('recognized',row&&row[0]&&row[0].transcript||'')}}
- r.onerror=e=>{if(r===listening)finish(['not-allowed','no-speech','network','audio-capture','language-not-supported'].includes(e.error)?e.error:'error')}
+ r.onerror=e=>{if(r!==listening)return; if(labLocal){finish(({'NotAllowedError':'not-allowed','NotFoundError':'audio-capture','no-speech':'no-speech','no-result':'no-result'})[e.name||e]||'error');return} finish(['not-allowed','no-speech','network','audio-capture','language-not-supported'].includes(e.error)?e.error:'error')}
  r.onend=()=>{if(r===listening)finish('no-result')}
  timer=setTimeout(()=>{if(r===listening)finish('timeout')},20000)
  r.start()

@@ -5,7 +5,7 @@ A portfolio receptionist for Amos Mwaura. The public demo reads a snapshot of th
 
 The historical evaluation used the 31-card catalogue from commit `0cefefc1d929c5036abbc2447fab81c16a2a4bc8`. On 40 scripted text conversations, 34 reached the expected final route, up from 22 with Phase 6. The same developer wrote the tests and rules. Six misses are documented. No human speech or telephone accuracy has been measured. The code includes provider adapters and a temporary scheduling demonstration.
 
-[Microphone trial and deployment guide](TRIAL.md) · [Start the voice test](public/index.html#lab)
+[Microphone trial and deployment guide](TRIAL.md) · [Start the voice test](https://mwauramos.github.io/zenik-ai/projects/pumba/#lab)
 
 ## Rebuild the public catalogue
 
@@ -77,3 +77,9 @@ Install pyarrow, soundfile and playwright, set CHROME_BIN to Chromium and run `p
 [Three virtual input checks](evidence/capture.json) use LibriSpeech sample rows 23, 24 and 27. Run `python capture_replay.py PRIVATE_DIR` with the speech replay cache, Chromium, PyArrow, Playwright and FFmpeg. The test sends a temporary WAV to Chromium's virtual audio input. It checks the real microphone API path, audio gate, local Whisper worker, editable transcript and explicit Send action. All three clips reached the chat after confirmation. The comparison ignores punctuation, case and spacing. This functional sample overlaps the original replay. It measures neither physical recording quality nor real multi-turn reception.
 
 Run `python check_fallback.py` to simulate network failure, missing transcript and denied permission. The first two offer an optional on-device retry. Denied permission shows settings guidance. Cancelling a download leaves the microphone off.
+
+## Guided trial with local recognition
+
+The [guided microphone trial](https://mwauramos.github.io/zenik-ai/projects/pumba/#lab) can now run with browser recognition or on-device Whisper. The method is locked after the first attempt. Save results and clear the trial before changing methods. See [trial instructions](TRIAL.md). Exports omit recordings and transcripts.
+
+The current generator uses catalogue-lab.js while the original lab.js preserves the historical release. Run `python capture_replay.py PRIVATE_DIR --trial` to test a virtual microphone, local recognition, method locking, export validation and reset. This is one replay of a public reading sample, not a measure of project routing accuracy. Voluntary human trials are pending.

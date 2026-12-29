@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 SITE = Path(__file__).resolve().parents[2] / "projects/pumba"
 
 
-def replay(cache, index):
+def replay(cache, index, trial=False):
     clip = pq.read_table(cache / 'speech.parquet').slice(index, 1).to_pylist()[0]
     def serve(route):
         for prefix, folder in [('http://localhost/',SITE),('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/',cache),('https://huggingface.co/Xenova/whisper-tiny.en/resolve/main/',cache/'whisper')]:
@@ -26,6 +26,27 @@ def replay(cache, index):
         page=ctx.new_page()
         page.on('dialog',lambda d:d.accept())
         page.goto('http://localhost/')
+        if trial:
+            from speech_report import combine
+            page.set_viewport_size({'width':390,'height':844})
+            page.click('#lab summary')
+            page.click('#trialLocal')
+            page.click('#trialLoad')
+            page.locator('#support').filter(has_text='Ready').wait_for(timeout=90000)
+            page.click('#capture')
+            page.locator('#heard').filter(has_text='Heard').wait_for(timeout=70000)
+            assert page.is_disabled('#trialLocal')
+            with page.expect_download() as download:
+                page.click('#export')
+            report = json.loads(Path(download.value.path()).read_text())
+            assert combine([report])['engine']=='whisper-tiny.en'
+            assert len(report['attempts'])==len(report['runs'])==1
+            assert 'transcript' not in json.dumps(report)
+            page.click('#clear')
+            assert not page.is_disabled('#trialLocal')
+            page.click('#trialLocal')
+            assert page.is_disabled('#export')
+            return dict(virtual_trial=True,recognized=True,export_valid=True)
         page.click('#localVoice')
         page.locator('#localNote').filter(has_text='Whisper ready').wait_for(timeout=90000)
         page.click('#mic')
@@ -44,5 +65,7 @@ def replay(cache, index):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('cache',type=Path)
-    cache=parser.parse_args().cache.resolve()
-    print(json.dumps([replay(cache,i) for i in (23,24,27)],indent=2))
+    parser.add_argument('--trial',action='store_true')
+    args=parser.parse_args()
+    cache=args.cache.resolve()
+    print(json.dumps(replay(cache,27,True) if args.trial else [replay(cache,i) for i in (23,24,27)],indent=2))

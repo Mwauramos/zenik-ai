@@ -61,6 +61,11 @@
       <p>On 94 Indonesian receipts, RapidOCR with spatial matching recovered 67 of 92 labelled totals and 26 of 42 tax amounts. Tesseract with text rules recovered 28 totals and five tax amounts on the same receipts.</p>
       <p>Both the reader and the matching rules changed. This separate experiment cannot establish performance across invoice suppliers. <a href="https://github.com/Mwauramos/invoice-document-intelligence/blob/main/docs/cord-validation.md">See the receipt comparison and scoring rules</a></p>
     </section>
+    <section aria-labelledby="merchants">
+      <h2 id="merchants">When should the reader leave a total blank?</h2>
+      <p>I selected 60 SROIE receipts with distinct company labels. Of the 57 with a scorable total, both methods got 34 right. Giving priority to clearly labelled totals and declining conflicting values cut wrong answers from nine to three. Blanks rose from 14 to 20.</p>
+      <p>Company labels can include spelling variants. This test covers receipts and does not establish accuracy across invoice suppliers. <a href="https://github.com/Mwauramos/invoice-document-intelligence/blob/main/docs/merchant-check.md">Review the sampling and results</a></p>
+    </section>
     <section aria-labelledby="review">
       <h2 id="review">Human review and limitations</h2>
       <p>Reviewers inspect evidence boxes and OCR confidence, correct or reject fields, and record a decision before export. The original extraction remains available beside its revisions.</p>

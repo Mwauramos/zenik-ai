@@ -1,0 +1,34 @@
+[
+  {
+    "study": "Li et al. 2014",
+    "pmid": "24523469",
+    "hiv": 10,
+    "comparison": 10,
+    "scope": "Saliva",
+    "total": 20
+  },
+  {
+    "study": "Kistler et al. 2015",
+    "pmid": "26297584",
+    "hiv": 37,
+    "comparison": 37,
+    "scope": "Saliva and plaque",
+    "total": 74
+  },
+  {
+    "study": "Li et al. 2021",
+    "pmid": "34336719",
+    "hiv": 30,
+    "comparison": 15,
+    "scope": "Throat swabs",
+    "total": 45
+  },
+  {
+    "study": "Meng et al. 2023",
+    "pmid": "36511710",
+    "hiv": 5,
+    "comparison": 12,
+    "scope": "Saliva and intestinal sites",
+    "total": 17
+  }
+]

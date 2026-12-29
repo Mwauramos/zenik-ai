@@ -1,0 +1,538 @@
+{
+  "curves": {
+    "All participants": [
+      {
+        "day": 0,
+        "at_risk": 2139,
+        "events": 0,
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      {
+        "day": 50,
+        "at_risk": 2136,
+        "events": 4,
+        "estimate": 0.99813,
+        "lower": 0.995025,
+        "upper": 0.999298
+      },
+      {
+        "day": 100,
+        "at_risk": 2130,
+        "events": 8,
+        "estimate": 0.996259,
+        "lower": 0.992534,
+        "upper": 0.998128
+      },
+      {
+        "day": 150,
+        "at_risk": 2105,
+        "events": 22,
+        "estimate": 0.989689,
+        "lower": 0.984382,
+        "upper": 0.993199
+      },
+      {
+        "day": 200,
+        "at_risk": 2080,
+        "events": 37,
+        "estimate": 0.982616,
+        "lower": 0.976086,
+        "upper": 0.987374
+      },
+      {
+        "day": 250,
+        "at_risk": 2037,
+        "events": 68,
+        "estimate": 0.967933,
+        "lower": 0.959505,
+        "upper": 0.974631
+      },
+      {
+        "day": 300,
+        "at_risk": 2009,
+        "events": 83,
+        "estimate": 0.960782,
+        "lower": 0.951598,
+        "upper": 0.968253
+      },
+      {
+        "day": 350,
+        "at_risk": 1946,
+        "events": 119,
+        "estimate": 0.943477,
+        "lower": 0.93273,
+        "upper": 0.952551
+      },
+      {
+        "day": 400,
+        "at_risk": 1892,
+        "events": 153,
+        "estimate": 0.92687,
+        "lower": 0.914854,
+        "upper": 0.937248
+      },
+      {
+        "day": 450,
+        "at_risk": 1852,
+        "events": 172,
+        "estimate": 0.917509,
+        "lower": 0.904852,
+        "upper": 0.928548
+      },
+      {
+        "day": 500,
+        "at_risk": 1790,
+        "events": 218,
+        "estimate": 0.894619,
+        "lower": 0.880566,
+        "upper": 0.907106
+      },
+      {
+        "day": 550,
+        "at_risk": 1765,
+        "events": 233,
+        "estimate": 0.887091,
+        "lower": 0.872623,
+        "upper": 0.90001
+      },
+      {
+        "day": 600,
+        "at_risk": 1701,
+        "events": 274,
+        "estimate": 0.866359,
+        "lower": 0.85084,
+        "upper": 0.880379
+      },
+      {
+        "day": 650,
+        "at_risk": 1655,
+        "events": 308,
+        "estimate": 0.84895,
+        "lower": 0.832633,
+        "upper": 0.863809
+      },
+      {
+        "day": 700,
+        "at_risk": 1623,
+        "events": 327,
+        "estimate": 0.839169,
+        "lower": 0.822435,
+        "upper": 0.854467
+      },
+      {
+        "day": 750,
+        "at_risk": 1570,
+        "events": 363,
+        "estimate": 0.820456,
+        "lower": 0.802977,
+        "upper": 0.836545
+      },
+      {
+        "day": 800,
+        "at_risk": 1533,
+        "events": 381,
+        "estimate": 0.810989,
+        "lower": 0.793156,
+        "upper": 0.827455
+      },
+      {
+        "day": 850,
+        "at_risk": 1476,
+        "events": 421,
+        "estimate": 0.78972,
+        "lower": 0.771142,
+        "upper": 0.806984
+      },
+      {
+        "day": 900,
+        "at_risk": 1392,
+        "events": 454,
+        "estimate": 0.771744,
+        "lower": 0.752577,
+        "upper": 0.78964
+      },
+      {
+        "day": 950,
+        "at_risk": 1291,
+        "events": 474,
+        "estimate": 0.76039,
+        "lower": 0.740852,
+        "upper": 0.778682
+      },
+      {
+        "day": 1000,
+        "at_risk": 1058,
+        "events": 503,
+        "estimate": 0.741968,
+        "lower": 0.721749,
+        "upper": 0.76097
+      }
+    ],
+    "No baseline symptoms": [
+      {
+        "day": 0,
+        "at_risk": 1769,
+        "events": 0,
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      {
+        "day": 50,
+        "at_risk": 1768,
+        "events": 1,
+        "estimate": 0.999435,
+        "lower": 0.995994,
+        "upper": 0.99992
+      },
+      {
+        "day": 100,
+        "at_risk": 1764,
+        "events": 5,
+        "estimate": 0.997174,
+        "lower": 0.993223,
+        "upper": 0.998823
+      },
+      {
+        "day": 150,
+        "at_risk": 1749,
+        "events": 12,
+        "estimate": 0.993207,
+        "lower": 0.98807,
+        "upper": 0.996137
+      },
+      {
+        "day": 200,
+        "at_risk": 1733,
+        "events": 22,
+        "estimate": 0.987517,
+        "lower": 0.981103,
+        "upper": 0.991763
+      },
+      {
+        "day": 250,
+        "at_risk": 1705,
+        "events": 39,
+        "estimate": 0.977804,
+        "lower": 0.969745,
+        "upper": 0.983734
+      },
+      {
+        "day": 300,
+        "at_risk": 1685,
+        "events": 48,
+        "estimate": 0.972628,
+        "lower": 0.963841,
+        "upper": 0.979303
+      },
+      {
+        "day": 350,
+        "at_risk": 1631,
+        "events": 80,
+        "estimate": 0.954063,
+        "lower": 0.943131,
+        "upper": 0.962935
+      },
+      {
+        "day": 400,
+        "at_risk": 1587,
+        "events": 106,
+        "estimate": 0.938723,
+        "lower": 0.926351,
+        "upper": 0.949075
+      },
+      {
+        "day": 450,
+        "at_risk": 1554,
+        "events": 121,
+        "estimate": 0.929796,
+        "lower": 0.916678,
+        "upper": 0.940915
+      },
+      {
+        "day": 500,
+        "at_risk": 1505,
+        "events": 155,
+        "estimate": 0.90935,
+        "lower": 0.894717,
+        "upper": 0.922038
+      },
+      {
+        "day": 550,
+        "at_risk": 1483,
+        "events": 168,
+        "estimate": 0.901461,
+        "lower": 0.886302,
+        "upper": 0.914698
+      },
+      {
+        "day": 600,
+        "at_risk": 1427,
+        "events": 202,
+        "estimate": 0.880663,
+        "lower": 0.864236,
+        "upper": 0.895225
+      },
+      {
+        "day": 650,
+        "at_risk": 1394,
+        "events": 225,
+        "estimate": 0.866397,
+        "lower": 0.849181,
+        "upper": 0.881786
+      },
+      {
+        "day": 700,
+        "at_risk": 1369,
+        "events": 239,
+        "estimate": 0.857668,
+        "lower": 0.840001,
+        "upper": 0.873534
+      },
+      {
+        "day": 750,
+        "at_risk": 1331,
+        "events": 264,
+        "estimate": 0.841926,
+        "lower": 0.823491,
+        "upper": 0.858604
+      },
+      {
+        "day": 800,
+        "at_risk": 1300,
+        "events": 278,
+        "estimate": 0.833012,
+        "lower": 0.814167,
+        "upper": 0.850126
+      },
+      {
+        "day": 850,
+        "at_risk": 1256,
+        "events": 309,
+        "estimate": 0.813063,
+        "lower": 0.793357,
+        "upper": 0.831095
+      },
+      {
+        "day": 900,
+        "at_risk": 1187,
+        "events": 332,
+        "estimate": 0.797905,
+        "lower": 0.777582,
+        "upper": 0.816596
+      },
+      {
+        "day": 950,
+        "at_risk": 1097,
+        "events": 350,
+        "estimate": 0.785485,
+        "lower": 0.764656,
+        "upper": 0.804713
+      },
+      {
+        "day": 1000,
+        "at_risk": 900,
+        "events": 371,
+        "estimate": 0.769345,
+        "lower": 0.747782,
+        "upper": 0.789331
+      }
+    ],
+    "Baseline symptoms": [
+      {
+        "day": 0,
+        "at_risk": 370,
+        "events": 0,
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      {
+        "day": 50,
+        "at_risk": 368,
+        "events": 3,
+        "estimate": 0.991892,
+        "lower": 0.975074,
+        "upper": 0.997378
+      },
+      {
+        "day": 100,
+        "at_risk": 366,
+        "events": 3,
+        "estimate": 0.991892,
+        "lower": 0.975074,
+        "upper": 0.997378
+      },
+      {
+        "day": 150,
+        "at_risk": 356,
+        "events": 10,
+        "estimate": 0.972794,
+        "lower": 0.950025,
+        "upper": 0.985269
+      },
+      {
+        "day": 200,
+        "at_risk": 347,
+        "events": 15,
+        "estimate": 0.95903,
+        "lower": 0.932957,
+        "upper": 0.975098
+      },
+      {
+        "day": 250,
+        "at_risk": 332,
+        "events": 29,
+        "estimate": 0.920296,
+        "lower": 0.887323,
+        "upper": 0.943924
+      },
+      {
+        "day": 300,
+        "at_risk": 324,
+        "events": 35,
+        "estimate": 0.903597,
+        "lower": 0.868297,
+        "upper": 0.929817
+      },
+      {
+        "day": 350,
+        "at_risk": 315,
+        "events": 39,
+        "estimate": 0.892362,
+        "lower": 0.855632,
+        "upper": 0.920183
+      },
+      {
+        "day": 400,
+        "at_risk": 305,
+        "events": 47,
+        "estimate": 0.86969,
+        "lower": 0.830355,
+        "upper": 0.900452
+      },
+      {
+        "day": 450,
+        "at_risk": 298,
+        "events": 51,
+        "estimate": 0.858228,
+        "lower": 0.817694,
+        "upper": 0.890355
+      },
+      {
+        "day": 500,
+        "at_risk": 285,
+        "events": 63,
+        "estimate": 0.823589,
+        "lower": 0.779873,
+        "upper": 0.859412
+      },
+      {
+        "day": 550,
+        "at_risk": 282,
+        "events": 65,
+        "estimate": 0.817789,
+        "lower": 0.773598,
+        "upper": 0.854174
+      },
+      {
+        "day": 600,
+        "at_risk": 274,
+        "events": 72,
+        "estimate": 0.797418,
+        "lower": 0.751672,
+        "upper": 0.835667
+      },
+      {
+        "day": 650,
+        "at_risk": 261,
+        "events": 83,
+        "estimate": 0.765253,
+        "lower": 0.717387,
+        "upper": 0.806123
+      },
+      {
+        "day": 700,
+        "at_risk": 254,
+        "events": 88,
+        "estimate": 0.750513,
+        "lower": 0.701789,
+        "upper": 0.792473
+      },
+      {
+        "day": 750,
+        "at_risk": 239,
+        "events": 99,
+        "estimate": 0.717784,
+        "lower": 0.667378,
+        "upper": 0.761942
+      },
+      {
+        "day": 800,
+        "at_risk": 233,
+        "events": 103,
+        "estimate": 0.705707,
+        "lower": 0.654745,
+        "upper": 0.750612
+      },
+      {
+        "day": 850,
+        "at_risk": 220,
+        "events": 112,
+        "estimate": 0.678182,
+        "lower": 0.626074,
+        "upper": 0.724669
+      },
+      {
+        "day": 900,
+        "at_risk": 205,
+        "events": 122,
+        "estimate": 0.646907,
+        "lower": 0.59368,
+        "upper": 0.69501
+      },
+      {
+        "day": 950,
+        "at_risk": 194,
+        "events": 124,
+        "estimate": 0.640534,
+        "lower": 0.587098,
+        "upper": 0.688946
+      },
+      {
+        "day": 1000,
+        "at_risk": 158,
+        "events": 132,
+        "estimate": 0.611995,
+        "lower": 0.557348,
+        "upper": 0.662018
+      }
+    ]
+  },
+  "model": [
+    {
+      "term": "age",
+      "hr": 1.1135,
+      "lower": 1.0088,
+      "upper": 1.229,
+      "ph_p": 0.76317
+    },
+    {
+      "term": "symptom",
+      "hr": 1.6384,
+      "lower": 1.3441,
+      "upper": 1.9971,
+      "ph_p": 0.14764
+    },
+    {
+      "term": "cd40",
+      "hr": 0.6822,
+      "lower": 0.6272,
+      "upper": 0.7419,
+      "ph_p": 0.95678
+    }
+  ],
+  "events": 521
+}

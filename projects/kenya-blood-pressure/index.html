@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blood pressure diagnosis · Kenya 2022</title><script src="../../display.js"></script><link rel="stylesheet" href="../../assets/studies.css"></head>
+<body class="bp"><header><a href="../../#projects">← ZENIK.AI</a><nav><a href="results.csv" download>Download CSV</a><a href="https://github.com/Mwauramos/hypertension-risk-factors-kenya">GitHub</a><select id="display-mode" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></nav></header>
+<main><p class="eyebrow">Kenya &nbsp; / &nbsp; Demographic and Health Survey 2022 &nbsp; / &nbsp; Ages 15–49</p>
+<h1>Who reported a high blood pressure diagnosis?</h1>
+<p>Respondents were asked whether a health worker had ever told them they had high blood pressure. The answers reflect previous diagnosis and access to testing. The survey question cannot measure undiagnosed hypertension.</p>
+<div class="stats"><div>Women · Kenya<strong>8.6%</strong></div><div>Men · Kenya<strong>3.0%</strong></div><div>Counties represented<strong>47</strong></div></div>
+<div class="row"><label>County &nbsp; <select id="county"></select></label><label>Survey group &nbsp; <select id="group"><option>Women</option><option>Men</option></select></label></div>
+<div class="grid" aria-live="polite"><section><h2>Reported diagnosis</h2><p>Share of all respondents in the selected group</p><div id="bars"></div>
+<small>Both bars use the same 0–25% scale. Differences are descriptive. No significance tests were performed.</small></section>
+<section><h2>Medication use</h2><p>Among those who reported a diagnosis</p><div id="med"></div></section></div>
+<section><h2>How much can we report?</h2><p>Of 94 county medication estimates, 66 were suppressed and 26 were flagged for caution. Only two appeared without a small-sample warning. Missing figures stay blank in the CSV.</p>
+<small>Published survey bases reflect weighting and rounding. The report uses unweighted counts to flag small samples. Women answered this question in the full questionnaire only.</small></section>
+<footer>KNBS and ICF · Kenya DHS 2022, Volume 1 · <a href="https://www.dhsprogram.com/pubs/pdf/FR380/FR380.pdf#page=525">Table 14.2.1C · Women</a> &nbsp; <a href="https://www.dhsprogram.com/pubs/pdf/FR380/FR380.pdf#page=527">Table 14.2.2C · Men</a></footer></main>
+<script>
+const el=id=>document.getElementById(id);
+fetch('results.csv').then(r=>r.text()).then(t=>{
+ const county=el('county'),group=el('group');
+ const rows=t.trim().split(/\r?\n/).slice(1).map(l=>l.split(','));
+ rows.filter(r=>r[1]==='Women'&&r[0]!=='Kenya').map(r=>r[0]).sort().forEach(k=>county.add(new Option(k,k)));
+ county.value='Mombasa';
+ function update(){
+ const get=k=>rows.find(r=>r[0]===k&&r[1]===group.value),a=get(county.value),b=get('Kenya');
+ el('bars').innerHTML=[a,b].map(r=>'<div class="row"><b>'+r[0]+'</b><strong class="num">'+r[2]+'%</strong></div><div class="track"><div class="'+(r===b?'national':'')+'" style="width:'+4*Number(r[2])+'%"></div></div>').join('')+'<p>Survey base · '+a[3]+' in '+a[0]+' and '+Number(b[3]).toLocaleString('en-US')+' nationally.</p>';
+ const note={Suppressed:'Fewer than 25 unweighted responses. No estimate published.',Caution:'Use caution. Based on 25–49 unweighted responses.',Published:'Published without a small-sample warning.'};
+ el('med').innerHTML='<div class="note"><strong class="num">'+(a[4]?a[4]+'%':'Suppressed')+'</strong> · '+a[0]+'<br>'+note[a[6]]+'</div><p>Kenya · '+b[4]+'% among '+group.value.toLowerCase()+' who reported a diagnosis.</p><small>Published bases · '+a[5]+' in '+a[0]+' and '+b[5]+' nationally.</small>';
+ }
+ county.onchange=group.onchange=update;update()
+}).catch(()=>el('bars').textContent='Data unavailable. Open the GitHub link for the full table.')
+</script></body></html>

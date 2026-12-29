@@ -1,0 +1,97 @@
+county,group,diagnosis_pct,survey_base,medication_pct,diagnosed_base,status
+Mombasa,Women,10.7,493,40.0,53,Caution
+Kwale,Women,4.4,260,,11,Suppressed
+Kilifi,Women,6.3,489,37.9,31,Caution
+Tana River,Women,3.6,79,,3,Suppressed
+Lamu,Women,10.2,54,46.9,5,Caution
+Taita Taveta,Women,18.1,122,12.9,22,Caution
+Garissa,Women,2.3,163,,4,Suppressed
+Wajir,Women,5.9,90,,5,Suppressed
+Mandera,Women,2.9,113,,3,Suppressed
+Marsabit,Women,2.8,72,,2,Suppressed
+Isiolo,Women,5.3,76,,4,Suppressed
+Meru,Women,11.0,488,24.3,53,Caution
+Tharaka Nithi,Women,14.7,131,22.7,19,Caution
+Embu,Women,10.2,180,40.5,18,Caution
+Kitui,Women,4.3,373,,16,Suppressed
+Machakos,Women,11.1,544,26.9,60,Caution
+Makueni,Women,3.7,356,,13,Suppressed
+Nyandarua,Women,11.7,225,21.9,26,Caution
+Nyeri,Women,14.3,261,26.6,37,Caution
+Kirinyaga,Women,20.0,262,16.7,52,Published
+Murang'a,Women,11.6,339,28.5,39,Caution
+Kiambu,Women,7.2,1095,20.5,79,Caution
+Turkana,Women,3.3,172,,6,Suppressed
+West Pokot,Women,2.6,197,,5,Suppressed
+Samburu,Women,1.7,79,,1,Suppressed
+Trans Nzoia,Women,8.3,359,29.4,30,Caution
+Uasin Gishu,Women,11.3,527,23.8,59,Caution
+Elgeyo Marakwet,Women,7.6,116,,9,Suppressed
+Nandi,Women,5.1,332,,17,Suppressed
+Baringo,Women,8.3,193,25.8,16,Caution
+Laikipia,Women,15.6,173,33.6,27,Caution
+Nakuru,Women,8.6,862,23.3,74,Caution
+Narok,Women,5.0,374,,19,Suppressed
+Kajiado,Women,13.1,451,30.6,59,Caution
+Kericho,Women,7.1,372,39.7,26,Caution
+Bomet,Women,7.3,327,18.5,24,Caution
+Kakamega,Women,8.6,652,30.5,56,Caution
+Vihiga,Women,7.5,201,16.9,15,Caution
+Bungoma,Women,9.8,572,50.3,56,Caution
+Busia,Women,3.4,336,,11,Suppressed
+Siaya,Women,3.4,275,,9,Suppressed
+Kisumu,Women,8.9,396,26.3,35,Caution
+Homa Bay,Women,10.3,344,28.2,35,Caution
+Migori,Women,7.2,350,58.9,25,Caution
+Kisii,Women,3.6,463,,17,Suppressed
+Nyamira,Women,6.1,168,,10,Suppressed
+Nairobi,Women,10.7,2157,41.6,230,Published
+Kenya,Women,8.6,16716,32.0,1431,Published
+Mombasa,Men,3.6,442,,16,Suppressed
+Kwale,Men,1.6,209,,3,Suppressed
+Kilifi,Men,3.7,405,,15,Suppressed
+Tana River,Men,3.8,64,,2,Suppressed
+Lamu,Men,3.9,41,,2,Suppressed
+Taita Taveta,Men,4.6,103,,5,Suppressed
+Garissa,Men,1.5,117,,2,Suppressed
+Wajir,Men,2.0,63,,1,Suppressed
+Mandera,Men,0.8,81,,1,Suppressed
+Marsabit,Men,2.5,45,,1,Suppressed
+Isiolo,Men,2.5,55,,1,Suppressed
+Meru,Men,4.4,489,,22,Suppressed
+Tharaka Nithi,Men,4.4,137,,6,Suppressed
+Embu,Men,5.9,176,,10,Suppressed
+Kitui,Men,0.7,312,,2,Suppressed
+Machakos,Men,1.2,480,,6,Suppressed
+Makueni,Men,0.7,279,,2,Suppressed
+Nyandarua,Men,5.4,168,,9,Suppressed
+Nyeri,Men,5.0,235,,12,Suppressed
+Kirinyaga,Men,1.9,191,,4,Suppressed
+Murang'a,Men,3.1,297,,9,Suppressed
+Kiambu,Men,3.1,911,,28,Suppressed
+Turkana,Men,4.4,111,,5,Suppressed
+West Pokot,Men,1.0,150,,2,Suppressed
+Samburu,Men,4.7,51,,2,Suppressed
+Trans Nzoia,Men,1.4,272,,4,Suppressed
+Uasin Gishu,Men,2.8,451,,13,Suppressed
+Elgeyo Marakwet,Men,0.6,110,,1,Suppressed
+Nandi,Men,2.7,265,,7,Suppressed
+Baringo,Men,4.0,165,,7,Suppressed
+Laikipia,Men,4.4,145,,6,Suppressed
+Nakuru,Men,1.2,670,,8,Suppressed
+Narok,Men,3.0,313,,10,Suppressed
+Kajiado,Men,2.5,339,,8,Suppressed
+Kericho,Men,2.2,330,,7,Suppressed
+Bomet,Men,1.2,268,,3,Suppressed
+Kakamega,Men,2.1,532,,11,Suppressed
+Vihiga,Men,5.0,156,,8,Suppressed
+Bungoma,Men,2.6,448,,12,Suppressed
+Busia,Men,3.0,262,,8,Suppressed
+Siaya,Men,2.2,227,,5,Suppressed
+Kisumu,Men,2.1,345,,7,Suppressed
+Homa Bay,Men,5.8,258,,15,Suppressed
+Migori,Men,3.8,246,,9,Suppressed
+Kisii,Men,1.9,326,,6,Suppressed
+Nyamira,Men,3.9,133,,5,Suppressed
+Nairobi,Men,4.3,1777,,77,Suppressed
+Kenya,Men,3.0,13652,31.7,405,Published

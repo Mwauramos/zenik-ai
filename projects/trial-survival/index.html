@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Event-free survival · ACTG 175</title><script src="../../display.js"></script><link rel="stylesheet" href="../../assets/studies.css"></head>
+<body><header><a href="../../#projects">← ZENIK.AI</a><nav><a href="results.json" download>Download data</a><a href="https://github.com/Mwauramos/art-survival-analysis-kenya">GitHub</a><select id="display-mode" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></nav></header>
+<main><p class="eyebrow">Historical trial &nbsp; / &nbsp; ACTG 175 &nbsp; / &nbsp; Survival analysis</p>
+<h1>Time to a first clinical event</h1>
+<p>How did event-free survival differ by symptoms at enrolment? The first event was a CD4 decline of at least 50%, progression to AIDS or death. The study does not count deaths separately here.</p>
+<div class="stats"><div>Trial participants<strong>2,139</strong></div><div>Events over full follow-up<strong>521</strong></div><div>Right-censored<strong>1,618</strong></div></div>
+<div class="grid"><section><div class="row"><h2>Event-free probability</h2><select id="cohort" aria-label="Participant group"></select></div>
+<svg id="curve" role="img" aria-label="Kaplan–Meier estimates by follow-up day with confidence band" viewBox="0 0 640 307"></svg>
+<small>Days since enrolment · Estimates at 50-day intervals. Shading shows pointwise 95% confidence intervals. The vertical scale starts at 40%.</small></section>
+<section><h2>Inspect a landmark</h2><label for="time">Follow-up day &nbsp; <output id="day">500</output></label>
+<input type="range" id="time" min="0" max="1000" step="50" value="500">
+<div id="details" aria-live="polite"></div><small>People who leave follow-up contribute information up to their last observation. Estimates assume independent censoring within each group.</small></section></div>
+<section><h2>Adjusted associations</h2><p>The Cox model uses all follow-up and allows a different baseline hazard for each study arm. Symptoms were not randomly assigned. These associations cannot establish a treatment effect.</p>
+<div class="scroller"><table><thead><tr><th>Baseline characteristic</th><th>Hazard ratio</th><th>95% interval</th><th>PH test p</th></tr></thead><tbody id="model"></tbody></table></div>
+<small>PH refers to the proportional hazards assumption. A large p-value in the rank-based diagnostic does not prove the assumption holds.</small></section>
+<footer><a href="https://cran.r-universe.dev/speff2trial/doc/manual.pdf">ACTG 175 data dictionary</a> · Hammer et al. (1996) · Historical trial data from speff2trial. No inference about current regimens or Kenya is intended.</footer></main>
+<script>
+const el=id=>document.getElementById(id),pct=x=>(x*100).toFixed(1)+'%';
+fetch('results.json').then(r=>r.json()).then(data=>{
+ const cohort=el('cohort'),time=el('time');
+ for(const k in data.curves)cohort.add(new Option(k,k));
+ const labels={age:'Age · 10 years',symptom:'Symptoms vs none',cd40:'CD4 · 100 cells/mm³'};
+ el('model').innerHTML=data.model.map(r=>'<tr><td>'+labels[r.term]+'</td><td>'+r.hr.toFixed(2)+'</td><td>'+r.lower.toFixed(2)+' – '+r.upper.toFixed(2)+'</td><td>'+r.ph_p.toFixed(3)+'</td></tr>').join('');
+ function draw(){
+ const a=data.curves[cohort.value],p=a[time.value/50],x=d=>80+.52*d,y=v=>22+(1-v)*390;
+ const pts=(b,k)=>b.map(q=>x(q.day)+','+y(q[k])).join(' ');
+ el('day').value=p.day;
+ el('curve').innerHTML=[100,80,60,40].map(t=>'<path stroke="var(--line)" d="M80 '+y(t/100)+'h520"/><text x="68" y="'+(y(t/100)+6)+'" text-anchor="end" fill="currentColor">'+t+'%</text>').join('')+
+ [0,250,500,750,1000].map(t=>'<text y="291" x="'+x(t)+'" text-anchor="middle" fill="currentColor">'+t+'</text>').join('')+
+ '<polygon fill="var(--tone)" opacity=".17" points="'+pts(a,'upper')+' '+pts([...a].reverse(),'lower')+'"/><polyline fill="none" stroke="var(--tone)" stroke-width="4" points="'+pts(a,'estimate')+'"/><path stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 6" d="M'+x(p.day)+' 22V256"/><circle fill="var(--accent)" cx="'+x(p.day)+'" cy="'+y(p.estimate)+'" r="8"/>';
+ el('details').innerHTML='<div class="note"><b class="num">'+pct(p.estimate)+'</b> event-free<br>95% CI &nbsp; '+pct(p.lower)+' – '+pct(p.upper)+'</div><p>'+p.at_risk.toLocaleString('en-US')+' at risk just before day '+p.day+'<br>'+p.events+' observed events through this day</p>';
+ }
+ time.oninput=cohort.onchange=draw;draw()
+}).catch(()=>el('details').textContent='Results unavailable. Open the GitHub link for the aggregate table.')
+</script></body></html>

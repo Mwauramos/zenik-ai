@@ -1,7 +1,7 @@
 name: Portfolio evidence
 on:
   push:
-    branches: [main, qa/spatial-validation, qa/portfolio-depth, qa/evidence-followup, qa/field-trials]
+    branches: [main, qa/spatial-validation, qa/portfolio-depth, qa/evidence-followup, qa/field-trials, qa/review-sheet]
   pull_request:
     branches: [main]
 permissions:
@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: 22
       - run: python3 _source/verify_portfolio.py
+      - run: node --check projects/enterprise-document-intelligence-rag/review.js
+      - run: node --test _source/review.test.cjs
       - run: python3 -m unittest test_trial
         working-directory: _source/pumba
       - run: node --test test.cjs

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Kenya evidence review · ZENIK.AI</title>
+<link rel="stylesheet" href="review.css">
+<header><b><span>◩</span> ZENIK.AI</b><small>KENYA &nbsp; / &nbsp; EVIDENCE REVIEW</small><button id="theme" type="button">Theme</button></header>
+<main>
+<section class="lead">
+<div><small>INDEPENDENT REVIEW &nbsp; · &nbsp; PILOT</small>
+<h1>Check the evidence</h1>
+<p>Assess eight questions using the sources below. Work independently before viewing any model responses. Your entries stay in this tab until you download them.</p></div>
+<label>Reviewer code<input id="code" placeholder="e.g. R1" maxlength="21" autocomplete="off" spellcheck="false"><small id="codeHelp" role="status">Use an anonymous code. Start with a letter.</small></label>
+</section>
+<div class="layout">
+<aside>
+<div class="row"><strong>Questions</strong><span id="count" aria-live="polite"></span></div>
+<progress max="8" value="0" aria-label="Complete questions"></progress>
+<nav id="steps" aria-label="Choose question"></nav>
+<details open><summary>Source library</summary>
+<p>Use the three national series for Kenya from 2000 to 2024 and the publication summaries.</p>
+<a href="https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=KE" target="_blank" rel="noopener">Electricity access ↗</a>
+<a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=KE" target="_blank" rel="noopener">GDP growth ↗</a>
+<a href="https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS?locations=KE" target="_blank" rel="noopener">Agriculture share ↗</a>
+<a href="https://github.com/Mwauramos/enterprise-document-intelligence-rag/blob/main/kenya_data/phase2/cleared-publications.json" target="_blank" rel="noopener">Publication register ↗</a>
+</details>
+</aside>
+<article>
+<small id="number"></small>
+<h2 tabindex="-1" id="question"></h2>
+<p id="hint"></p>
+<fieldset><legend>What does the evidence support?</legend>
+<div class="options">
+<label><input type="radio" name="choice" value="supported">Supported</label>
+<label><input type="radio" name="choice" value="clarification">Clarify</label>
+<label><input type="radio" name="choice" value="abstain">Abstain</label>
+</div></fieldset>
+<p id="guidance">Choose Clarify for an ambiguous request or Abstain if the sources cannot answer it.</p>
+<div id="facts" hidden>
+<div class="pair"><label>Numeric value<input id="value" placeholder="Use a decimal point" maxlength="40"></label><label>Unit<input id="unit" placeholder="e.g. percentage points" maxlength="64"></label></div>
+<div class="pair wide"><label>Source link<input id="source_url" type="url" placeholder="https://" maxlength="700"></label><label>Source date or edition<input id="vintage" maxlength="60"></label></div>
+</div>
+<label>Reason for your decision<textarea id="reason" rows="3" maxlength="1200" placeholder="Explain the evidence, missing detail or calculation. Omit personal information."></textarea></label>
+<div role="alert" id="notice"></div>
+<div class="row actions"><button id="prev">Previous</button><button id="next" class="primary">Next question →</button></div>
+</article></div>
+<footer><p>Download all eight decisions before closing the tab. This worksheet does not send responses to ZENIK.AI. Share your file privately with the review coordinator.</p><button id="download">Download CSV ↓</button></footer>
+</main>
+<script src="review.js"></script>
+</html>

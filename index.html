@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amos Mwaura · Data Scientist &amp; Applied AI Specialist | ZENIK.AI</title>
-<meta name="description" content="Explore Amos Mwaura’s data science portfolio, from retail analytics and data pipelines to document retrieval, machine learning and county health maps.">
+<meta name="description" content="Book a KSh 7,500 Power BI sales dashboard pilot with Amos Mwaura in Nairobi. Explore data science, automation and applied AI projects.">
 <meta property="og:title" content="Amos Mwaura · Data Science &amp; Applied AI">
 <meta property="og:description" content="Dashboards, predictive models and AI tools for business, health and research. Explore the demos, methods and source code.">
 <meta property="og:image" content="https://mwauramos.github.io/zenik-ai/assets/selected-33.webp">
@@ -10,12 +10,27 @@
 <link rel="icon" href="assets/logo-icon.png">
 <link rel="stylesheet" href="assets/portfolio.css"><script src="display.js"></script>
 <script defer src="assets/portfolio.js"></script>
+<style>
+#services{padding-block:clamp(34px,5vw,68px);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+#services h2{font-size:clamp(34px,3.7vw,52px);margin:12px 0 18px;max-width:19ch}
+#services p{color:var(--muted);max-width:58ch}
+#services .offer{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:clamp(18px,2.5vw,34px)}
+#services .price{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:center}
+#services strong{font-size:clamp(24px,2.2vw,33px);letter-spacing:-.035em}
+#services ul{margin:16px 0 22px;padding-left:20px}
+#services li{margin-block:7px}
+#services li::marker{color:var(--accent)}
+#services .note{font-size:14px;margin-top:14px;overflow-wrap:anywhere}
+#services .sample,#services .note a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#services .sample{display:inline-block;font-weight:bold;margin-top:18px}
+@media(max-width:840px){#services{grid-template-columns:1fr}#services h2{max-width:100%}}
+</style>
 </head><body id="top">
 <a href="#projects" class="skip">Skip to projects</a>
 <header><div class="wrap bar">
 <a href="#top" class="brand" aria-label="ZENIK.AI home"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M1 3H33L23 13H1zM35 33H3l10-10h22z"/><path fill="#ee7040" d="M3 20l5-5h19l-5 5z"/></svg>ZENIK<span>.AI</span></a>
 <button id="menu-toggle" aria-expanded="false" aria-controls="site-links">Menu</button>
-<nav id="site-links" aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://github.com/Mwauramos" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<nav id="site-links" aria-label="Main"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://github.com/Mwauramos" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <select id="display-mode" aria-label="Display theme"><option value="system">◐ System</option><option value="light">☀ Light</option><option value="dark">☾ Dark</option></select>
 </div></header>
 <main>
@@ -24,7 +39,7 @@
 <h1 id="name">Amos Mwaura</h1>
 <h2>Data Scientist &amp; Applied AI Specialist</h2>
 <p>I build dashboards, predictive models and AI tools for business, health and research. I also build the data pipelines behind them.</p>
-<div class="actions"><a class="filled" href="#projects">View projects <span>↓</span></a><a class="border" href="Amos-Mwaura-CV.pdf" download>Download CV <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a><a href="#contact">Contact me ↗</a></div>
+<div class="actions"><a class="filled" href="#projects">View projects <span>↓</span></a><a class="border" href="Amos-Mwaura-CV.pdf" download>Download CV <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a><a href="#services">Services &amp; pricing ↓</a></div>
 <div class="numbers"><a href="#projects" data-open="1"><strong>27</strong> projects</a><a href="#projects" data-open="demos"><strong>23</strong> interactive demos</a><a href="projects/kenya-facilities/"><strong>47</strong> counties mapped</a></div>
 </div>
 <figure><a href="projects/kenya-facilities/" class="map" aria-label="Explore the Kenya Health Facility Atlas"><svg viewBox="0 0 570 510" role="img" aria-labelledby="mapdesc" xmlns="http://www.w3.org/2000/svg"><title id="mapdesc">Kenya’s 2020 facility register. Darker counties have more entries. Nairobi has 1,005 and Mombasa has 308.</title><defs><pattern id="dot" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="currentColor" opacity=".23"/></pattern></defs>
@@ -35,6 +50,23 @@
   <text x="413" y="404" fill="currentColor" font-size="16" font-weight="700">Mombasa</text><text x="413" y="425" fill="currentColor" font-size="16">308</text><path d="M187.0 131.2 L143 131.2 V74" stroke="var(--ink)" fill="none" stroke-width="1.3"/><circle cx="187.0" cy="131.2" r="12" fill="#fa7945" opacity=".38"/><circle cx="187.0" cy="131.2" r="5.8" fill="#fa652c" stroke="white" stroke-width="2"/>
   <text x="45" y="80" fill="currentColor" font-size="16" font-weight="700">Turkana</text><text x="45" y="101" fill="currentColor" font-size="16">256</text><g fill="currentColor" font-size="14"><text x="55" y="493">Fewer</text><rect x="104" y="481" width="21" height="12" fill="var(--m0)"/><rect x="127" y="481" width="21" height="12" fill="var(--m1)"/><rect x="150" y="481" width="21" height="12" fill="var(--m2)"/><rect x="173" y="481" width="21" height="12" fill="var(--m3)"/><rect x="196" y="481" width="21" height="12" fill="var(--m4)"/><text x="224" y="493">More entries</text><text x="516" y="493" text-anchor="end">2020  /  KENYA</text></g></svg></a>
 <figcaption><a href="projects/kenya-facilities/">Kenya Health Facility Atlas ↗</a> <span>12,394 register entries</span></figcaption></figure>
+</section>
+<section class="wrap" id="services" aria-labelledby="services-title">
+<div>
+<div class="eyebrow"><i></i> Services · Remote from Nairobi</div>
+<h2 id="services-title">Which products drove your sales last month?</h2>
+<p>I turn a sales export into a Power BI dashboard for retailers and distributors. Compare two periods, see which products gained or lost sales, and break down the change by branch or sales rep when those fields are available.</p>
+<a class="sample" href="projects/retail-sales/companion.html">Explore the retail dashboard sample ↗</a>
+<p class="note">Need recurring reporting, data cleaning or workflow automation? <a href="mailto:mwauramos.n@gmail.com?subject=Custom%20analytics%20quote&amp;body=Hello%20Amos%2C%0D%0A%0D%0AI%20would%20like%20a%20quote%20for%3A%0D%0ACurrent%20workflow%3A%0D%0ADesired%20outcome%3A%0D%0ATimeline%3A%0D%0A">Request a custom quote</a></p>
+</div>
+<div class="offer">
+<div class="eyebrow">Sales dashboard pilot</div>
+<div class="price"><strong>KSh 7,500</strong><span>One revision included</span></div>
+<ul><li>One Excel or CSV export, up to 10,000 rows</li><li>Cleaned Excel file with totals checked against the original</li><li>One Power BI Desktop page and a PDF with three findings and suggested actions</li><li>20-minute walkthrough</li></ul>
+<p class="note" style="margin-bottom:18px">Delivery in three business days once we agree on scope and I receive a usable file. Online hosting is excluded.</p>
+<a class="filled" href="mailto:mwauramos.n@gmail.com?subject=Sales%20dashboard%20pilot%20%7C%20KSh%207%2C500&amp;body=Hello%20Amos%2C%0D%0A%0D%0AI%20am%20interested%20in%20the%20sales%20dashboard%20pilot.%0D%0ABusiness%20type%3A%0D%0ASales%20question%3A%0D%0AColumn%20headings%3A%0D%0AApproximate%20row%20count%3A%0D%0AReporting%20periods%3A%0D%0A">Enquire about the pilot ↗</a>
+<p class="note">Start with column headings and a sales question. Please leave out personal data. You can also email <a href="mailto:mwauramos.n@gmail.com">mwauramos.n@gmail.com</a>.</p>
+</div>
 </section>
 <section id="projects"><div class="wrap">
 <div class="eyebrow">Portfolio</div>
